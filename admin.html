@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الإدارة | عبد الرحمن سمير مهيوب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <!-- Login Gate -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-badge">AM</div>
+      <h1>لوحة الإدارة المخفية</h1>
+      <p>أدخل كلمة المرور لإدارة المشاريع والشهادات والبيانات والسيرة الذاتية</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginPassword">كلمة المرور</label>
+          <input type="password" id="loginPassword" placeholder="••••" autocomplete="current-password" required />
+        </div>
+        <div class="login-error" id="loginError"></div>
+        <button type="submit" class="btn btn-primary full">دخول للوحة التحكم</button>
+      </form>
+      <a href="index.html" class="back-link">← العودة إلى الموقع الرئيسي</a>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard App -->
+  <div class="admin-app hidden" id="adminApp">
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-logo">AM</div>
+        <div>
+          <strong>إدارة البورتفوليو</strong>
+          <small>عبد الرحمن مهيوب</small>
+        </div>
+      </div>
+
+      <nav class="sb-nav" id="sbNav">
+        <button class="sb-btn active" data-tab="overview">📊 نظرة عامة</button>
+        <button class="sb-btn" data-tab="profile">👤 الملف الشخصي</button>
+        <button class="sb-btn" data-tab="projects">🚀 المشاريع والشعارات</button>
+        <button class="sb-btn" data-tab="certs">🏆 الشهادات والدورات</button>
+        <button class="sb-btn" data-tab="skills">⚡ المهارات</button>
+        <button class="sb-btn" data-tab="timeline">🎓 الخبرات والتعليم</button>
+        <button class="sb-btn" data-tab="contact">📞 التواصل والروابط و CV</button>
+        <button class="sb-btn" data-tab="settings">🔐 الأمان والنسخ الاحتياطي</button>
+      </nav>
+
+      <div class="sb-footer">
+        <a href="index.html" class="btn btn-glass full">🌐 معاينة الموقع</a>
+        <button type="button" class="btn btn-danger full" id="logoutBtn">تسجيل خروج</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="tabTitle">نظرة عامة</h2>
+          <small id="lastUpdated">آخر حفظ محلي</small>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-glass" id="exportQuickBtn">تصدير JSON</button>
+          <a href="index.html" class="btn btn-primary">فتح الموقع</a>
+        </div>
+      </header>
+
+      <!-- TAB: OVERVIEW -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="panel-card">
+          <h3>ملاحظة مهمة حول الحفظ والنشر</h3>
+          <p class="muted">
+            جميع التعديلات التي تجريها هنا تُحفظ فوراً في متصفحك (localStorage) وتظهر مباشرة على الموقع.
+            عندما تقرر رفع الموقع لاحقاً إلى GitHub Pages أو استضافة عامة، اضغط <strong>تصدير JSON</strong> للاحتفاظ بنسخة احتياطية كاملة من بياناتك وملفاتك.
+          </p>
+        </div>
+        <div class="panel-card">
+          <h3>كيف تفتح لوحة الإدارة مستقبلاً؟</h3>
+          <ul class="hint-list">
+            <li>اضغط <strong>4 ضغطات سريعة</strong> على شعار <code>AM</code> في أعلى الموقع أو في التذييل.</li>
+            <li>أو اضغط اختصار لوحة المفاتيح: <code>Ctrl + Shift + A</code>.</li>
+            <li>أو افتح الرابط مباشرة: <code>admin.html</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- TAB: PROFILE -->
+      <section class="tab-panel" id="tab-profile">
+        <form class="panel-card" id="profileForm">
+          <h3>البيانات الأساسية والنبذة</h3>
+          <div class="form-grid">
+            <div class="field"><label>الاسم (عربي)</label><input id="pf_nameAr" required /></div>
+            <div class="field"><label>الاسم (إنجليزي)</label><input id="pf_nameEn" required dir="ltr" /></div>
+            <div class="field"><label>الاسم المختصر في الشريط (عربي)</label><input id="pf_brandAr" /></div>
+            <div class="field"><label>الاسم المختصر (إنجليزي)</label><input id="pf_brandEn" dir="ltr" /></div>
+            <div class="field"><label>الأحرف في الشعار (AM)</label><input id="pf_initials" maxlength="3" dir="ltr" /></div>
+            <div class="field"><label>سنوات الخبرة</label><input id="pf_experienceYears" type="number" min="0" max="50" /></div>
+            <div class="field"><label>المسمى الوظيفي (عربي)</label><input id="pf_titleAr" /></div>
+            <div class="field"><label>المسمى الوظيفي (إنجليزي)</label><input id="pf_titleEn" dir="ltr" /></div>
+            <div class="field"><label>الدولة والمدينة (عربي)</label><input id="pf_locationAr" /></div>
+            <div class="field"><label>Location (EN)</label><input id="pf_locationEn" dir="ltr" /></div>
+            <div class="field"><label>حالة التوفر (عربي)</label><input id="pf_availabilityAr" /></div>
+            <div class="field"><label>Availability (EN)</label><input id="pf_availabilityEn" dir="ltr" /></div>
+            <div class="field full"><label>ملخص الواجهة الرئيسية (عربي)</label><textarea id="pf_heroSummaryAr" rows="2"></textarea></div>
+            <div class="field full"><label>Hero Summary (EN)</label><textarea id="pf_heroSummaryEn" rows="2" dir="ltr"></textarea></div>
+            <div class="field full"><label>النبذة الكاملة (عربي)</label><textarea id="pf_aboutAr" rows="4"></textarea></div>
+            <div class="field full"><label>Full About (EN)</label><textarea id="pf_aboutEn" rows="4" dir="ltr"></textarea></div>
+            <div class="field full">
+              <label>تغيير الصورة الشخصية</label>
+              <div class="upload-row">
+                <img id="pf_photoPreview" class="avatar-preview" src="assets/images/profile.jpg" alt="" />
+                <input type="file" id="pf_photoFile" accept="image/*" />
+              </div>
+            </div>
+          </div>
+          <div class="form-footer"><button type="submit" class="btn btn-primary">💾 حفظ الملف الشخصي</button></div>
+        </form>
+      </section>
+
+      <!-- TAB: PROJECTS -->
+      <section class="tab-panel" id="tab-projects">
+        <div class="section-bar">
+          <p class="muted">أضف أو عدّل مشاريعك، وارفع شعار كل موقع أو تطبيق واربط رابطه المباشر</p>
+          <button type="button" class="btn btn-primary" id="newProjectBtn">+ مشروع جديد</button>
+        </div>
+        <div class="items-grid" id="adminProjectsList"></div>
+      </section>
+
+      <!-- TAB: CERTIFICATES -->
+      <section class="tab-panel" id="tab-certs">
+        <div class="section-bar">
+          <p class="muted">أضف شهاداتك والدورات التدريبية مع إمكانية رفع صورة الشهادة ورابط التحقق</p>
+          <button type="button" class="btn btn-primary" id="newCertBtn">+ شهادة جديدة</button>
+        </div>
+        <div class="items-grid" id="adminCertsList"></div>
+      </section>
+
+      <!-- TAB: SKILLS -->
+      <section class="tab-panel" id="tab-skills">
+        <div class="section-bar">
+          <p class="muted">أدر مهاراتك ونسب إتقانها وتصنيفها</p>
+          <button type="button" class="btn btn-primary" id="newSkillBtn">+ مهارة جديدة</button>
+        </div>
+        <div class="items-list" id="adminSkillsList"></div>
+      </section>
+
+      <!-- TAB: TIMELINE -->
+      <section class="tab-panel" id="tab-timeline">
+        <div class="section-bar">
+          <p class="muted">أدر سجل الخبرات العملية والمؤهلات الجامعية</p>
+          <button type="button" class="btn btn-primary" id="newTimelineBtn">+ إضافة عنصر</button>
+        </div>
+        <div class="items-list" id="adminTimelineList"></div>
+      </section>
+
+      <!-- TAB: CONTACT, SOCIAL & CV -->
+      <section class="tab-panel" id="tab-contact">
+        <form class="panel-card" id="contactSettingsForm">
+          <h3>بيانات التواصل المباشر</h3>
+          <div class="form-grid">
+            <div class="field"><label>رقم الهاتف</label><input id="ct_phone" dir="ltr" /></div>
+            <div class="field"><label>رقم الواتساب (مع مفتاح الدولة)</label><input id="ct_whatsapp" dir="ltr" placeholder="967776747771" /></div>
+            <div class="field"><label>البريد الإلكتروني</label><input id="ct_email" type="email" dir="ltr" /></div>
+            <div class="field"><label>الموقع (عربي)</label><input id="ct_locationAr" /></div>
+            <div class="field"><label>Location (EN)</label><input id="ct_locationEn" dir="ltr" /></div>
+          </div>
+
+          <h3 class="mt">روابط التواصل الاجتماعي (اترك الفارغ لإخفائه)</h3>
+          <div class="form-grid">
+            <div class="field"><label>GitHub URL</label><input id="sc_github" dir="ltr" placeholder="https://github.com/..." /></div>
+            <div class="field"><label>LinkedIn URL</label><input id="sc_linkedin" dir="ltr" placeholder="https://linkedin.com/in/..." /></div>
+            <div class="field"><label>Instagram URL</label><input id="sc_instagram" dir="ltr" /></div>
+            <div class="field"><label>X / Twitter URL</label><input id="sc_twitter" dir="ltr" /></div>
+            <div class="field"><label>Behance URL</label><input id="sc_behance" dir="ltr" /></div>
+            <div class="field"><label>Website URL</label><input id="sc_website" dir="ltr" /></div>
+          </div>
+
+          <h3 class="mt">ملف السيرة الذاتية (CV PDF)</h3>
+          <div class="form-grid">
+            <div class="field full">
+              <label>رفع ملف PDF جاهز (أقل من 3MB)</label>
+              <input type="file" id="cv_fileInput" accept=".pdf,application/pdf" />
+              <small id="cv_fileStatus" class="muted"></small>
+              <button type="button" class="btn btn-glass btn-sm mt-sm" id="cv_clearBtn">حذف الملف المرفوع والاعتماد على CV الموقع التلقائي</button>
+            </div>
+            <div class="field full">
+              <label>أو رابط خارجي لملف CV (Google Drive / Dropbox)</label>
+              <input id="cv_externalUrl" dir="ltr" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="form-footer"><button type="submit" class="btn btn-primary">💾 حفظ التواصل والروابط و CV</button></div>
+        </form>
+      </section>
+
+      <!-- TAB: SETTINGS -->
+      <section class="tab-panel" id="tab-settings">
+        <div class="panel-card">
+          <h3>تغيير كلمة مرور لوحة الإدارة</h3>
+          <form id="passwordForm" class="form-inline">
+            <input type="password" id="newPassword" placeholder="كلمة المرور الجديدة" required minlength="4" />
+            <button type="submit" class="btn btn-primary">تحديث كلمة المرور</button>
+          </form>
+          <small class="muted">كلمة المرور الافتراضية الحالية هي: <code>2026</code></small>
+        </div>
+
+        <div class="panel-card">
+          <h3>النسخ الاحتياطي واستعادة البيانات</h3>
+          <div class="btn-row">
+            <button type="button" class="btn btn-glass" id="exportBtn">📥 تصدير نسخة احتياطية JSON</button>
+            <label class="btn btn-glass">
+              📤 استيراد ملف JSON
+              <input type="file" id="importInput" accept="application/json" hidden />
+            </label>
+            <button type="button" class="btn btn-danger" id="resetBtn">♻️ إعادة الضبط الافتراضي</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Generic Editor Modal -->
+  <div class="modal-backdrop" id="editorModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="editorTitle">تحرير</h3>
+        <button type="button" class="close-btn" id="editorClose">×</button>
+      </div>
+      <div id="editorBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data-store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

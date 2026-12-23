@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Al-Malek Trading & Importing Co. — Medical Laboratories, Pharmaceuticals & Dermocosmetics in Yemen since 2008." />
+  <title id="pageTitle">شركة الملك للتجارة والاستيراد | Al-Malek Co.</title>
+  <link id="siteFavicon" rel="shortcut icon" href="assets/images/banners/favicon.ico" type="image/x-icon" />
+
+  <!-- Typography: Tajawal (AR) + Plus Jakarta Sans (EN) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Boxicons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Animated Welcome Splash Screen -->
+  <div id="preloader" class="preloader">
+    <div class="splash-orb splash-orb-1"></div>
+    <div class="splash-orb splash-orb-2"></div>
+    <div class="splash-grid-bg"></div>
+    <div class="preloader-inner">
+      <div class="splash-emblem-stage">
+        <span class="splash-ring splash-ring-1"></span>
+        <span class="splash-ring splash-ring-2"></span>
+        <div class="splash-logo-card">
+          <img src="assets/images/banners/logo.png" alt="Al-Malek Co." id="preloaderLogo" />
+        </div>
+      </div>
+      <div class="splash-copy">
+        <span class="splash-pill" id="splashPillText">مرحباً بكم</span>
+        <h2 class="splash-title" id="splashTitleText">شركة الملك للتجارة والاستيراد</h2>
+        <p class="splash-sub" id="splashSubText">ريادة في الحلول الطبية والدوائية ومستحضرات التجميل في اليمن منذ 2008</p>
+      </div>
+      <div class="preloader-bar"><span></span></div>
+      <button type="button" class="splash-skip-btn" id="splashSkipBtn">
+        <span id="splashSkipLabel">دخول مباشر</span>
+        <i class="bx bx-left-arrow-alt"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar" id="home">
+    <div class="container top-bar-inner">
+      <div class="top-contact">
+        <a href="mailto:info@almalekye.com" id="topEmailLink"><i class="bx bxs-envelope"></i><span id="topEmailText">info@almalekye.com</span></a>
+        <a href="tel:+9671215783" id="topPhoneLink"><i class="bx bxs-phone-call"></i><span id="topPhoneText" dir="ltr">(967 1) 215-783</span></a>
+      </div>
+      <div class="top-actions">
+        <div class="social-pills" id="topSocialLinks"></div>
+        <button type="button" class="lang-toggle-btn" id="topLangBtn" aria-label="Toggle Language">
+          <i class="bx bx-globe"></i>
+          <span class="lang-btn-label">EN</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <!-- Hidden 4-click admin trigger on the brand logo -->
+      <a href="#home" class="brand-logo" id="brandLogoTrigger" title="Al-Malek Co.">
+        <img src="assets/images/banners/logo.png" alt="Al-Malek Trading & Importing Co." id="headerLogoImg" />
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+        <a href="#home" class="nav-link active" data-ui="navHome">الرئيسية</a>
+        <a href="#services" class="nav-link" data-ui="navServices">القطاعات</a>
+        <a href="#about" class="nav-link" data-ui="navAbout">من نحن</a>
+        <a href="#medical" class="nav-link" data-ui="navMedical">الأجهزة الطبية</a>
+        <a href="#pharmaceutical" class="nav-link" data-ui="navPharma">الوكالات</a>
+        <a href="#partners" class="nav-link" data-ui="navPartners">الشركاء</a>
+        <a href="#news" class="nav-link" data-ui="navNews">الأخبار</a>
+        <a href="#contact" class="nav-link" data-ui="navContact">تواصل معنا</a>
+      </nav>
+
+      <div class="header-cta-group">
+        <button type="button" class="lang-pill-header" id="headerLangBtn">
+          <i class="bx bx-globe"></i>
+          <span class="lang-btn-label">EN</span>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm header-quote-btn" data-ui="btnQuote">طلب عرض سعر</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <i class="bx bx-menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Carousel Section -->
+    <section class="hero-section" id="heroSection">
+      <div class="hero-slides" id="heroSlides"></div>
+
+      <button type="button" class="hero-arrow hero-prev" id="heroPrev" aria-label="Previous Slide">
+        <i class="bx bx-chevron-left"></i>
+      </button>
+      <button type="button" class="hero-arrow hero-next" id="heroNext" aria-label="Next Slide">
+        <i class="bx bx-chevron-right"></i>
+      </button>
+
+      <div class="hero-dots" id="heroDots"></div>
+
+      <!-- Floating KPI Strip -->
+      <div class="hero-stats-wrap" id="statsSection">
+        <div class="container">
+          <div class="hero-stats-grid" id="statsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Sectors / Services Section -->
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge" data-ui="servicesSubtitle">قطاعات أعمالنا</span>
+          <h2 class="section-title" data-ui="servicesTitle">ماذا نقدم للقطاع الصحي؟</h2>
+          <p class="section-desc" data-ui="servicesDesc"></p>
+        </div>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- About & Chairman Section -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="about-layout">
+          <!-- Chairman Card -->
+          <div class="chairman-card reveal">
+            <div class="chairman-media">
+              <img src="assets/images/about/Chairman.jpg" alt="Chairman" id="chairmanImg" />
+              <div class="chairman-badge" id="chairmanLabelBadge">كلمة رئيس مجلس الإدارة</div>
+            </div>
+            <div class="chairman-body">
+              <i class="bx bxs-quote-alt-right quote-icon"></i>
+              <blockquote id="chairmanQuoteText"></blockquote>
+              <div class="chairman-meta">
+                <strong id="chairmanNameText"></strong>
+                <span id="companyShortBadge"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Company Story & Tabs -->
+          <div class="about-content reveal">
+            <span class="section-badge" id="aboutBadge">من نحن</span>
+            <h2 class="section-title about-heading" id="aboutHeading"></h2>
+
+            <div class="about-tabs" role="tablist">
+              <button type="button" class="about-tab active" data-tab="who" data-ui="tabWho">من نحن</button>
+              <button type="button" class="about-tab" data-tab="vision" data-ui="tabVision">رؤيتنا</button>
+              <button type="button" class="about-tab" data-tab="mission" data-ui="tabMission">رسالتنا</button>
+              <button type="button" class="about-tab" data-tab="values" data-ui="tabValues">قيمنا</button>
+            </div>
+
+            <div class="about-tab-panel" id="aboutTabPanel"></div>
+
+            <div class="about-brand-strip">
+              <img src="assets/images/banners/about.png" alt="Al-Malek Brand" class="about-mini-logo" />
+              <div class="about-group-text">
+                <strong data-ui="footerGroupNote">إحدى شركات مجموعة العالمية (Universal Group)</strong>
+                <span id="aboutTaglineText"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Milestones Timeline -->
+    <section class="section milestones-section" id="milestonesSection">
+      <div class="container">
+        <div class="section-header light">
+          <span class="section-badge light" data-ui="milestonesBadge">مسيرة التميز</span>
+          <h2 class="section-title" data-ui="milestonesTitle">محطات تاريخية في نمو الشركة</h2>
+        </div>
+        <div class="milestones-grid" id="milestonesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Medical Laboratory Products -->
+    <section class="section medical-section" id="medical">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge" data-ui="medicalBadge">قطاع المختبرات الطبية</span>
+          <h2 class="section-title" data-ui="medicalTitle">أحدث الأجهزة التشخيصية والمخبرية</h2>
+          <p class="section-desc" data-ui="medicalDesc"></p>
+        </div>
+        <div class="medical-grid" id="medicalGrid"></div>
+      </div>
+    </section>
+
+    <!-- Pharmaceutical & Beauty Agencies -->
+    <section class="section agencies-section" id="pharmaceutical">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge" data-ui="pharmaBadge">الوكالات العالمية</span>
+          <h2 class="section-title" data-ui="pharmaTitle">شركاؤنا في الصناعات الدوائية والتجميلية</h2>
+        </div>
+
+        <div class="agency-filters" id="agencyFilters">
+          <button type="button" class="filter-chip active" data-filter="all" data-ui="filterAll">الكل</button>
+          <button type="button" class="filter-chip" data-filter="pharma" data-ui="filterPharma">الأدوية</button>
+          <button type="button" class="filter-chip" data-filter="medical" data-ui="filterMedical">المستلزمات الجراحية</button>
+          <button type="button" class="filter-chip" data-filter="beauty" data-ui="filterBeauty">التجميل والعناية</button>
+        </div>
+
+        <div class="agencies-grid" id="agenciesGrid"></div>
+      </div>
+    </section>
+
+    <!-- IDA Foundation Spotlight -->
+    <section class="section ida-section" id="idaSection">
+      <div class="container">
+        <div class="ida-card">
+          <div class="ida-image-wrap">
+            <img src="assets/images/ida.png" alt="IDA Foundation" id="idaImg" />
+          </div>
+          <div class="ida-content">
+            <span class="section-badge" id="idaBadge"></span>
+            <h2 class="section-title" id="idaTitle"></h2>
+            <p class="ida-desc" id="idaDesc"></p>
+            <div class="ida-metrics" id="idaMetrics"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Humanitarian & Global Partners -->
+    <section class="section partners-section" id="partners">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge" data-ui="partnersBadge">شركاء النجاح</span>
+          <h2 class="section-title" data-ui="partnersTitle">نفخر بثقة المنظمات الدولية والإنسانية</h2>
+        </div>
+        <div class="partners-grid" id="partnersGrid"></div>
+      </div>
+    </section>
+
+    <!-- News & Updates -->
+    <section class="section news-section" id="news">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge" data-ui="newsBadge">المركز الإعلامي</span>
+          <h2 class="section-title" data-ui="newsTitle">أحدث الأخبار والمستجدات</h2>
+        </div>
+        <div class="news-grid" id="newsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Branches & Contact Form -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge" data-ui="contactBadge">تواصل معنا</span>
+          <h2 class="section-title" data-ui="contactTitle">يسعدنا استلام استفساراتكم</h2>
+          <p class="section-desc" data-ui="contactDesc"></p>
+        </div>
+
+        <div class="contact-layout">
+          <!-- Branch Info Column -->
+          <div class="contact-branches">
+            <div class="branch-card">
+              <div class="branch-icon"><i class="bx bxs-building-house"></i></div>
+              <div>
+                <h3 data-ui="branchSanaaTitle">المركز الرئيسي — صنعاء</h3>
+                <p id="sanaaAddressText"></p>
+                <a href="tel:+9671215783" id="sanaaPhoneLink" class="branch-phone" dir="ltr"></a>
+              </div>
+            </div>
+
+            <div class="branch-card">
+              <div class="branch-icon"><i class="bx bxs-map-pin"></i></div>
+              <div>
+                <h3 data-ui="branchAdenTitle">فرع عدن</h3>
+                <p id="adenAddressText"></p>
+                <a href="tel:+9672381766" id="adenPhoneLink" class="branch-phone" dir="ltr"></a>
+              </div>
+            </div>
+
+            <div class="branch-card compact">
+              <div class="branch-icon"><i class="bx bxs-envelope"></i></div>
+              <div>
+                <strong id="contactEmailPrimary">info@almalekye.com</strong>
+                <span id="contactEmailSecondary">info@almalek.com</span>
+                <small id="workingHoursText"></small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Inquiry Form -->
+          <form class="contact-form-card" id="contactForm">
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="cName" data-ui="formFirstName">الاسم الكامل</label>
+                <input type="text" id="cName" required />
+              </div>
+              <div class="form-field">
+                <label for="cOrg" data-ui="formOrg">المستشفى / المختبر / الجهة</label>
+                <input type="text" id="cOrg" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="cEmail" data-ui="formEmail">البريد الإلكتروني</label>
+                <input type="email" id="cEmail" required />
+              </div>
+              <div class="form-field">
+                <label for="cPhone" data-ui="formPhone">رقم الهاتف</label>
+                <input type="tel" id="cPhone" dir="ltr" />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="cSector" data-ui="formSector">القطاع المطلوب</label>
+              <select id="cSector">
+                <option value="medical" data-ui="sectorOptMedical">أجهزة ومحاليل المختبرات الطبية</option>
+                <option value="pharma" data-ui="sectorOptPharma">المنتجات والوكالات الدوائية</option>
+                <option value="beauty" data-ui="sectorOptBeauty">مستحضرات التجميل والعناية</option>
+                <option value="other" data-ui="sectorOptOther">شراكة أو مناقصة / أخرى</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="cMessage" data-ui="formMessage">تفاصيل الطلب أو الرسالة</label>
+              <textarea id="cMessage" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="bx bx-send"></i>
+              <span data-ui="formSubmit">إرسال الطلب الآن</span>
+            </button>
+            <div id="contactSuccessMsg" class="form-alert-success" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="footer-logo-box" id="footerLogoTrigger">
+            <img src="assets/images/banners/about.png" alt="Al-Malek Co." id="footerLogoImg" />
+          </div>
+          <p class="footer-tagline" id="footerTagline"></p>
+          <span class="footer-group-pill" data-ui="footerGroupNote"></span>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-ui="footerLinks">روابط سريعة</h4>
+          <ul class="footer-links">
+            <li><a href="#home" data-ui="navHome">الرئيسية</a></li>
+            <li><a href="#services" data-ui="navServices">القطاعات</a></li>
+            <li><a href="#about" data-ui="navAbout">من نحن</a></li>
+            <li><a href="#medical" data-ui="navMedical">الأجهزة الطبية</a></li>
+            <li><a href="#pharmaceutical" data-ui="navPharma">الوكالات</a></li>
+            <li><a href="#partners" data-ui="navPartners">الشركاء</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-ui="footerContact">معلومات التواصل</h4>
+          <ul class="footer-contact-list">
+            <li><i class="bx bxs-envelope"></i> <span id="footerEmail"></span></li>
+            <li><i class="bx bxs-phone-call"></i> <span id="footerPhoneSanaa" dir="ltr"></span></li>
+            <li><i class="bx bxs-phone-call"></i> <span id="footerPhoneAden" dir="ltr"></span></li>
+            <li><i class="bx bxs-map"></i> <span id="footerAddrSanaa"></span></li>
+            <li><i class="bx bxs-map"></i> <span id="footerAddrAden"></span></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-ui="footerSocial">تابعنا على</h4>
+          <div class="social-pills footer-socials" id="footerSocialLinks"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p id="footerCopyright"></p>
+        <p class="footer-dev" id="footerDevCredit"></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Medical Device Specs Modal -->
+  <div class="modal-backdrop" id="deviceModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="deviceModalClose" aria-label="Close">
+        <i class="bx bx-x"></i>
+      </button>
+      <div class="modal-grid">
+        <div class="modal-media">
+          <img src="" alt="" id="modalDeviceImg" />
+        </div>
+        <div class="modal-info">
+          <span class="modal-brand-tag" id="modalDeviceBrand"></span>
+          <h3 id="modalDeviceTitle"></h3>
+          <p class="modal-summary" id="modalDeviceSummary"></p>
+          <h4 class="modal-specs-heading" data-ui="specsModalTitle">المواصفات الفنية الكاملة</h4>
+          <ul class="modal-specs-list" id="modalDeviceSpecs"></ul>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary" id="modalRequestBtn" data-ui="btnRequestDevice">طلب عرض لهذا الجهاز</button>
+            <button type="button" class="btn btn-ghost" id="modalCloseBtn" data-ui="closeModal">إغلاق</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Scroll-to-Top Button -->
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Back to top">
+    <i class="bx bx-up-arrow-alt"></i>
+  </button>
+
+  <script src="js/cms-store.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

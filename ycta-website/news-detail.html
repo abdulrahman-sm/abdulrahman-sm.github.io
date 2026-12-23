@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b5e9b" />
+  <meta name="description" content="تفاصيل الخبر | النادي اليمني للسياحة والسيارات" />
+  <title id="pageDocTitle">تفاصيل الخبر | النادي اليمني للسياحة والسيارات</title>
+  <link rel="icon" href="assets/img/yctalogo.png" type="image/png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .news-page-hero {
+      background: linear-gradient(135deg, #06385e 0%, #0b5e9b 60%, #1676bd 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 60px 0 55px;
+      text-align: center;
+      color: #fff;
+    }
+    .news-page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 80% 50%, rgba(22,118,189,.45) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 20% 50%, rgba(56,152,221,.3) 0%, transparent 70%);
+    }
+    .news-page-hero .container { position: relative; z-index: 1; }
+    .news-page-hero .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .84rem;
+      color: rgba(255,255,255,.82);
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .news-page-hero .breadcrumb a { color: #bae6fd; }
+    .news-page-hero .breadcrumb a:hover { color: #fff; }
+    .news-page-hero h1 {
+      font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+      font-weight: 900;
+      max-width: 850px;
+      margin: 0 auto;
+      line-height: 1.4;
+    }
+
+    .article-wrap {
+      max-width: 900px;
+      margin: -30px auto 0;
+      position: relative;
+      z-index: 2;
+    }
+    .article-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .article-cover {
+      position: relative;
+      max-height: 460px;
+      overflow: hidden;
+      background: var(--bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .article-cover img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+    }
+    .article-cover.no-img {
+      height: 240px;
+      background: var(--gradient);
+      color: rgba(255,255,255,.55);
+      font-size: 4rem;
+    }
+    .article-body {
+      padding: 2.2rem 2.5rem;
+    }
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .article-cat {
+      background: var(--primary-xlight);
+      color: var(--primary);
+      font-size: .82rem;
+      font-weight: 800;
+      padding: .35rem .9rem;
+      border-radius: 100px;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .article-date {
+      color: var(--text-muted);
+      font-size: .88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .article-date i { color: var(--primary); }
+
+    .article-content p {
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 2;
+      margin-bottom: 1.2rem;
+    }
+    .article-highlights {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .article-highlights h4 {
+      font-size: .95rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: .6rem;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .article-highlights h4 i { color: var(--primary); }
+    .article-highlights ul {
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+    }
+    .article-highlights li {
+      font-size: .92rem;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: .5rem;
+    }
+    .article-highlights li i { color: var(--primary); margin-top: .25rem; }
+
+    .article-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .art-btn-group {
+      display: flex;
+      gap: .75rem;
+      flex-wrap: wrap;
+    }
+    .art-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .65rem 1.4rem;
+      border-radius: 100px;
+      font-size: .88rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .art-btn.primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .art-btn.primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .art-btn.outline {
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      background: #fff;
+    }
+    .art-btn.outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    .related-section {
+      max-width: 900px;
+      margin: 3.5rem auto 0;
+    }
+    .related-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .related-title i { color: var(--primary); }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.4rem;
+    }
+
+    @media (max-width: 768px) {
+      .article-body { padding: 1.4rem; }
+      .related-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ══════════════════════════════════════════
+     TOPBAR
+══════════════════════════════════════════ -->
+<div id="topbar">
+  <div class="container">
+    <div class="topbar-inner">
+      <div class="topbar-contact">
+        <a href="mailto:ycta@universalyemen.com">
+          <i class="bi bi-envelope-fill"></i>
+          <span>ycta@universalyemen.com</span>
+        </a>
+        <a href="tel:+96701215774">
+          <i class="bi bi-telephone-fill"></i>
+          <span>+967 01 215 774</span>
+        </a>
+      </div>
+      <div class="topbar-social">
+        <a href="https://twitter.com/yemen_club" target="_blank"><i class="bi bi-twitter-x"></i></a>
+        <a href="https://www.facebook.com/yemenclubta/" target="_blank"><i class="bi bi-facebook"></i></a>
+        <a href="https://www.instagram.com/ycta_yemen" target="_blank"><i class="bi bi-instagram"></i></a>
+        <a href="https://www.linkedin.com/company/universalyemen/" target="_blank"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════ -->
+<header id="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-emblem" style="background:none;box-shadow:none;padding:0;overflow:visible;">
+          <img src="assets/img/yctalogo.png"
+               alt="YCTA Logo"
+               class="site-logo-img"
+               onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<i class=\'bi bi-award-fill\' style=\'color:#0b5e9b;font-size:1.5rem;\'></i>')" />
+        </div>
+        <div class="logo-text">
+          <span class="logo-ar">النادي اليمني</span>
+          <span class="logo-sub">للسياحة والسيارات · YCTA</span>
+        </div>
+      </a>
+
+      <nav id="navbar" class="navbar">
+        <ul>
+          <li><a href="index.html"                        class="nav-link">الرئيسية</a></li>
+          <li><a href="index.html#about"                  class="nav-link">من نحن</a></li>
+          <li><a href="index.html#services"               class="nav-link">خدماتنا</a></li>
+          <li><a href="index.html#book"                   class="nav-link">دفتر المرور</a></li>
+          <li><a href="index.html#international-license"  class="nav-link">الرخص الدولية</a></li>
+          <li><a href="index.html#branches"               class="nav-link">فروعنا</a></li>
+          <li><a href="news.html"                         class="nav-link active">الأخبار</a></li>
+          <li><a href="index.html#contact"                class="nav-link">تواصل معنا</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-btn" id="langToggle" onclick="toggleLang()">
+          <i class="bi bi-translate"></i>
+          <span id="langLabel">EN</span>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle"><i class="bi bi-list"></i></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════
+     NEWS DETAIL HERO
+══════════════════════════════════════════ -->
+<div class="news-page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html"><i class="bi bi-house-fill"></i> الرئيسية</a>
+      <i class="bi bi-chevron-left"></i>
+      <a href="news.html">الأخبار</a>
+      <i class="bi bi-chevron-left"></i>
+      <span>تفاصيل الخبر</span>
+    </div>
+    <h1 id="articleHeroTitle">تفاصيل الخبر</h1>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ARTICLE BODY
+══════════════════════════════════════════ -->
+<section style="padding: 0 0 80px;">
+  <div class="container">
+
+    <div class="article-wrap" data-aos="fade-up">
+      <article class="article-card" id="articleContainer">
+        <!-- Populated by JS -->
+      </article>
+    </div>
+
+    <div class="related-section" data-aos="fade-up">
+      <h3 class="related-title"><i class="bi bi-newspaper"></i> أخبار أخرى للنادي</h3>
+      <div class="related-grid" id="relatedGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer id="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="fc">
+          <div class="f-logo">
+            <div class="f-logo-icon" style="background:#ffffff;box-shadow:0 4px 12px rgba(0,0,0,.15);padding:5px;border-radius:12px;overflow:hidden;width:54px;height:54px;">
+              <img src="assets/img/yctalogo.png" alt="YCTA"
+                   style="width:100%;height:100%;object-fit:contain;"
+                   onerror="this.style.display='none'" />
+            </div>
+            <div>
+              <strong>النادي اليمني للسياحة والسيارات</strong>
+              <small>YCTA</small>
+            </div>
+          </div>
+          <p>شركة خدمية خاصة، إحدى شركات مجموعة العالمية، متخصصة في تقديم الخدمات الدولية للسيارات والسياحة.</p>
+          <div class="f-social">
+            <a href="https://twitter.com/yemen_club" target="_blank"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://www.facebook.com/yemenclubta/" target="_blank"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.instagram.com/ycta_yemen" target="_blank"><i class="bi bi-instagram"></i></a>
+            <a href="https://www.linkedin.com/company/universalyemen/" target="_blank"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="fc">
+          <h5>روابط مفيدة</h5>
+          <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="index.html#about">من نحن</a></li>
+            <li><a href="index.html#book">دفتر المرور الجمركي</a></li>
+            <li><a href="index.html#international-license">الرخص الدولية</a></li>
+            <li><a href="index.html#branches">فروعنا</a></li>
+          </ul>
+        </div>
+        <div class="fc">
+          <h5>خدماتنا</h5>
+          <ul>
+            <li><a href="index.html#book">دفتر المرور الجمركي</a></li>
+            <li><a href="index.html#international-license">رخصة السواقة الدولية</a></li>
+            <li><a href="index.html#services">وثائق التأمين</a></li>
+          </ul>
+        </div>
+        <div class="fc">
+          <h5>تواصل معنا</h5>
+          <div class="f-contact-list">
+            <p><i class="bi bi-geo-alt-fill"></i> صنعاء، شارع الزبيري قبل جولة عصر جوار يمن موبايل</p>
+            <p><i class="bi bi-telephone-fill"></i> <a href="tel:+96701215774">+967 01 215 774</a></p>
+            <p><i class="bi bi-envelope-fill"></i> <a href="mailto:ycta@universalyemen.com">ycta@universalyemen.com</a></p>
+          </div>
+          <div class="f-universal">
+            <span style="display:block;margin-bottom:.6rem;font-size:.85rem;font-weight:700;color:#fff;">إحدى شركاتنا</span>
+            <a href="https://universalyemen.com/" target="_blank" style="display:inline-block;">
+              <img src="assets/img/universal-white.png" alt="Universal Group"
+                   style="max-height:92px;max-width:210px;display:block;opacity:1;"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
+              <strong style="display:none;color:rgba(255,255,255,.9);">Universal Group</strong>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2024 النادي اليمني للسياحة والسيارات. جميع الحقوق محفوظة.</p>
+      <p>تم التطوير بواسطة <span style="color:#ffffff;font-weight:600;">عبدالرحمن سمير</span></p>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({ duration: 700, once: true, offset: 50 });
+
+const defaultNewsData = [
+  {
+    id: 1,
+    title: 'الشيباني يقوم بزيارة خاصة للجمعية العمانية للسيارات',
+    date: 'منذ سنتين',
+    img: 'assets/img/news-1.jpg',
+    category: 'أخبار النادي',
+    paragraphs: [
+      'قام رئيس مجلس إدارة النادي اليمني للسياحة والسيارات (YCTA) بزيارة رسمية خاصة إلى مقر الجمعية العمانية للسيارات في سلطنة عُمان، في إطار تعزيز أواصر التعاون المشترك بين الأندية الشقيقة الأعضاء في الاتحاد الدولي للسيارات (FIA) والاتحاد الدولي للسياحة (AIT).',
+      'وتم خلال الزيارة الاطلاع على أحدث الأنظمة والخدمات المقدمة للمسافرين وأصحاب المركبات، بما في ذلك إجراءات إصدار رخص القيادة الدولية ودفاتر المرور الجمركي (Carnet de Passages en Douane)، وبحث سبل تبادل الخبرات وتسهيل حركة التنقل البري والسياحي للمسافرين بين البلدين الشقيقين.',
+      'وأشاد الجانبان بمتانة العلاقات المهنية التي تجمع بين النادي اليمني والجمعية العمانية، مؤكدين أهمية استمرار التنسيق المشترك لرفع جودة الخدمات المقدمة وفق أعلى المعايير الدولية المعتمدة.'
+    ],
+    highlights: [
+      'تعزيز التعاون وتبادل الخبرات مع الجمعية العمانية للسيارات.',
+      'مناقشة تطوير خدمات رخص السواقة الدولية ودفاتر المرور الجمركي.',
+      'تسهيل إجراءات المسافرين وأصحاب المركبات وفق معايير FIA و AIT.'
+    ]
+  },
+  {
+    id: 2,
+    title: 'تكريم الإدارة العليا وموظفي القطاع التجاري',
+    date: 'منذ 3 سنوات',
+    img: 'assets/img/news-3.jpg',
+    category: 'أخبار النادي',
+    paragraphs: [
+      'أقام النادي اليمني للسياحة والسيارات (YCTA) احتفالية خاصة لتكريم الإدارة العليا وموظفي القطاع التجاري، تقديراً لجهودهم المتميزة وعطائهم المتواصل في خدمة عملاء النادي وتطوير منظومة العمل.',
+      'وشهد التكريم استعراض أبرز الإنجازات التي تحققت في مجال إصدار دفاتر المرور الجمركي ورخص السواقة الدولية وخدمات التأمين، والنجاح في تلبية احتياجات العملاء عبر المقر الرئيسي في صنعاء وكافة الفروع والوكلاء المعتمدين داخل اليمن وخارجها.',
+      'وأكدت قيادة النادي خلال الحفل أن الكوادر البشرية المؤهلة هي الركيزة الأساسية لنجاح النادي واستمرار ريادته منذ تأسيسه عام 1990 كجهة رائدة ومعتمدة في الجمهورية اليمنية.'
+    ],
+    highlights: [
+      'تقدير جهود الإدارة العليا وفريق القطاع التجاري في تحقيق الأهداف.',
+      'الارتقاء بمستوى خدمة العملاء وسرعة إنجاز المعاملات.',
+      'تعزيز روح العمل الجماعي والتميز المؤسسي داخل النادي.'
+    ]
+  },
+  {
+    id: 3,
+    title: 'حصول النادي اليمني للسياحة والسيارات على درع التميز',
+    date: 'منذ 3 سنوات',
+    img: 'assets/img/news-2.jpg',
+    category: 'أخبار النادي',
+    paragraphs: [
+      'تُوّج النادي اليمني للسياحة والسيارات (YCTA) بالحصول على درع التميز، تقديراً لدوره الريادي والتزامه المستمر بالمعايير الدولية في مجال خدمات السيارات والسياحة على المستوى المحلي والإقليمي.',
+      'ويأتي هذا التكريم تتويجاً لمسيرة النادي الممتدة لأكثر من ثلاثة عقود منذ عام 1990، بوصفه الجهة المعتمدة في اليمن لإصدار دفتر المرور الجمركي ورخصة السواقة الدولية وعضواً فاعلاً في كل من FIA و AIT و ARSO و IRU.',
+      'ويواصل النادي التزامه بتقديم خدمات موثوقة وميسرة لجميع المسافرين وأصحاب المركبات، بما يعكس الثقة الدولية التي يحظى بها.'
+    ],
+    highlights: [
+      'حصول النادي على درع التميز نظير التزامه بالمعايير الدولية.',
+      'شهادة تقدير لمسيرة رائدة بدأت منذ عام 1990.',
+      'اعتماد متواصل لدى أربع منظمات واتحادات دولية كبرى.'
+    ]
+  }
+];
+
+function fixImg(src) {
+  if (!src) return '';
+  if (src.includes('1709101868')) return 'assets/img/news-1.jpg';
+  if (src.includes('1673358098')) return 'assets/img/news-3.jpg';
+  if (src.includes('1673344236')) return 'assets/img/news-2.jpg';
+  return src;
+}
+
+function getNewsData() {
+  try {
+    const saved = localStorage.getItem('ycta_admin_content');
+    if (saved) {
+      const data = JSON.parse(saved);
+      if (data.newsItems && data.newsItems.length > 0) {
+        return data.newsItems.map(item => {
+          const fallback = defaultNewsData.find(d => String(d.id) === String(item.id));
+          return {
+            ...fallback,
+            ...item,
+            img: fixImg(item.img),
+            paragraphs: item.paragraphs || (fallback ? fallback.paragraphs : [item.excerpt || item.title]),
+            highlights: item.highlights || (fallback ? fallback.highlights : null)
+          };
+        });
+      }
+    }
+  } catch(e) {}
+  return defaultNewsData;
+}
+
+function esc(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+const params = new URLSearchParams(window.location.search);
+const newsId = params.get('id') || '1';
+const allNews = getNewsData();
+const article = allNews.find(n => String(n.id) === String(newsId)) || allNews[0];
+
+if (article) {
+  document.title = article.title + ' | النادي اليمني للسياحة والسيارات';
+  document.getElementById('articleHeroTitle').textContent = article.title;
+
+  const container = document.getElementById('articleContainer');
+  const paragraphsHtml = (article.paragraphs || [article.excerpt || '']).map(p => `<p>${esc(p)}</p>`).join('');
+  const highlightsHtml = article.highlights && article.highlights.length ? `
+    <div class="article-highlights">
+      <h4><i class="bi bi-check2-circle"></i> أبرز محاور الخبر</h4>
+      <ul>
+        ${article.highlights.map(h => `<li><i class="bi bi-check-lg"></i> <span>${esc(h)}</span></li>`).join('')}
+      </ul>
+    </div>
+  ` : '';
+
+  container.innerHTML = `
+    <div class="article-cover${!article.img ? ' no-img' : ''}">
+      ${article.img
+        ? `<img src="${esc(article.img)}" alt="${esc(article.title)}" onerror="this.parentElement.classList.add('no-img');this.outerHTML='<i class=\\'bi bi-newspaper\\'></i>'" />`
+        : `<i class="bi bi-newspaper"></i>`}
+    </div>
+    <div class="article-body">
+      <div class="article-meta">
+        <span class="article-cat"><i class="bi bi-bookmark-fill"></i> ${esc(article.category || 'أخبار النادي')}</span>
+        <span class="article-date"><i class="bi bi-clock"></i> ${esc(article.date || '')}</span>
+      </div>
+      <div class="article-content">
+        ${paragraphsHtml}
+        ${highlightsHtml}
+      </div>
+      <div class="article-actions">
+        <div class="art-btn-group">
+          <a href="news.html" class="art-btn primary"><i class="bi bi-arrow-right"></i> العودة إلى الأخبار</a>
+          <a href="index.html" class="art-btn outline"><i class="bi bi-house-fill"></i> الصفحة الرئيسية</a>
+        </div>
+        <button type="button" class="art-btn outline" onclick="copyArticleLink(this)">
+          <i class="bi bi-share-fill"></i> نسخ رابط الخبر
+        </button>
+      </div>
+    </div>
+  `;
+
+  // Related news
+  const related = allNews.filter(n => String(n.id) !== String(article.id)).slice(0, 2);
+  const relGrid = document.getElementById('relatedGrid');
+  if (relGrid) {
+    relGrid.innerHTML = related.map(item => `
+      <div class="news-card">
+        <div class="nc-img${!item.img ? ' no-img' : ''}">
+          ${item.img ? `<img src="${esc(item.img)}" alt="${esc(item.title)}" onerror="this.parentElement.classList.add('no-img')" loading="lazy" />` : ''}
+          <div class="nc-cat">${esc(item.category || 'أخبار النادي')}</div>
+        </div>
+        <div class="nc-body">
+          <div class="nc-meta"><i class="bi bi-clock"></i> <span>${esc(item.date)}</span></div>
+          <h4><a href="news-detail.html?id=${encodeURIComponent(item.id)}">${esc(item.title)}</a></h4>
+          <a href="news-detail.html?id=${encodeURIComponent(item.id)}" class="nc-read">اقرأ المزيد <i class="bi bi-arrow-left"></i></a>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+function copyArticleLink(btn) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      const old = btn.innerHTML;
+      btn.innerHTML = '<i class="bi bi-check2"></i> تم نسخ الرابط';
+      setTimeout(() => { btn.innerHTML = old; }, 2000);
+    });
+  }
+}
+
+document.getElementById('mobileToggle')?.addEventListener('click', () => {
+  document.getElementById('navbar').classList.toggle('open');
+});
+
+window.addEventListener('scroll', () => {
+  const sp = document.getElementById('scrollProgress');
+  const bt = document.getElementById('backToTop');
+  const hd = document.getElementById('header');
+  const pct = (document.documentElement.scrollTop / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  if (sp) sp.style.width = pct + '%';
+  if (bt) bt.classList.toggle('visible', window.scrollY > 400);
+  if (hd) hd.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+document.getElementById('backToTop')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+function toggleLang() {
+  const btn = document.getElementById('langLabel');
+  const isAr = document.documentElement.lang === 'ar';
+  document.documentElement.lang = isAr ? 'en' : 'ar';
+  document.documentElement.dir = isAr ? 'ltr' : 'rtl';
+  if (btn) btn.textContent = isAr ? 'AR' : 'EN';
+}
+</script>
+</body>
+</html>

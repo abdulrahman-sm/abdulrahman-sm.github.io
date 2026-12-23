@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم | YCTA Admin</title>
+  <link rel="icon" href="assets/img/yctalogo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/admin.css" />
+</head>
+<body class="admin-body">
+
+<!-- ══════════════════════ LOGIN SCREEN ══════════════════════ -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon"><i class="bi bi-award-fill"></i></div>
+      <h2>النادي اليمني للسياحة والسيارات</h2>
+      <p>لوحة تحكم الأدمن</p>
+    </div>
+    <form id="loginForm" onsubmit="doLogin(event)">
+      <div class="form-group">
+        <label><i class="bi bi-person-fill"></i> اسم المستخدم</label>
+        <input type="text" id="loginUser" placeholder="admin" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label><i class="bi bi-lock-fill"></i> كلمة المرور</label>
+        <div class="pass-wrap">
+          <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" />
+          <button type="button" onclick="togglePass()"><i class="bi bi-eye" id="eyeIcon"></i></button>
+        </div>
+      </div>
+      <div id="loginError" class="login-error" style="display:none">
+        <i class="bi bi-exclamation-triangle-fill"></i> اسم المستخدم أو كلمة المرور غير صحيحة
+      </div>
+      <button type="submit" class="login-btn">
+        <i class="bi bi-box-arrow-in-right"></i> دخول
+      </button>
+    </form>
+    <div class="login-hint" style="display:none;">
+      <i class="bi bi-info-circle"></i>
+      المستخدم: <strong>admin</strong> &nbsp;|&nbsp; كلمة المرور: <strong>ycta2024</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ ADMIN DASHBOARD ══════════════════════ -->
+<div id="adminPanel" class="admin-panel" style="display:none">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sl-icon"><i class="bi bi-award-fill"></i></div>
+      <div class="sl-text">
+        <strong>YCTA Admin</strong>
+        <small>لوحة التحكم</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">الرئيسية</div>
+      <a href="#" class="snav active" data-tab="dashboard"><i class="bi bi-grid-fill"></i> <span>لوحة التحكم</span></a>
+
+      <div class="nav-section-label">تصميم الموقع</div>
+      <a href="#" class="snav" data-tab="hero"><i class="bi bi-image-fill"></i> <span>قسم الهيرو</span></a>
+      <a href="#" class="snav" data-tab="general"><i class="bi bi-info-circle-fill"></i> <span>عن الشركة</span></a>
+      <a href="#" class="snav" data-tab="stats"><i class="bi bi-bar-chart-fill"></i> <span>الإحصائيات</span></a>
+      <a href="#" class="snav" data-tab="services"><i class="bi bi-card-list"></i> <span>الخدمات والأسعار</span></a>
+      <a href="#" class="snav" data-tab="news"><i class="bi bi-newspaper"></i> <span>الأخبار</span></a>
+      <a href="#" class="snav" data-tab="newspage"><i class="bi bi-file-earmark-text-fill"></i> <span>صفحة الأخبار</span></a>
+      <a href="#" class="snav" data-tab="gallery"><i class="bi bi-images"></i> <span>معرض الصور</span></a>
+      <a href="#" class="snav" data-tab="branches"><i class="bi bi-buildings-fill"></i> <span>الفروع</span></a>
+      <a href="#" class="snav" data-tab="contact"><i class="bi bi-telephone-fill"></i> <span>التواصل</span></a>
+
+      <div class="nav-section-label">الإعدادات</div>
+      <a href="#" class="snav" data-tab="appearance"><i class="bi bi-palette-fill"></i> <span>الألوان والمظهر</span></a>
+      <a href="#" class="snav" data-tab="social"><i class="bi bi-share-fill"></i> <span>التواصل الاجتماعي</span></a>
+      <a href="#" class="snav" data-tab="security"><i class="bi bi-shield-lock-fill"></i> <span>الأمان وكلمة المرور</span></a>
+
+      <div class="nav-section-label">النظام</div>
+      <a href="index.html" target="_blank" class="snav"><i class="bi bi-eye-fill"></i> <span>عرض الموقع</span></a>
+      <a href="#" class="snav" onclick="resetAll(event)"><i class="bi bi-arrow-counterclockwise"></i> <span>إعادة الضبط</span></a>
+      <a href="#" class="snav" onclick="doLogout(event)"><i class="bi bi-box-arrow-left"></i> <span>تسجيل الخروج</span></a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="admin-main">
+
+    <!-- Top Bar -->
+    <div class="admin-topbar">
+      <button class="sidebar-toggle" id="sidebarToggle"><i class="bi bi-list"></i></button>
+      <h1 class="page-title" id="pageTitle">لوحة التحكم</h1>
+      <div class="atb-actions">
+        <button class="btn-save-all" onclick="saveAll()">
+          <i class="bi bi-cloud-check-fill"></i> حفظ التغييرات
+        </button>
+        <div class="admin-avatar"><i class="bi bi-person-fill"></i></div>
+      </div>
+    </div>
+
+    <!-- Save Toast -->
+    <div class="save-toast" id="saveToast">
+      <i class="bi bi-check-circle-fill"></i> تم حفظ التغييرات بنجاح!
+    </div>
+
+    <!-- ─── TAB: Dashboard ─── -->
+    <div class="tab-content active" id="tab-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card blue">
+          <i class="bi bi-card-heading"></i>
+          <div>
+            <strong>رخصة السواقة الدولية</strong>
+            <span>$25 | $50</span>
+          </div>
+        </div>
+        <div class="stat-card green">
+          <i class="bi bi-journal-bookmark-fill"></i>
+          <div>
+            <strong>دفتر المرور الجمركي</strong>
+            <span>$500 + $3,000 ضمان</span>
+          </div>
+        </div>
+        <div class="stat-card orange">
+          <i class="bi bi-buildings-fill"></i>
+          <div>
+            <strong>الفروع والوكلاء</strong>
+            <span>9 مواقع</span>
+          </div>
+        </div>
+        <div class="stat-card purple">
+          <i class="bi bi-newspaper"></i>
+          <div>
+            <strong>الأخبار</strong>
+            <span id="newsCount">3 أخبار</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-card">
+          <h4><i class="bi bi-lightning-charge-fill"></i> روابط سريعة</h4>
+          <div class="quick-links">
+            <button onclick="switchTab('news')"><i class="bi bi-plus-circle-fill"></i> إضافة خبر</button>
+            <button onclick="switchTab('services')"><i class="bi bi-pencil-fill"></i> تعديل الأسعار</button>
+            <button onclick="switchTab('gallery')"><i class="bi bi-image-fill"></i> إضافة صورة</button>
+            <button onclick="switchTab('contact')"><i class="bi bi-telephone-fill"></i> تعديل التواصل</button>
+          </div>
+        </div>
+        <div class="dash-card">
+          <h4><i class="bi bi-info-circle-fill"></i> معلومات الموقع</h4>
+          <div class="info-list">
+            <div class="info-row"><span>اسم الشركة</span><strong>النادي اليمني للسياحة والسيارات</strong></div>
+            <div class="info-row"><span>الرمز</span><strong>YCTA</strong></div>
+            <div class="info-row"><span>التأسيس</span><strong>1990</strong></div>
+            <div class="info-row"><span>المجموعة</span><strong>Universal Group</strong></div>
+            <div class="info-row"><span>المطور</span><strong>عبدالرحمن سمير</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TAB: General Settings ─── -->
+    <div class="tab-content" id="tab-general">
+      <div class="section-card">
+        <h3><i class="bi bi-gear-fill"></i> الإعدادات العامة للموقع</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>اسم الشركة (عربي)</label>
+            <input type="text" id="g_company_ar" value="النادي اليمني للسياحة والسيارات" />
+          </div>
+          <div class="form-group">
+            <label>اسم الشركة (إنجليزي)</label>
+            <input type="text" id="g_company_en" value="Yemen Club for Touring and Automobile" />
+          </div>
+          <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="g_email" value="ycta@universalyemen.com" />
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف</label>
+            <input type="text" id="g_phone" value="+967 01 215 774" />
+          </div>
+          <div class="form-group">
+            <label>رابط تويتر/X</label>
+            <input type="url" id="g_twitter" value="https://twitter.com/yemen_club" />
+          </div>
+          <div class="form-group">
+            <label>رابط فيسبوك</label>
+            <input type="url" id="g_facebook" value="https://www.facebook.com/yemenclubta/" />
+          </div>
+          <div class="form-group">
+            <label>رابط انستقرام</label>
+            <input type="url" id="g_instagram" value="https://www.instagram.com/ycta_yemen" />
+          </div>
+          <div class="form-group">
+            <label>رابط لينكدإن</label>
+            <input type="url" id="g_linkedin" value="https://www.linkedin.com/company/universalyemen/" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>وصف الشركة (الوصف الظاهر في الفوتر)</label>
+          <textarea id="g_about" rows="3">شركة خدمية خاصة، إحدى شركات مجموعة العالمية، متخصصة في تقديم الخدمات الدولية للسيارات والسياحة.</textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TAB: Services & Prices ─── -->
+    <div class="tab-content" id="tab-services">
+      <div class="section-card">
+        <h3><i class="bi bi-card-heading"></i> رخصة السواقة الدولية</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>السعر لليمنيين (دولار)</label>
+            <div class="input-prefix"><span>$</span><input type="number" id="s_lic_yemeni" value="25" /></div>
+          </div>
+          <div class="form-group">
+            <label>السعر لغير اليمنيين (دولار)</label>
+            <div class="input-prefix"><span>$</span><input type="number" id="s_lic_nonYemeni" value="50" /></div>
+          </div>
+          <div class="form-group full">
+            <label>وصف الخدمة (عربي)</label>
+            <textarea id="s_lic_desc" rows="3">رخصة القيادة الدولية هي وثيقة رسمية تتيح لحاملها قيادة السيارة في أكثر من 150 دولة حول العالم، وتُترجم بيانات رخصتك المحلية إلى أكثر من 12 لغة عالمية.</textarea>
+          </div>
+        </div>
+        <div class="req-editor">
+          <label>المتطلبات</label>
+          <div id="licReqs">
+            <div class="req-item"><input type="text" value="صورة من رخصة السواقة المحلية" /><button onclick="removeReq(this)"><i class="bi bi-trash3-fill"></i></button></div>
+            <div class="req-item"><input type="text" value="صورة من جواز السفر" /><button onclick="removeReq(this)"><i class="bi bi-trash3-fill"></i></button></div>
+            <div class="req-item"><input type="text" value="صورة شخصية رسمية بيضاء 4×6" /><button onclick="removeReq(this)"><i class="bi bi-trash3-fill"></i></button></div>
+          </div>
+          <button class="btn-add-req" onclick="addReq('licReqs')"><i class="bi bi-plus-circle-fill"></i> إضافة متطلب</button>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3><i class="bi bi-journal-bookmark-fill"></i> دفتر المرور الجمركي</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>رسوم التسجيل (دولار)</label>
+            <div class="input-prefix"><span>$</span><input type="number" id="s_book_fee" value="500" /></div>
+          </div>
+          <div class="form-group">
+            <label>الضمان المالي (دولار)</label>
+            <div class="input-prefix"><span>$</span><input type="number" id="s_book_deposit" value="3000" /></div>
+          </div>
+          <div class="form-group full">
+            <label>وصف الخدمة (عربي)</label>
+            <textarea id="s_book_desc" rows="3">دفتر المرور الجمركي (التريبتيك) هو مستند جمركي دولي يستخدم من قبل السائحين الراغبين في استيراد مؤقت لسيارتهم إلى دولة أجنبية، دون دفع رسوم جمركية.</textarea>
+          </div>
+        </div>
+        <div class="req-editor">
+          <label>المتطلبات</label>
+          <div id="bookReqs">
+            <div class="req-item"><input type="text" value="صورة من ملكية السيارة" /><button onclick="removeReq(this)"><i class="bi bi-trash3-fill"></i></button></div>
+            <div class="req-item"><input type="text" value="صورة من البيان الجمركي" /><button onclick="removeReq(this)"><i class="bi bi-trash3-fill"></i></button></div>
+            <div class="req-item"><input type="text" value="ضمانة تجارية سارية معمدة من الغرفة التجارية والمحكمة التجارية" /><button onclick="removeReq(this)"><i class="bi bi-trash3-fill"></i></button></div>
+          </div>
+          <button class="btn-add-req" onclick="addReq('bookReqs')"><i class="bi bi-plus-circle-fill"></i> إضافة متطلب</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TAB: News ─── -->
+    <div class="tab-content" id="tab-news">
+      <div class="section-card">
+        <div class="card-header-row">
+          <h3><i class="bi bi-newspaper"></i> إدارة الأخبار</h3>
+          <button class="btn-add" onclick="addNewsItem()"><i class="bi bi-plus-circle-fill"></i> إضافة خبر جديد</button>
+        </div>
+        <div id="newsList" class="news-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TAB: News Page Settings ─── -->
+    <div class="tab-content" id="tab-newspage">
+      <div class="section-card">
+        <div class="card-header-row">
+          <h3><i class="bi bi-file-earmark-text-fill"></i> إعدادات صفحة الأخبار</h3>
+          <a href="news.html" target="_blank" class="btn-add" style="text-decoration:none;">
+            <i class="bi bi-eye-fill"></i> معاينة الصفحة
+          </a>
+        </div>
+        <p class="form-hint">صفحة الأخبار (<strong>news.html</strong>) تعرض تلقائياً جميع الأخبار المضافة في تبويب "الأخبار". أي خبر تضيفه أو تحذفه هناك سيظهر هنا فور الحفظ.</p>
+
+        <div class="form-group">
+          <label>عنوان صفحة الأخبار (يظهر في التبويب)</label>
+          <input type="text" id="np_title" value="الأخبار | النادي اليمني للسياحة والسيارات" />
+        </div>
+        <div class="form-group">
+          <label>وصف صفحة الأخبار (meta description)</label>
+          <input type="text" id="np_desc" value="آخر أخبار النادي اليمني للسياحة والسيارات" />
+        </div>
+
+        <div class="dash-card" style="margin-top:1.5rem;">
+          <h4><i class="bi bi-info-circle-fill"></i> ملاحظة</h4>
+          <p style="font-size:.88rem;color:var(--mut);margin-top:.5rem;line-height:1.8;">
+            لإضافة أخبار جديدة اذهب إلى تبويب <strong>الأخبار</strong> ثم اضغط "حفظ التغييرات".<br/>
+            ستظهر جميع الأخبار تلقائياً في صفحة الأخبار مع إمكانية البحث والترقيم.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TAB: Gallery ─── -->
+    <div class="tab-content" id="tab-gallery">
+      <div class="section-card">
+        <div class="card-header-row">
+          <h3><i class="bi bi-images"></i> معرض الصور</h3>
+          <button class="btn-add" onclick="addGalleryItem()"><i class="bi bi-plus-circle-fill"></i> إضافة صورة</button>
+        </div>
+        <p class="form-hint">أضف روابط الصور التي تريد عرضها في معرض الأخبار (يمكنك استخدام روابط صور من الإنترنت)</p>
+        <div id="galleryList" class="gallery-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TAB: Branches ─── -->
+    <div class="tab-content" id="tab-branches">
+      <div class="section-card">
+        <div class="card-header-row">
+          <h3><i class="bi bi-buildings-fill"></i> الفروع والوكلاء</h3>
+          <button class="btn-add" onclick="addBranch()"><i class="bi bi-plus-circle-fill"></i> إضافة فرع</button>
+        </div>
+        <div id="branchList" class="branch-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TAB: Security & Accounts ─── -->
+    <div class="tab-content" id="tab-security">
+      <div class="section-card">
+        <h3><i class="bi bi-shield-lock-fill"></i> الأمان وكلمة المرور</h3>
+        <p class="form-hint">غيّر بيانات الدخول للوحة التحكم. لا أحد يعرفها غيرك.</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>اسم المستخدم الحالي</label>
+            <input type="text" id="sec_cur_user" placeholder="اسم المستخدم الحالي" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label>اسم المستخدم الجديد</label>
+            <input type="text" id="sec_new_user" placeholder="اسم مستخدم جديد" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label>كلمة المرور الحالية</label>
+            <input type="password" id="sec_cur_pass" placeholder="••••••••" autocomplete="current-password" />
+          </div>
+          <div class="form-group">
+            <label>كلمة المرور الجديدة</label>
+            <input type="password" id="sec_new_pass" placeholder="••••••••" autocomplete="new-password" />
+          </div>
+          <div class="form-group full">
+            <label>تأكيد كلمة المرور</label>
+            <input type="password" id="sec_confirm_pass" placeholder="••••••••" autocomplete="new-password" />
+          </div>
+        </div>
+        <div id="secMsg" style="display:none;padding:.75rem 1rem;border-radius:8px;margin-bottom:1rem;font-size:.9rem;"></div>
+        <button class="btn-save-all" onclick="updateCredentials()" style="width:auto;">
+          <i class="bi bi-key-fill"></i> تحديث بيانات الدخول
+        </button>
+        <p style="margin-top:1rem;font-size:.82rem;color:var(--mut);">
+          <i class="bi bi-info-circle"></i> بعد التغيير ستحتاج لتسجيل الدخول مجدداً بالبيانات الجديدة.
+        </p>
+      </div>
+
+      <div class="section-card" style="margin-top:1.5rem;">
+        <div class="card-header-row">
+          <h3><i class="bi bi-people-fill"></i> إدارة الحسابات</h3>
+          <button class="btn-add" onclick="addAccount()"><i class="bi bi-plus-circle-fill"></i> إضافة حساب</button>
+        </div>
+        <p class="form-hint">من هنا تقدر تضيف حساب أدمن جديد أو تحذف حساباً موجوداً.</p>
+        <div id="accountsList" style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.25rem;"></div>
+        <button class="btn-save-all" onclick="saveAccountsFromUI()" style="width:auto;">
+          <i class="bi bi-cloud-check-fill"></i> حفظ الحسابات
+        </button>
+      </div>
+    </div>
+
+    <!-- ─── TAB: Hero Section ─── -->
+    <div class="tab-content" id="tab-hero">
+      <div class="section-card">
+        <h3><i class="bi bi-image-fill"></i> قسم الهيرو (الصفحة الرئيسية)</h3>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>العنوان الرئيسي (عربي)</label>
+            <input type="text" id="h_title_ar" value="النادي اليمني للسياحة والسيارات" />
+          </div>
+          <div class="form-group full">
+            <label>العنوان الرئيسي (إنجليزي)</label>
+            <input type="text" id="h_title_en" value="Yemen Club for Touring &amp; Automobile" />
+          </div>
+          <div class="form-group full">
+            <label>الوصف (عربي)</label>
+            <textarea id="h_desc_ar" rows="3">الجهة الوحيدة المعتمدة في اليمن لإصدار دفتر المرور الجمركي ورخصة السواقة الدولية — عضو معتمد لدى FIA وAIT وARSO وIRU.</textarea>
+          </div>
+          <div class="form-group">
+            <label>نص زر "دفتر المرور"</label>
+            <input type="text" id="h_btn1" value="دفتر المرور الجمركي" />
+          </div>
+          <div class="form-group">
+            <label>نص زر "الرخص الدولية"</label>
+            <input type="text" id="h_btn2" value="الرخص الدولية" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TAB: Statistics ─── -->
+    <div class="tab-content" id="tab-stats">
+      <div class="section-card">
+        <h3><i class="bi bi-bar-chart-fill"></i> الإحصائيات (أرقام الهيرو)</h3>
+        <p class="form-hint">هذه الأرقام تظهر أسفل الهيرو مباشرةً في الصفحة الرئيسية.</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>سنة التأسيس</label>
+            <input type="number" id="st_year" value="1990" />
+          </div>
+          <div class="form-group">
+            <label>عدد الدول المعتمدة</label>
+            <input type="number" id="st_countries" value="150" />
+          </div>
+          <div class="form-group">
+            <label>عدد الاتحادات الدولية</label>
+            <input type="number" id="st_unions" value="4" />
+          </div>
+          <div class="form-group">
+            <label>عدد الفروع والوكلاء</label>
+            <input type="number" id="st_branches" value="9" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TAB: Appearance ─── -->
+    <div class="tab-content" id="tab-appearance">
+      <div class="section-card">
+        <h3><i class="bi bi-palette-fill"></i> الألوان والمظهر</h3>
+        <p class="form-hint">غيّر الألوان الرئيسية للموقع. بعد الحفظ ستظهر التغييرات فور إعادة فتح الصفحة الرئيسية.</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>اللون الرئيسي (لون الشعار)</label>
+            <div style="display:flex;align-items:center;gap:.75rem;">
+              <input type="color" id="ap_primary" value="#0b5e9b" style="width:52px;height:42px;border:none;border-radius:8px;cursor:pointer;padding:2px;" />
+              <input type="text" id="ap_primary_hex" value="#0b5e9b" placeholder="#0b5e9b" style="flex:1;" oninput="document.getElementById('ap_primary').value=this.value" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>اللون الثانوي (الدرجة الفاتحة)</label>
+            <div style="display:flex;align-items:center;gap:.75rem;">
+              <input type="color" id="ap_accent" value="#1676bd" style="width:52px;height:42px;border:none;border-radius:8px;cursor:pointer;padding:2px;" />
+              <input type="text" id="ap_accent_hex" value="#1676bd" placeholder="#1676bd" style="flex:1;" oninput="document.getElementById('ap_accent').value=this.value" />
+            </div>
+          </div>
+        </div>
+        <div class="dash-card" style="margin-top:1.25rem;">
+          <h4><i class="bi bi-eye-fill"></i> معاينة الألوان</h4>
+          <div style="display:flex;gap:1rem;margin-top:.75rem;flex-wrap:wrap;">
+            <div id="prev_primary" style="flex:1;min-width:120px;height:60px;border-radius:10px;background:#0b5e9b;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:.85rem;">اللون الرئيسي</div>
+            <div id="prev_accent"  style="flex:1;min-width:120px;height:60px;border-radius:10px;background:#1676bd;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:.85rem;">اللون الثانوي</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TAB: Social Media ─── -->
+    <div class="tab-content" id="tab-social">
+      <div class="section-card">
+        <h3><i class="bi bi-share-fill"></i> التواصل الاجتماعي</h3>
+        <p class="form-hint">أدخل روابط صفحاتكم على منصات التواصل. اتركها فارغة إذا لم تكن موجودة.</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label><i class="bi bi-facebook" style="color:#1877f2"></i> فيسبوك</label>
+            <input type="url" id="soc_facebook" value="https://www.facebook.com/yemenclubta/" placeholder="https://facebook.com/..." />
+          </div>
+          <div class="form-group">
+            <label><i class="bi bi-twitter-x"></i> تويتر / X</label>
+            <input type="url" id="soc_twitter" value="https://twitter.com/yemen_club" placeholder="https://twitter.com/..." />
+          </div>
+          <div class="form-group">
+            <label><i class="bi bi-instagram" style="color:#e1306c"></i> انستقرام</label>
+            <input type="url" id="soc_instagram" value="https://www.instagram.com/ycta_yemen" placeholder="https://instagram.com/..." />
+          </div>
+          <div class="form-group">
+            <label><i class="bi bi-linkedin" style="color:#0077b5"></i> لينكدإن</label>
+            <input type="url" id="soc_linkedin" value="https://www.linkedin.com/company/universalyemen/" placeholder="https://linkedin.com/..." />
+          </div>
+          <div class="form-group">
+            <label><i class="bi bi-youtube" style="color:#ff0000"></i> يوتيوب</label>
+            <input type="url" id="soc_youtube" value="" placeholder="https://youtube.com/..." />
+          </div>
+          <div class="form-group">
+            <label><i class="bi bi-whatsapp" style="color:#25d366"></i> واتساب</label>
+            <input type="tel" id="soc_whatsapp" value="" placeholder="+967..." />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TAB: Contact ─── -->
+    <div class="tab-content" id="tab-contact">
+      <div class="section-card">
+        <h3><i class="bi bi-telephone-fill"></i> معلومات التواصل</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>العنوان (عربي)</label>
+            <input type="text" id="c_addr" value="صنعاء، شارع الزبيري قبل جولة عصر جوار يمن موبايل" />
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف الرئيسي</label>
+            <input type="text" id="c_phone" value="+967 01 215 774" />
+          </div>
+          <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="c_email" value="ycta@universalyemen.com" />
+          </div>
+          <div class="form-group">
+            <label>ساعات الدوام</label>
+            <input type="text" id="c_hours" value="السبت–الأربعاء: 8:00ص–8:00م | الخميس: 8:00ص–2:00م | الجمعة: مغلق" />
+          </div>
+          <div class="form-group full">
+            <label>رابط خريطة Google Maps Embed (src فقط)</label>
+            <input type="url" id="c_map" value="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3814.3!2d44.169439!3d15.341926!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTXCsDIwJzMwLjkiTiA0NMKwMTAnMDkuOCJF!5e0!3m2!1sar!2sym!4v1" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /admin-main -->
+</div><!-- /adminPanel -->
+
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

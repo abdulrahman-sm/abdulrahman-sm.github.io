@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b5e9b" />
+  <meta name="description" content="النادي اليمني للسياحة والسيارات - عضو في FIA وAIT، نقدم رخص القيادة الدولية ودفاتر المرور الجمركي" />
+  <title>النادي اليمني للسياحة والسيارات | YCTA</title>
+  <link rel="icon" href="assets/img/yctalogo.png" type="image/png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+  <!-- GLightbox -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     SPLASH SCREEN
+══════════════════════════════════════════ -->
+<div id="splashScreen">
+  <div class="splash-inner">
+    <div class="splash-ring"></div>
+    <div class="splash-logo-wrap">
+      <img src="assets/img/yctalogo.png"
+           alt="YCTA"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="splash-fallback-icon" style="display:none">
+        <i class="bi bi-award-fill"></i>
+      </div>
+    </div>
+    <h1 class="splash-title">النادي اليمني للسياحة والسيارات</h1>
+    <p class="splash-sub">Yemen Club for Touring &amp; Automobile</p>
+    <div class="splash-dots">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCROLL PROGRESS BAR
+══════════════════════════════════════════ -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ══════════════════════════════════════════
+     TOPBAR
+══════════════════════════════════════════ -->
+<div id="topbar">
+  <div class="container">
+    <div class="topbar-inner">
+      <div class="topbar-contact">
+        <a href="mailto:ycta@universalyemen.com">
+          <i class="bi bi-envelope-fill"></i>
+          <span>ycta@universalyemen.com</span>
+        </a>
+        <a href="tel:+96701215774">
+          <i class="bi bi-telephone-fill"></i>
+          <span>+967 01 215 774</span>
+        </a>
+      </div>
+      <div class="topbar-social">
+        <a href="https://twitter.com/yemen_club" target="_blank" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+        <a href="https://www.facebook.com/yemenclubta/" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="https://www.instagram.com/ycta_yemen" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="https://www.linkedin.com/company/universalyemen/" target="_blank" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HEADER / NAV
+══════════════════════════════════════════ -->
+<header id="header">
+  <div class="container">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="#hero" class="logo">
+        <div class="logo-emblem" id="secret-logo" style="background:none;box-shadow:none;padding:0;overflow:visible;cursor:pointer;">
+          <img src="assets/img/yctalogo.png"
+               alt="YCTA Logo"
+               class="site-logo-img"
+               onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<i class=\'bi bi-award-fill\' style=\'color:#0b5e9b;font-size:1.5rem;\'></i>')" />
+        </div>
+        <div class="logo-text">
+          <span class="logo-ar" data-translate="logo_name">النادي اليمني</span>
+          <span class="logo-sub">للسياحة والسيارات · YCTA</span>
+        </div>
+      </a>
+
+      <!-- Nav -->
+      <nav id="navbar" class="navbar">
+        <ul>
+          <li><a href="#hero"                  class="nav-link active"  data-translate="nav_home">الرئيسية</a></li>
+          <li><a href="#about"                 class="nav-link"         data-translate="nav_about">من نحن</a></li>
+          <li><a href="#services"              class="nav-link"         data-translate="nav_services">خدماتنا</a></li>
+          <li><a href="#book"                  class="nav-link"         data-translate="nav_book">دفتر المرور</a></li>
+          <li><a href="#international-license" class="nav-link"         data-translate="nav_license">الرخص الدولية</a></li>
+          <li><a href="#branches"              class="nav-link"         data-translate="nav_branches">فروعنا</a></li>
+          <li><a href="#news"                  class="nav-link"         data-translate="nav_news">الأخبار</a></li>
+          <li><a href="#contact"               class="nav-link"         data-translate="nav_contact">تواصل معنا</a></li>
+        </ul>
+      </nav>
+
+      <!-- Actions -->
+      <div class="header-actions">
+        <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">
+          <i class="bi bi-translate"></i>
+          <span id="langLabel">EN</span>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="القائمة">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="hero">
+  <!-- Animated background -->
+  <div class="hero-bg">
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-orb orb-3"></div>
+    <div class="hero-arc"></div>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+
+      <!-- Badge -->
+      <div class="hero-badge" data-aos="fade-down">
+        <i class="bi bi-patch-check-fill"></i>
+        <span data-translate="hero_badge">إحدى شركات مجموعة العالمية · Universal Group</span>
+      </div>
+
+      <!-- Title -->
+      <h1 data-aos="fade-up" data-aos-delay="100">
+        <span data-translate="hero_title_1">النادي اليمني</span><br/>
+        <span class="hero-gradient-text" data-translate="hero_title_2">للسياحة والسيارات</span>
+      </h1>
+
+      <!-- Description -->
+      <p class="hero-desc" data-aos="fade-up" data-aos-delay="200" data-translate="hero_desc">
+        عضو في الاتحاد الدولي للسيارات (FIA) والاتحاد الدولي للسياحة (AIT)
+        — نقدم خدمات دولية معتمدة منذ عام 1990
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="hero-btns" data-aos="fade-up" data-aos-delay="300">
+        <a href="#book" class="btn-hero-primary">
+          <i class="bi bi-journal-bookmark-fill"></i>
+          <span data-translate="hero_btn1">دفتر المرور الجمركي</span>
+        </a>
+        <a href="#international-license" class="btn-hero-secondary">
+          <i class="bi bi-card-heading"></i>
+          <span data-translate="hero_btn2">الرخص الدولية</span>
+        </a>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
+        <div class="hero-stat">
+          <strong class="counter" data-target="1990">1990</strong>
+          <span data-translate="stat_since">تأسس عام</span>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="hero-stat">
+          <strong><span class="counter" data-target="150">0</span>+</strong>
+          <span data-translate="stat_countries">دولة معتمدة</span>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="hero-stat">
+          <strong class="counter" data-target="4">0</strong>
+          <span data-translate="stat_unions">اتحادات دولية</span>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="hero-stat">
+          <strong class="counter" data-target="9">0</strong>
+          <span data-translate="stat_branches">فروع ووكلاء</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Official Documents Showcase (left side) -->
+    <div class="hero-visual" data-aos="fade-left" data-aos-delay="200">
+      <div class="hero-showcase">
+        <div class="hs-docs">
+          <a href="#book" class="hs-doc hs-doc-carnet">
+            <div class="hs-doc-img">
+              <img src="assets/img/book-carnet.png" alt="دفتر المرور الجمركي - Carnet de Passages" />
+            </div>
+            <div class="hs-doc-label">
+              <i class="bi bi-journal-bookmark-fill"></i>
+              <div>
+                <strong>دفتر المرور الجمركي</strong>
+                <small>Carnet de Passages</small>
+              </div>
+            </div>
+          </a>
+
+          <a href="#international-license" class="hs-doc hs-doc-idp">
+            <div class="hs-doc-img">
+              <img src="assets/img/license-idp.png" alt="رخصة السواقة الدولية - International Driving Permit" />
+            </div>
+            <div class="hs-doc-label">
+              <i class="bi bi-card-heading"></i>
+              <div>
+                <strong>رخصة السواقة الدولية</strong>
+                <small>International Driving Permit</small>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="hs-unions">
+          <span class="hs-unions-title" data-translate="hvc_title">معتمد لدى الاتحادات الدولية:</span>
+          <div class="hs-unions-logos">
+            <a href="#partners" title="FIA"><img src="assets/img/partner-1.png" alt="FIA" onerror="this.style.display='none'" /></a>
+            <a href="#partners" title="AIT"><img src="assets/img/partner-2.png" alt="AIT" onerror="this.style.display='none'" /></a>
+            <a href="#partners" title="ARSO"><img src="assets/img/partner-3.png" alt="ARSO" onerror="this.style.display='none'" /></a>
+            <a href="#partners" title="IRU"><img src="assets/img/partner-4.png" alt="IRU" onerror="this.style.display='none'" /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <a href="#about" class="scroll-hint">
+    <i class="bi bi-chevron-double-down"></i>
+  </a>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ABOUT
+══════════════════════════════════════════ -->
+<section id="about">
+  <div class="container">
+
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag" data-translate="about_tag">من نحن</span>
+      <h2 data-translate="about_title">النادي اليمني للسياحة والسيارات</h2>
+      <p data-translate="about_sub">شركة خدمية خاصة متخصصة بعضوية الاتحادات الدولية الكبرى</p>
+    </div>
+
+    <div class="about-grid">
+
+      <!-- Visual side -->
+      <div class="about-visual" data-aos="fade-left">
+        <div class="about-img-box">
+          <div class="aib-inner" style="padding:0;overflow:hidden;">
+            <img src="assets/img/about-img.jpg"
+                 alt="من نحن - النادي اليمني للسياحة والسيارات"
+                 style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"
+                 onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#074473,#0b5e9b)';this.parentElement.innerHTML='<i class=\'bi bi-car-front-fill\' style=\'font-size:5rem;opacity:.6;color:#fff;\'></i><div class=\'aib-year\'>Since 1990</div>'" />
+          </div>
+          <div class="aib-badge top">
+            <i class="bi bi-award-fill"></i>
+            <span>FIA <small data-translate="about_member">عضو معتمد</small></span>
+          </div>
+          <div class="aib-badge bottom">
+            <i class="bi bi-globe-americas"></i>
+            <span>AIT <small data-translate="about_member">عضو معتمد</small></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content side -->
+      <div class="about-content" data-aos="fade-right">
+        <p class="about-lead" data-translate="about_lead">
+          كعضو في الاتحاد الدولي للسيارات (FIA)، والاتحاد الدولي للسياحة (AIT)،
+          وحيازته على عضوية المنظمة العربية للسلامة المرورية (ARSO)،
+          ينفرد النادي اليمني بتقديم خدمات متعددة ومعتمدة دولياً.
+        </p>
+
+        <div class="about-features">
+          <div class="af-item" data-aos="fade-up" data-aos-delay="100">
+            <div class="af-icon"><i class="bi bi-card-heading"></i></div>
+            <div class="af-text">
+              <h4 data-translate="af1_title">رخص قيادة دولية معتمدة</h4>
+              <p data-translate="af1_desc">لقيادة السيارات في مختلف أنحاء العالم</p>
+            </div>
+          </div>
+          <div class="af-item" data-aos="fade-up" data-aos-delay="150">
+            <div class="af-icon"><i class="bi bi-journal-bookmark-fill"></i></div>
+            <div class="af-text">
+              <h4 data-translate="af2_title">دفاتر المرور الجمركية "تربتيك"</h4>
+              <p data-translate="af2_desc">تمكن حاملها من السفر بسيارته عبر مختلف الدول</p>
+            </div>
+          </div>
+          <div class="af-item" data-aos="fade-up" data-aos-delay="200">
+            <div class="af-icon"><i class="bi bi-people-fill"></i></div>
+            <div class="af-text">
+              <h4 data-translate="af3_title">تمثيل الأندية الدولية</h4>
+              <p data-translate="af3_desc">الممثل الرسمي للأندية العالمية في اليمن</p>
+            </div>
+          </div>
+          <div class="af-item" data-aos="fade-up" data-aos-delay="250">
+            <div class="af-icon"><i class="bi bi-shield-fill-check"></i></div>
+            <div class="af-text">
+              <h4 data-translate="af4_title">التأمين على السيارات</h4>
+              <p data-translate="af4_desc">للسيارات الداخلة إلى الجمهورية اليمنية</p>
+            </div>
+          </div>
+          <div class="af-item" data-aos="fade-up" data-aos-delay="300">
+            <div class="af-icon"><i class="bi bi-trophy-fill"></i></div>
+            <div class="af-text">
+              <h4 data-translate="af5_title">تنظيم الفعاليات الرياضية</h4>
+              <p data-translate="af5_desc">الإشراف على المسابقات وإدارة الأنشطة</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Counters -->
+    <div class="counters-row" data-aos="fade-up">
+      <div class="counter-box">
+        <i class="bi bi-calendar-check-fill"></i>
+        <strong><span class="counter" data-target="34">0</span>+</strong>
+        <span data-translate="cnt1">سنة خبرة</span>
+      </div>
+      <div class="counter-box">
+        <i class="bi bi-globe2"></i>
+        <strong><span class="counter" data-target="150">0</span>+</strong>
+        <span data-translate="cnt2">دولة معتمدة</span>
+      </div>
+      <div class="counter-box">
+        <i class="bi bi-buildings-fill"></i>
+        <strong><span class="counter" data-target="9">0</span></strong>
+        <span data-translate="cnt3">فروع ووكلاء</span>
+      </div>
+      <div class="counter-box">
+        <i class="bi bi-patch-check-fill"></i>
+        <strong><span class="counter" data-target="4">0</span></strong>
+        <span data-translate="cnt4">عضويات دولية</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SERVICES
+══════════════════════════════════════════ -->
+<section id="services" class="bg-alt">
+  <div class="container">
+
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag" data-translate="srv_tag">خدماتنا</span>
+      <h2 data-translate="srv_title">خدمات دولية من شركة يمنية</h2>
+      <p data-translate="srv_sub">نقدم أرقى الخدمات الدولية المعتمدة لعملائنا</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="srv-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="srv-icon-wrap">
+          <i class="bi bi-card-heading"></i>
+        </div>
+        <div class="srv-label popular" data-translate="label_popular">الأكثر طلباً</div>
+        <h3 data-translate="srv1_title">رخصة السواقة الدولية</h3>
+        <p data-translate="srv1_desc">يمكنك القيام بقيادة سيارتك في أي مكان في العالم بترخيص دولي معتمد صادر عن FIA</p>
+        <div class="srv-price">
+          <span data-translate="from">تبدأ من</span>
+          <strong>$25</strong>
+        </div>
+        <a href="#international-license" class="srv-link" data-translate="know_more">
+          اعرف أكثر <i class="bi bi-arrow-left"></i>
+        </a>
+      </div>
+
+      <div class="srv-card featured" data-aos="fade-up" data-aos-delay="200">
+        <div class="srv-icon-wrap">
+          <i class="bi bi-journal-bookmark-fill"></i>
+        </div>
+        <div class="srv-label exclusive" data-translate="label_exclusive">خدمة حصرية</div>
+        <h3 data-translate="srv2_title">دفتر المرور الجمركي</h3>
+        <p data-translate="srv2_desc">للدخول عبر المنافذ الجمركية بسيارتك الخاصة بشكل قانوني ومعترف به دولياً</p>
+        <div class="srv-price">
+          <span data-translate="reg_fee">رسوم التسجيل</span>
+          <strong>$500</strong>
+        </div>
+        <a href="#book" class="srv-link" data-translate="know_more">
+          اعرف أكثر <i class="bi bi-arrow-left"></i>
+        </a>
+      </div>
+
+      <div class="srv-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="srv-icon-wrap">
+          <i class="bi bi-shield-check"></i>
+        </div>
+        <h3 data-translate="srv3_title">وثائق التأمين</h3>
+        <p data-translate="srv3_desc">للسيارات القادمة إلى الجمهورية اليمنية عبر المنافذ الجمركية</p>
+        <div class="srv-price">
+          <span data-translate="contact_price">تواصل للاستفسار</span>
+        </div>
+        <a href="#contact" class="srv-link" data-translate="contact_us_link">
+          تواصل معنا <i class="bi bi-arrow-left"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     GLOBAL PARTNERS
+══════════════════════════════════════════ -->
+<section id="clients">
+  <div class="container">
+
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag" data-translate="cl_tag">شركاؤنا</span>
+      <h2 data-translate="cl_title">شركاء عالميون</h2>
+      <p data-translate="cl_desc">يتميز النادي اليمني بعضوية كافة الاتحادات العالمية، وصار يمثل كافة الأندية الدولية في اليمن</p>
+    </div>
+
+    <div class="partners-grid" data-aos="fade-up">
+
+      <a href="https://www.fia.com/about-fia/member-clubs/yemen-club-touring-and-automobile" target="_blank" class="partner-card">
+        <div class="p-logo-box">
+          <img src="assets/img/partner-1.png" alt="FIA"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="p-icon-fallback" style="display:none"><i class="bi bi-trophy-fill"></i></div>
+        </div>
+        <strong>FIA</strong>
+        <span data-translate="fia_name">الاتحاد الدولي للسيارات</span>
+      </a>
+
+      <div class="partner-card">
+        <div class="p-logo-box">
+          <img src="assets/img/partner-2.png" alt="AIT"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="p-icon-fallback" style="display:none"><i class="bi bi-globe-americas"></i></div>
+        </div>
+        <strong>AIT</strong>
+        <span data-translate="ait_name">الاتحاد الدولي للسياحة</span>
+      </div>
+
+      <div class="partner-card">
+        <div class="p-logo-box">
+          <img src="assets/img/partner-3.png" alt="ARSO"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="p-icon-fallback" style="display:none"><i class="bi bi-shield-fill-check"></i></div>
+        </div>
+        <strong>ARSO</strong>
+        <span data-translate="arso_name">المنظمة العربية للسلامة المرورية</span>
+      </div>
+
+      <a href="https://www.iru.org/" target="_blank" class="partner-card">
+        <div class="p-logo-box">
+          <img src="assets/img/partner-4.png" alt="IRU"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="p-icon-fallback" style="display:none"><i class="bi bi-truck-front-fill"></i></div>
+        </div>
+        <strong>IRU</strong>
+        <span data-translate="iru_name">الاتحاد الدولي للنقل البري</span>
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CARNET DE PASSAGES (BOOK)
+══════════════════════════════════════════ -->
+<section id="book" class="bg-alt">
+  <div class="container">
+    <div class="detail-grid">
+
+      <!-- Content -->
+      <div class="detail-content" data-aos="fade-left">
+        <span class="section-tag" data-translate="book_tag">خدمة حصرية</span>
+        <h2 data-translate="book_title">دفتر المرور الجمركي</h2>
+        <p data-translate="book_p1">
+          دفتر المرور الجمركي (التريبتيك أو "تربتك") هو مستند جمركي دولي يستخدم من قبل السائحين
+          الراغبين في استيراد مؤقت لسيارتهم إلى دولة أجنبية، دون دفع رسوم جمركية.
+        </p>
+        <p data-translate="book_p2">
+          يعد النادي اليمني للسياحة والسيارات الجهة الوحيدة المخولة بإصدار هذا الدفتر في اليمن،
+          بموجب عضويته في FIA وAIT واتفاقيات الأمم المتحدة للجمارك 1954 و1956 ثم اتفاقية إسطنبول 1990.
+        </p>
+
+        <!-- Requirements -->
+        <div class="req-box">
+          <h4><i class="bi bi-clipboard2-check-fill"></i> <span data-translate="req_title">متطلبات الحصول على دفتر المرور</span></h4>
+          <ul>
+            <li><i class="bi bi-check-circle-fill"></i> <span data-translate="book_r1">صورة من ملكية السيارة</span></li>
+            <li><i class="bi bi-check-circle-fill"></i> <span data-translate="book_r2">صورة من البيان الجمركي</span></li>
+            <li><i class="bi bi-check-circle-fill"></i> <span data-translate="book_r3">ضمانة تجارية سارية معمدة من الغرفة التجارية والمحكمة التجارية</span></li>
+          </ul>
+        </div>
+
+        <!-- Pricing -->
+        <div class="pricing-row">
+          <div class="price-chip">
+            <i class="bi bi-cash-coin"></i>
+            <div>
+              <small data-translate="fees">الرسوم</small>
+              <strong>$500</strong>
+            </div>
+          </div>
+          <div class="price-chip">
+            <i class="bi bi-safe2-fill"></i>
+            <div>
+              <small data-translate="deposit">ضمان مالي (قابل للاسترداد)</small>
+              <strong>$3,000</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual -->
+      <div class="detail-visual" data-aos="fade-right">
+        <div class="dv-card" style="padding:1.5rem;overflow:hidden;min-height:340px;background:linear-gradient(135deg,#074473,#0b5e9b);display:flex;align-items:center;justify-content:center;border-radius:1.2rem;">
+          <img src="assets/img/book-carnet.png"
+               alt="دفتر المرور الجمركي - Carnet de Passages en Douane"
+               style="max-width:100%;max-height:300px;object-fit:contain;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.3);" />
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     INTERNATIONAL DRIVING LICENSE
+══════════════════════════════════════════ -->
+<section id="international-license">
+  <div class="container">
+    <div class="detail-grid reverse">
+
+      <!-- Visual -->
+      <div class="detail-visual" data-aos="fade-left">
+        <div class="dv-card accent" style="padding:1.5rem;overflow:hidden;min-height:340px;background:linear-gradient(135deg,#074473,#0b5e9b);display:flex;align-items:center;justify-content:center;border-radius:1.2rem;">
+          <img src="assets/img/license-idp.png"
+               alt="رخصة السواقة الدولية - International Driving Permit"
+               style="max-width:100%;max-height:300px;object-fit:contain;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.3);" />
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="detail-content" data-aos="fade-right">
+        <span class="section-tag" data-translate="lic_tag">الأكثر طلباً</span>
+        <h2 data-translate="lic_title">رخص السواقة الدولية</h2>
+        <p data-translate="lic_p1">
+          رخصة القيادة الدولية هي وثيقة رسمية تتيح لحاملها قيادة السيارة في أكثر من 150 دولة حول العالم،
+          وتُترجم بيانات رخصتك المحلية إلى أكثر من 12 لغة عالمية.
+        </p>
+        <p data-translate="lic_p2">
+          تصدر وفق اتفاقيتي المرور على الطرق لعامي 1949 و1968، وتُصدر للمقيمين في اليمن سواء أكانوا يمنيين أم غير يمنيين.
+        </p>
+
+        <div class="req-box">
+          <h4><i class="bi bi-clipboard2-check-fill"></i> <span data-translate="req_title">متطلبات الحصول على الرخصة الدولية</span></h4>
+          <ul>
+            <li><i class="bi bi-check-circle-fill"></i> <span data-translate="lic_r1">صورة من رخصة السواقة المحلية</span></li>
+            <li><i class="bi bi-check-circle-fill"></i> <span data-translate="lic_r2">صورة من جواز السفر</span></li>
+            <li><i class="bi bi-check-circle-fill"></i> <span data-translate="lic_r3">صورة شخصية رسمية بيضاء 4×6</span></li>
+          </ul>
+        </div>
+
+        <div class="pricing-row two-col">
+          <div class="price-chip highlight">
+            <i class="bi bi-person-fill"></i>
+            <div>
+              <small data-translate="yemeni_fee">لليمنيين</small>
+              <strong>$25</strong>
+            </div>
+          </div>
+          <div class="price-chip">
+            <i class="bi bi-people-fill"></i>
+            <div>
+              <small data-translate="non_yemeni_fee">لغير اليمنيين</small>
+              <strong>$50</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     BRANCHES
+══════════════════════════════════════════ -->
+<section id="branches" class="bg-alt">
+  <div class="container">
+
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag" data-translate="br_tag">فروعنا</span>
+      <h2 data-translate="br_title">فروعنا ووكلاؤنا</h2>
+      <p data-translate="br_sub">تسعدنا خدمتكم في فروعنا حول العالم</p>
+    </div>
+
+    <div class="branches-grid">
+
+      <div class="branch-card main" data-aos="fade-up" data-aos-delay="50">
+        <div class="bc-flag">🇾🇪</div>
+        <div class="bc-type hq" data-translate="br_hq">المركز الرئيسي</div>
+        <h4 data-translate="br1_city">صنعاء</h4>
+        <p data-translate="br1_addr">شارع الزبيري قبل جولة عصر جوار يمن موبايل</p>
+        <a href="tel:+96701215774" class="bc-phone"><i class="bi bi-telephone-fill"></i> +967 01 215 774</a>
+      </div>
+
+      <div class="branch-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="bc-flag">🇾🇪</div>
+        <div class="bc-type branch" data-translate="br_branch">فرع</div>
+        <h4 data-translate="br2_city">عدن</h4>
+        <p data-translate="br2_addr">جولة السفينة، بداية شارع التسعين</p>
+        <a href="tel:+96702328282" class="bc-phone"><i class="bi bi-telephone-fill"></i> +967 02 328 282</a>
+      </div>
+
+      <div class="branch-card" data-aos="fade-up" data-aos-delay="150">
+        <div class="bc-flag">🇪🇬</div>
+        <div class="bc-type agent" data-translate="br_agent">وكيل</div>
+        <h4 data-translate="br3_city">مصر · كاستيل للتجارة</h4>
+        <p data-translate="br3_addr">وكيل بيع رخصة السواقة الدولية</p>
+        <a href="tel:+201202027003" class="bc-phone"><i class="bi bi-telephone-fill"></i> +20 120 202 7003</a>
+      </div>
+
+      <div class="branch-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="bc-flag">🇪🇬</div>
+        <div class="bc-type agent" data-translate="br_agent">وكيل</div>
+        <h4 data-translate="br4_city">مصر · سيزنال جلوبال</h4>
+        <p data-translate="br4_addr">وكيل بيع رخصة السواقة الدولية</p>
+        <a href="tel:+201003062223" class="bc-phone"><i class="bi bi-telephone-fill"></i> +20 100 306 2223</a>
+      </div>
+
+      <div class="branch-card" data-aos="fade-up" data-aos-delay="250">
+        <div class="bc-flag">🇲🇾</div>
+        <div class="bc-type agent" data-translate="br_agent">وكيل</div>
+        <h4 data-translate="br5_city">ماليزيا · سيزنال جلوبال</h4>
+        <p data-translate="br5_addr">وكيل بيع رخصة السواقة الدولية</p>
+        <a href="tel:+601111611183" class="bc-phone"><i class="bi bi-telephone-fill"></i> +60 111 161 1183</a>
+      </div>
+
+      <div class="branch-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="bc-flag">🇲🇾</div>
+        <div class="bc-type agent" data-translate="br_agent">وكيل</div>
+        <h4 data-translate="br6_city">ماليزيا · مجموعة الشيباني</h4>
+        <p data-translate="br6_addr">وكيل بيع رخصة السواقة الدولية</p>
+        <a href="tel:+601115005002" class="bc-phone"><i class="bi bi-telephone-fill"></i> +60 111 500 5002</a>
+      </div>
+
+      <div class="branch-card" data-aos="fade-up" data-aos-delay="350">
+        <div class="bc-flag">🇹🇷</div>
+        <div class="bc-type agent" data-translate="br_agent">وكيل</div>
+        <h4 data-translate="br7_city">تركيا · إسطنبول</h4>
+        <p data-translate="br7_addr">محمد العلفي — وكيل رخصة السواقة الدولية</p>
+        <a href="tel:+905073202424" class="bc-phone"><i class="bi bi-telephone-fill"></i> +90 507 320 2424</a>
+      </div>
+
+      <div class="branch-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="bc-flag">🇪🇹</div>
+        <div class="bc-type agent" data-translate="br_agent">وكيل</div>
+        <h4 data-translate="br8_city">إثيوبيا · أديس أبابا</h4>
+        <p data-translate="br8_addr">عماد — وكيل رخصة السواقة الدولية</p>
+        <a href="tel:+967770119434" class="bc-phone"><i class="bi bi-telephone-fill"></i> +967 770 119 434</a>
+      </div>
+
+      <div class="branch-card" data-aos="fade-up" data-aos-delay="450">
+        <div class="bc-flag">🇬🇷</div>
+        <div class="bc-type agent" data-translate="br_agent">وكيل</div>
+        <h4 data-translate="br9_city">اليونان · أثينا</h4>
+        <p data-translate="br9_addr">وكيل بيع رخصة السواقة الدولية</p>
+        <a href="tel:+306944445200" class="bc-phone"><i class="bi bi-telephone-fill"></i> +30 694 444 5200</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     NEWS
+══════════════════════════════════════════ -->
+<section id="news">
+  <div class="container">
+
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag" data-translate="news_tag">أخبارنا</span>
+      <h2 data-translate="news_title">آخر الأخبار</h2>
+      <p data-translate="news_sub">آخر أخبار النادي اليمني للسياحة والسيارات</p>
+    </div>
+
+    <!-- News Cards -->
+    <div class="news-grid">
+
+      <div class="news-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="nc-img">
+          <img src="assets/img/news-1.jpg"
+               alt="الشيباني يقوم بزيارة خاصة للجمعية العمانية للسيارات"
+               onerror="this.parentElement.classList.add('no-img')" loading="lazy" />
+          <div class="nc-cat" data-translate="news_cat">أخبار النادي</div>
+        </div>
+        <div class="nc-body">
+          <div class="nc-meta">
+            <i class="bi bi-clock"></i>
+            <span data-translate="n1_date">منذ سنتين</span>
+          </div>
+          <h4><a href="news-detail.html?id=1" data-translate="n1_title">الشيباني يقوم بزيارة خاصة للجمعية العمانية للسيارات</a></h4>
+          <a href="news-detail.html?id=1" class="nc-read" data-translate="read_more">
+            اقرأ المزيد <i class="bi bi-arrow-left"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="news-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="nc-img">
+          <img src="assets/img/news-3.jpg"
+               alt="تكريم الإدارة العليا وموظفي القطاع التجاري"
+               onerror="this.parentElement.classList.add('no-img')" loading="lazy" />
+          <div class="nc-cat" data-translate="news_cat">أخبار النادي</div>
+        </div>
+        <div class="nc-body">
+          <div class="nc-meta">
+            <i class="bi bi-clock"></i>
+            <span data-translate="n2_date">منذ 3 سنوات</span>
+          </div>
+          <h4><a href="news-detail.html?id=2" data-translate="n2_title">تكريم الإدارة العليا وموظفي القطاع التجاري</a></h4>
+          <a href="news-detail.html?id=2" class="nc-read" data-translate="read_more">
+            اقرأ المزيد <i class="bi bi-arrow-left"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="news-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="nc-img">
+          <img src="assets/img/news-2.jpg"
+               alt="حصول النادي على درع التميز"
+               onerror="this.parentElement.classList.add('no-img')" loading="lazy" />
+          <div class="nc-cat" data-translate="news_cat">أخبار النادي</div>
+        </div>
+        <div class="nc-body">
+          <div class="nc-meta">
+            <i class="bi bi-clock"></i>
+            <span data-translate="n3_date">منذ 3 سنوات</span>
+          </div>
+          <h4><a href="news-detail.html?id=3" data-translate="n3_title">حصول النادي اليمني للسياحة والسيارات على درع التميز</a></h4>
+          <a href="news-detail.html?id=3" class="nc-read" data-translate="read_more">
+            اقرأ المزيد <i class="bi bi-arrow-left"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ━━━ Photo Gallery at Bottom (as requested) ━━━ -->
+    <div class="news-gallery" data-aos="fade-up">
+      <h4 class="gallery-heading" data-translate="gallery_title">
+        <i class="bi bi-images"></i> معرض صور النادي
+      </h4>
+      <div class="gallery-grid">
+        <a href="assets/img/news-1.jpg" class="glightbox g-item" data-gallery="ycta-gallery" data-title="الشيباني يقوم بزيارة خاصة للجمعية العمانية للسيارات">
+          <img src="assets/img/news-1.jpg" alt="صورة 1" loading="lazy" onerror="this.closest('.g-item').classList.add('img-err')" />
+          <div class="g-overlay"><i class="bi bi-zoom-in"></i></div>
+        </a>
+        <a href="assets/img/news-3.jpg" class="glightbox g-item" data-gallery="ycta-gallery" data-title="تكريم الإدارة العليا">
+          <img src="assets/img/news-3.jpg" alt="صورة 2" loading="lazy" onerror="this.closest('.g-item').classList.add('img-err')" />
+          <div class="g-overlay"><i class="bi bi-zoom-in"></i></div>
+        </a>
+        <a href="assets/img/news-2.jpg" class="glightbox g-item" data-gallery="ycta-gallery" data-title="درع التميز">
+          <img src="assets/img/news-2.jpg" alt="صورة 3" loading="lazy" onerror="this.closest('.g-item').classList.add('img-err')" />
+          <div class="g-overlay"><i class="bi bi-zoom-in"></i></div>
+        </a>
+        <a href="assets/img/about-img.jpg" class="glightbox g-item wide" data-gallery="ycta-gallery" data-title="مقر النادي اليمني للسياحة والسيارات">
+          <img src="assets/img/about-img.jpg" alt="صورة 4" loading="lazy" onerror="this.closest('.g-item').classList.add('img-err')" />
+          <div class="g-overlay"><i class="bi bi-zoom-in"></i></div>
+        </a>
+        <a href="assets/img/book-carnet.png" class="glightbox g-item" data-gallery="ycta-gallery" data-title="دفتر المرور الجمركي">
+          <img src="assets/img/book-carnet.png" alt="صورة 5" loading="lazy" onerror="this.closest('.g-item').classList.add('img-err')" />
+          <div class="g-overlay"><i class="bi bi-zoom-in"></i></div>
+        </a>
+        <a href="assets/img/license-idp.png" class="glightbox g-item" data-gallery="ycta-gallery" data-title="رخصة السواقة الدولية">
+          <img src="assets/img/license-idp.png" alt="صورة 6" loading="lazy" onerror="this.closest('.g-item').classList.add('img-err')" />
+          <div class="g-overlay"><i class="bi bi-zoom-in"></i></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="text-center mt-4" data-aos="fade-up">
+      <a href="news.html" class="btn-outline-primary" data-translate="all_news">
+        عرض جميع الأخبار <i class="bi bi-arrow-left"></i>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CALL TO ACTION
+══════════════════════════════════════════ -->
+<section id="cta">
+  <div class="cta-bg">
+    <div class="cta-blob b1"></div>
+    <div class="cta-blob b2"></div>
+  </div>
+  <div class="container">
+    <div class="cta-inner" data-aos="fade-up">
+      <h2 data-translate="cta_title">هل تحتاج مساعدة؟</h2>
+      <p data-translate="cta_desc">إذا كان لديك أي استفسار أو اقتراح حول أي خدمة من خدماتنا، يمكنك التواصل معنا في أي وقت.</p>
+      <div class="cta-btns">
+        <a href="tel:+96701215774" class="cta-btn-p">
+          <i class="bi bi-telephone-fill"></i>
+          <span data-translate="cta_call">اتصل بنا الآن</span>
+        </a>
+        <a href="mailto:ycta@universalyemen.com" class="cta-btn-s">
+          <i class="bi bi-envelope-fill"></i>
+          <span data-translate="cta_mail">راسلنا عبر البريد</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════ -->
+<section id="contact" class="bg-alt">
+  <div class="container">
+
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag" data-translate="ct_tag">تواصل معنا</span>
+      <h2 data-translate="ct_title">يمكنك التواصل معنا</h2>
+      <p data-translate="ct_sub">عبر زيارة أقرب فرع إليك أو عبر التالي</p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-cards" data-aos="fade-left">
+        <div class="ct-card">
+          <div class="ct-icon"><i class="bi bi-clock-fill"></i></div>
+          <div class="ct-info">
+            <h5 data-translate="ct_hours_h">ساعات الدوام</h5>
+            <p data-translate="ct_hours">السبت–الأربعاء: 8:00ص–8:00م<br>الخميس: 8:00ص–2:00م<br>الجمعة: مغلق</p>
+          </div>
+        </div>
+        <div class="ct-card">
+          <div class="ct-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div class="ct-info">
+            <h5 data-translate="ct_addr_h">العنوان</h5>
+            <p data-translate="ct_addr">صنعاء، شارع الزبيري قبل جولة عصر جوار يمن موبايل</p>
+          </div>
+        </div>
+        <div class="ct-card">
+          <div class="ct-icon"><i class="bi bi-telephone-fill"></i></div>
+          <div class="ct-info">
+            <h5 data-translate="ct_phone_h">رقم الهاتف</h5>
+            <a href="tel:+96701215774">+967 01 215 774</a>
+          </div>
+        </div>
+        <div class="ct-card">
+          <div class="ct-icon"><i class="bi bi-envelope-fill"></i></div>
+          <div class="ct-info">
+            <h5 data-translate="ct_email_h">البريد الإلكتروني</h5>
+            <a href="mailto:ycta@universalyemen.com">ycta@universalyemen.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-map" data-aos="fade-right">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3814.3!2d44.169439!3d15.341926!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTXCsDIwJzMwLjkiTiA0NMKwMTAnMDkuOCJF!5e0!3m2!1sar!2sym!4v1"
+          width="100%" height="420" style="border:0;border-radius:16px;" allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer id="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Col 1 -->
+        <div class="fc">
+          <div class="f-logo">
+            <div class="f-logo-icon" style="background:#ffffff;box-shadow:0 4px 12px rgba(0,0,0,.15);padding:5px;border-radius:12px;overflow:hidden;width:54px;height:54px;">
+            <img src="assets/img/yctalogo.png"
+                 alt="YCTA Logo"
+                 style="width:100%;height:100%;object-fit:contain;"
+                 onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<i class=\'bi bi-award-fill\' style=\'color:#0b5e9b;font-size:1.3rem;\'></i>')" />
+          </div>
+            <div>
+              <strong data-translate="footer_name">النادي اليمني للسياحة والسيارات</strong>
+              <small>YCTA</small>
+            </div>
+          </div>
+          <p data-translate="footer_about">
+            شركة خدمية خاصة، إحدى شركات مجموعة العالمية، متخصصة في تقديم الخدمات الدولية للسيارات والسياحة.
+          </p>
+          <div class="f-social">
+            <a href="https://twitter.com/yemen_club" target="_blank"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://www.facebook.com/yemenclubta/" target="_blank"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.instagram.com/ycta_yemen" target="_blank"><i class="bi bi-instagram"></i></a>
+            <a href="https://www.linkedin.com/company/universalyemen/" target="_blank"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="fc">
+          <h5 data-translate="f_links">روابط مفيدة</h5>
+          <ul>
+            <li><a href="#hero"                  data-translate="nav_home">الرئيسية</a></li>
+            <li><a href="#about"                 data-translate="nav_about">من نحن</a></li>
+            <li><a href="#book"                  data-translate="nav_book">دفتر المرور الجمركي</a></li>
+            <li><a href="#international-license" data-translate="nav_license">الرخص الدولية</a></li>
+            <li><a href="#branches"              data-translate="nav_branches">فروعنا</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="fc">
+          <h5 data-translate="f_services">خدماتنا</h5>
+          <ul>
+            <li><a href="#book"                  data-translate="srv2_title">دفتر المرور الجمركي</a></li>
+            <li><a href="#international-license" data-translate="srv1_title">رخصة السواقة الدولية</a></li>
+            <li><a href="#services"              data-translate="srv3_title">وثائق التأمين</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4 -->
+        <div class="fc">
+          <h5 data-translate="f_contact">تواصل معنا</h5>
+          <div class="f-contact-list">
+            <p><i class="bi bi-geo-alt-fill"></i> <span data-translate="ct_addr">صنعاء، شارع الزبيري قبل جولة عصر جوار يمن موبايل</span></p>
+            <p><i class="bi bi-telephone-fill"></i> <a href="tel:+96701215774">+967 01 215 774</a></p>
+            <p><i class="bi bi-envelope-fill"></i> <a href="mailto:ycta@universalyemen.com">ycta@universalyemen.com</a></p>
+          </div>
+          <div class="f-universal">
+            <span data-translate="f_one_of" style="display:block;margin-bottom:.6rem;font-size:.85rem;font-weight:700;color:#fff;">إحدى شركاتنا</span>
+            <a href="https://universalyemen.com/" target="_blank" style="display:inline-block;">
+              <img src="assets/img/universal-white.png"
+                   alt="Universal Group"
+                   style="max-height:92px;max-width:210px;display:block;opacity:1;"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
+              <strong style="display:none;color:rgba(255,255,255,.9);font-size:.9rem;">Universal Group | المجموعة العالمية</strong>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2024 <span data-translate="footer_name">النادي اليمني للسياحة والسيارات</span>. <span data-translate="f_rights">جميع الحقوق محفوظة.</span></p>
+      <p><span data-translate="f_dev">تم التطوير بواسطة</span> <span style="color:#ffffff;font-weight:600;">عبدالرحمن سمير</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     FLOATING BUTTONS
+══════════════════════════════════════════ -->
+<button class="back-to-top" id="backToTop" aria-label="العودة للأعلى">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+
+<!-- ══════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════ -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+<script src="assets/js/translate.js"></script>
+<script src="assets/js/main.js"></script>
+
+<!-- Splash Screen Logic -->
+<script>
+(function(){
+  var splash = document.getElementById('splashScreen');
+  if (!splash) return;
+  // Show once per session
+  if (sessionStorage.getItem('ycta_splashed')) {
+    splash.style.display = 'none';
+    return;
+  }
+  setTimeout(function(){
+    splash.classList.add('hide');
+    setTimeout(function(){
+      splash.style.display = 'none';
+      sessionStorage.setItem('ycta_splashed','1');
+    }, 750);
+  }, 2800);
+})();
+</script>
+
+<!-- Secret Admin Access -->
+<script>
+(function(){
+  var clicks = 0, timer;
+  var logo = document.getElementById('secret-logo');
+  if(!logo) return;
+  logo.addEventListener('click', function(e){
+    e.preventDefault();
+    clicks++;
+    clearTimeout(timer);
+    if(clicks >= 4){
+      clicks = 0;
+      window.location.href = 'admin.html';
+    }
+    timer = setTimeout(function(){ clicks = 0; }, 1500);
+  });
+})();
+</script>
+
+</body>
+</html>
