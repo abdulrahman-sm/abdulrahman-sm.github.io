@@ -84,6 +84,7 @@
       contact_wa: 'واتساب مباشر',
       contact_phone: 'اتصال هاتفي',
       contact_email: 'البريد الإلكتروني (اضغط للنسخ)',
+      contact_github: 'حسابي على GitHub',
       contact_loc: 'الموقع',
       form_title: 'أرسل رسالة سريعة',
       form_name: 'الاسم',
@@ -178,6 +179,7 @@
       contact_wa: 'Direct WhatsApp',
       contact_phone: 'Phone Call',
       contact_email: 'Email (click to copy)',
+      contact_github: 'GitHub Profile',
       contact_loc: 'Location',
       form_title: 'Send a Quick Message',
       form_name: 'Name',
@@ -311,12 +313,23 @@
 
   function renderSocials() {
     const s = data.social || {};
-    const html = Object.keys(s)
-      .filter((k) => s[k] && s[k].trim())
-      .map((k) => `<a class="social-icon-btn" href="${escapeHtml(s[k])}" target="_blank" rel="noopener" aria-label="${k}" title="${k}">${socialSvg(k)}</a>`)
+    const labels = {
+      github: 'GitHub',
+      linkedin: 'LinkedIn',
+      instagram: 'Instagram',
+      twitter: 'X',
+      behance: 'Behance',
+      website: 'Website'
+    };
+    const activeKeys = Object.keys(s).filter((k) => s[k] && s[k].trim());
+    const heroHtml = activeKeys
+      .map((k) => `<a class="social-pill-btn" href="${escapeHtml(s[k])}" target="_blank" rel="noopener" aria-label="${labels[k] || k}">${socialSvg(k)}<span>${escapeHtml(labels[k] || k)}</span></a>`)
       .join('');
-    document.getElementById('heroSocials').innerHTML = html;
-    document.getElementById('footerSocials').innerHTML = html;
+    const footerHtml = activeKeys
+      .map((k) => `<a class="social-icon-btn" href="${escapeHtml(s[k])}" target="_blank" rel="noopener" aria-label="${k}" title="${labels[k] || k}">${socialSvg(k)}</a>`)
+      .join('');
+    document.getElementById('heroSocials').innerHTML = heroHtml;
+    document.getElementById('footerSocials').innerHTML = footerHtml;
   }
 
   function renderLogoDock() {
@@ -621,6 +634,16 @@
           <strong>${escapeHtml(c.email)}</strong>
         </div>
       </div>
+      ${(data.social && data.social.github && data.social.github.trim()) ? `
+      <a class="contact-card" href="${escapeHtml(data.social.github)}" target="_blank" rel="noopener">
+        <span class="contact-ico">
+          ${socialSvg('github')}
+        </span>
+        <div>
+          <small>${escapeHtml(t('contact_github'))}</small>
+          <strong>${escapeHtml(data.social.github.replace(/^https?:\/\//, ''))}</strong>
+        </div>
+      </a>` : ''}
       <div class="contact-card">
         <span class="contact-ico">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>

@@ -644,6 +644,31 @@ html[dir="ltr"] .icon-dir {
   width: 18px;
   height: 18px;
 }
+.social-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(15, 24, 46, 0.78);
+  border: 1px solid rgba(0, 229, 255, 0.34);
+  color: #e6f2ff;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: all 0.25s ease;
+}
+.social-pill-btn svg {
+  width: 18px;
+  height: 18px;
+  color: var(--cyan);
+}
+.social-pill-btn:hover {
+  border-color: var(--cyan);
+  background: rgba(0, 229, 255, 0.14);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 229, 255, 0.24);
+}
 
 /* Portrait Stage */
 .hero-visual {

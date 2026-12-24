@@ -4,7 +4,7 @@
    ========================================================= */
 
 (function () {
-  const STORAGE_KEY = 'asm_portfolio_data_v2';
+  const STORAGE_KEY = 'asm_portfolio_data_v3';
   const AUTH_KEY = 'asm_portfolio_admin_session_v1';
 
   const DEFAULT_DATA = {
