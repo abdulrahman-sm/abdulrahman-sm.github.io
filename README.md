@@ -5,11 +5,11 @@
 Interactive bilingual (Arabic RTL / English LTR) developer portfolio showcasing completed web and mobile projects, hosted via GitHub Pages.
 
 ## Live Links
-- **Portfolio / الموقع الشخصي:** https://a776747771-ops.github.io/
-- **Al-Malek Trading & Importing Co.:** https://a776747771-ops.github.io/almalek-website/
-- **Yemen Club for Touring & Automobile (YCTA):** https://a776747771-ops.github.io/ycta-website/
-- **Global Insurance Co.:** https://a776747771-ops.github.io/global-insurance/
-- **nana_cornerr | Luxury Chocolate Store:** https://a776747771-ops.github.io/chocolate-store/
+- **Portfolio / الموقع الشخصي:** https://abdulrahman-sm.github.io/
+- **Al-Malek Trading & Importing Co.:** https://abdulrahman-sm.github.io/almalek-website/
+- **Yemen Club for Touring & Automobile (YCTA):** https://abdulrahman-sm.github.io/ycta-website/
+- **Global Insurance Co.:** https://abdulrahman-sm.github.io/global-insurance/
+- **nana_cornerr | Luxury Chocolate Store:** https://abdulrahman-sm.github.io/chocolate-store/
 
 ## Tech Stack
 - **Web:** HTML5, CSS3, Vanilla JavaScript (ES6+), Responsive Design, RTL/LTR i18n
@@ -17,6 +17,7 @@ Interactive bilingual (Arabic RTL / English LTR) developer portfolio showcasing 
 - **Tools:** Visual Studio Code, Git, GitHub
 
 ## Contact
+- **GitHub:** https://github.com/abdulrahman-sm
 - **Email:** a776747771@gmail.com
 - **Phone / WhatsApp:** +967 776747771
 - **Location:** Sana'a, Yemen
