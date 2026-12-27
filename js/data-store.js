@@ -4,7 +4,7 @@
    ========================================================= */
 
 (function () {
-  const STORAGE_KEY = 'asm_portfolio_data_v4';
+  const STORAGE_KEY = 'asm_portfolio_data_v5';
   const AUTH_KEY = 'asm_portfolio_admin_session_v1';
 
   const DEFAULT_DATA = {
@@ -67,7 +67,7 @@
     social: {
       github: 'https://github.com/abdulrahman-sm',
       linkedin: '',
-      instagram: '',
+      instagram: 'https://www.instagram.com/9tt_d',
       twitter: '',
       behance: '',
       website: ''

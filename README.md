@@ -18,6 +18,7 @@ Interactive bilingual (Arabic RTL / English LTR) developer portfolio showcasing 
 
 ## Contact
 - **GitHub:** https://github.com/abdulrahman-sm
+- **Instagram:** https://www.instagram.com/9tt_d
 - **Email:** a776747771@gmail.com
 - **Phone / WhatsApp:** +967 776747771
 - **Location:** Sana'a, Yemen

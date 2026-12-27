@@ -85,6 +85,7 @@
       contact_phone: 'اتصال هاتفي',
       contact_email: 'البريد الإلكتروني (اضغط للنسخ)',
       contact_github: 'حسابي على GitHub',
+      contact_instagram: 'حسابي على إنستغرام',
       contact_loc: 'الموقع',
       form_title: 'أرسل رسالة سريعة',
       form_name: 'الاسم',
@@ -180,6 +181,7 @@
       contact_phone: 'Phone Call',
       contact_email: 'Email (click to copy)',
       contact_github: 'GitHub Profile',
+      contact_instagram: 'Instagram',
       contact_loc: 'Location',
       form_title: 'Send a Quick Message',
       form_name: 'Name',
@@ -642,6 +644,16 @@
         <div>
           <small>${escapeHtml(t('contact_github'))}</small>
           <strong>${escapeHtml(data.social.github.replace(/^https?:\/\//, ''))}</strong>
+        </div>
+      </a>` : ''}
+      ${(data.social && data.social.instagram && data.social.instagram.trim()) ? `
+      <a class="contact-card" href="${escapeHtml(data.social.instagram)}" target="_blank" rel="noopener">
+        <span class="contact-ico">
+          ${socialSvg('instagram')}
+        </span>
+        <div>
+          <small>${escapeHtml(t('contact_instagram'))}</small>
+          <strong>${escapeHtml(data.social.instagram.replace(/^https?:\/\/(www\.)?/, ''))}</strong>
         </div>
       </a>` : ''}
       <div class="contact-card">
