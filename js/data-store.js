@@ -4,14 +4,14 @@
    ========================================================= */
 
 (function () {
-  const STORAGE_KEY = 'asm_portfolio_data_v9';
+  const STORAGE_KEY = 'asm_portfolio_data_v10';
   const AUTH_KEY = 'asm_portfolio_admin_session_v1';
 
   const DEFAULT_DATA = {
     meta: {
       adminPassword: '2026',
       defaultLang: 'ar',
-      updatedAt: '2026-12-21'
+      updatedAt: '2026-12-28'
     },
     profile: {
       nameAr: 'عبدالرحمن سمير عبدالله مهيوب',
@@ -169,31 +169,31 @@
         featured: true
       },
       {
-        id: 'baqqala',
-        nameAr: 'تطبيق بقالة — إدارة الزبائن والديون',
-        nameEn: 'Baqqala — Customer & Debt Manager App',
+        id: 'warrad',
+        nameAr: 'تطبيق ورّد — إدارة المبيعات والديون والمخزون',
+        nameEn: 'Warrad — Sales, Debts & Inventory Manager App',
         category: 'app',
         year: '2026',
-        logo: 'assets/images/projects/baqqala-logo.png',
+        logo: 'assets/images/projects/warrad-logo.png',
         logoPlate: false,
-        cover: 'assets/images/projects/baqqala-logo.png',
+        cover: 'assets/images/projects/warrad-logo.png',
         url: '',
         urlLabelAr: 'تفاصيل التطبيق',
         urlLabelEn: 'View App Details',
-        shortAr: 'تطبيق جوال متكامل مبني بـ Flutter وFirebase لإدارة الزبائن والديون والمنتجات والباركود والفواتير والتقارير المالية لجميع أنواع المتاجر.',
-        shortEn: 'Full-stack Flutter & Firebase mobile app built for managing customers, debts, inventory, barcode scanning, PDF invoices, and analytics for retail stores.',
+        shortAr: 'تطبيق جوال متكامل مبني بـ Flutter وFirebase لإدارة المبيعات النقدية والآجلة والديون والعملاء والمخزون والباركود والفواتير لجميع أنواع المتاجر والتجّار.',
+        shortEn: 'Full-stack Flutter & Firebase mobile app for all types of shops and merchants — managing cash & credit sales, customer debts, inventory, expiry dates, barcode scanning, PDF invoices, and financial analytics.',
         featuresAr: [
-          'ربط سحابي كامل مع Firebase Auth وCloud Firestore',
-          'إدارة الزبائن والديون والمدفوعات والمشتريات والموردين',
-          'ماسح باركود مدمج لإضافة المنتجات والبيع النقدي بسرعة',
-          'رسوم بيانية وتقارير مالية وتصدير فواتير PDF والطباعة والمشاركة',
+          'مصمم لجميع الأنشطة التجارية مع وحدات وتصنيفات مرنة ومخصصة وتتبع تواريخ الإنتاج والانتهاء',
+          'ربط سحابي آمن مع Firebase Auth وCloud Firestore وقواعد حماية مخصصة لكل متجر',
+          'إدارة العملاء والديون وسندات القبض والمشتريات والمرتجعات والموردين بضغطات سريعة',
+          'ماسح باركود مدمج، فواتير PDF وتقارير CSV ورسوم بيانية تفاعلية',
           'قفل بالبصمة، دعم عملات متعددة، نسخ احتياطي واستعادة، ولوحة أدمن للاشتراكات'
         ],
         featuresEn: [
-          'Cloud backend powered by Firebase Auth & Cloud Firestore',
-          'Customers, debts, payments, purchases & suppliers management',
-          'Built-in barcode scanner for fast product & cash sales',
-          'Interactive charts, financial reports & PDF invoice printing/sharing',
+          'Built for all shop types with custom units/categories and production & expiry date tracking',
+          'Secure cloud backend with Firebase Auth, Cloud Firestore & strict per-merchant security rules',
+          'Customers, debts, fast payments, cash sales, returns, purchases & suppliers management',
+          'Built-in barcode scanner, PDF invoices, CSV exports & interactive financial charts',
           'Biometric lock, multi-currency, backup/restore & admin subscription panel'
         ],
         tech: ['Flutter', 'Dart', 'Firebase', 'Firestore', 'fl_chart', 'PDF'],
