@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة التحكم | nana_cornerr</title>
+  <title>لوحة الإدارة | NaNa Corner</title>
   <link rel="stylesheet" href="css/admin.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>" />
+  <link rel="icon" href="images/ig/logo.jpg" type="image/jpeg" />
 </head>
 <body>
 
 <!-- ═══════════════════ SIDEBAR ═══════════════════ -->
 <aside class="admin-sidebar" id="adminSidebar">
   <div class="sidebar-brand">
-    <span class="icon">🍫</span>
+    <img src="images/ig/logo.jpg" alt="NaNa Corner" style="width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid var(--mauve);" />
     <div>
-      <span class="name">nana_cornerr</span>
-      <span class="sub">Admin Panel</span>
+      <span class="name" style="font-family:'Playfair Display',serif;">NaNa Corner</span>
+      <span class="sub" dir="ltr">@nana_cornerr</span>
     </div>
   </div>
 
@@ -27,10 +27,13 @@
 
     <div class="nav-section-label">إدارة المحتوى</div>
     <div class="sidebar-nav-item" data-tab="products" onclick="switchTab('products',this)">
-      <span class="nav-icon">🍫</span> المنتجات
+      <span class="nav-icon">🍫</span> التشكيلات والمنتجات
+    </div>
+    <div class="sidebar-nav-item" data-tab="reels" onclick="switchTab('reels',this)">
+      <span class="nav-icon">🎬</span> الفيديوهات والريلز
     </div>
     <div class="sidebar-nav-item" data-tab="content" onclick="switchTab('content',this)">
-      <span class="nav-icon">✏️</span> محتوى الصفحة
+      <span class="nav-icon">✏️</span> نصوص الصفحة الرئيسية
     </div>
     <div class="sidebar-nav-item" data-tab="categories" onclick="switchTab('categories',this)">
       <span class="nav-icon">📂</span> الأقسام
@@ -38,16 +41,16 @@
 
     <div class="nav-section-label">الإعدادات</div>
     <div class="sidebar-nav-item" data-tab="settings" onclick="switchTab('settings',this)">
-      <span class="nav-icon">⚙️</span> إعدادات المتجر
+      <span class="nav-icon">⚙️</span> إعدادات البيانات
     </div>
   </nav>
 
   <div class="sidebar-footer">
     <div class="admin-profile">
-      <div class="admin-avatar">👨‍💼</div>
+      <div class="admin-avatar">👑</div>
       <div class="admin-info">
-        <div class="name">الادمن</div>
-        <div class="role">مدير النظام</div>
+        <div class="name">إدارة NaNa Corner</div>
+        <div class="role">مدير الموقع</div>
       </div>
     </div>
     <button class="btn-logout" onclick="adminLogout()">🚪 تسجيل الخروج</button>
@@ -56,7 +59,6 @@
 
 <!-- ═══════════════════ MAIN CONTENT ═══════════════════ -->
 <main class="admin-main">
-  <!-- Topbar -->
   <div class="admin-topbar">
     <h1 class="topbar-title" id="topbarTitle">📊 لوحة التحكم</h1>
     <div class="topbar-actions">
@@ -75,47 +77,52 @@
           <div class="stat-icon">🍫</div>
           <div class="stat-info">
             <span class="num" id="stat-products">12</span>
-            <span class="label">منتج</span>
+            <span class="label">تشكيلة ومنتج</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎬</div>
+          <div class="stat-info">
+            <span class="num" id="stat-reels">3</span>
+            <span class="label">فيديو / ريل</span>
           </div>
         </div>
         <div class="stat-card">
           <div class="stat-icon">📂</div>
           <div class="stat-info">
             <span class="num">6</span>
-            <span class="label">قسم</span>
+            <span class="label">أقسام رئيسية</span>
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon">⭐</div>
+          <div class="stat-icon">📸</div>
           <div class="stat-info">
-            <span class="num">4.8</span>
-            <span class="label">متوسط التقييم</span>
-          </div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">👥</div>
-          <div class="stat-info">
-            <span class="num">50K+</span>
-            <span class="label">عميل</span>
+            <span class="num">12.5K</span>
+            <span class="label">متابع إنستجرام</span>
           </div>
         </div>
       </div>
 
       <div class="admin-card">
-        <h3>🚀 مرحباً بك في لوحة التحكم!</h3>
-        <p style="color:var(--text-muted);margin-bottom:20px;">يمكنك من هنا إدارة جميع جوانب متجرك — المنتجات، الأقسام، وتخصيص محتوى الصفحة الرئيسية.</p>
+        <h3>✨ أهلاً بك في لوحة إدارة NaNa Corner!</h3>
+        <p style="color:var(--text-muted);margin-bottom:20px;">
+          يمكنك إضافة أو تعديل صواني الأعراس وبوفيهات السويت ومشروبات البار، بالإضافة إلى إدارة روابط الفيديوهات والريلز ونصوص الصفحة الرئيسية مباشرةً.
+        </p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
           <button class="btn btn-gold" onclick="switchTab('products',document.querySelector('[data-tab=products]'))">
-            🍫 إدارة المنتجات
+            🍫 إدارة التشكيلات
+          </button>
+          <button class="btn btn-outline" onclick="switchTab('reels',document.querySelector('[data-tab=reels]'))">
+            🎬 إدارة الفيديوهات
           </button>
           <button class="btn btn-outline" onclick="switchTab('content',document.querySelector('[data-tab=content]'))">
-            ✏️ تعديل المحتوى
+            ✏️ تعديل النصوص
           </button>
         </div>
       </div>
 
       <div class="admin-card">
-        <h3>📋 آخر المنتجات المضافة</h3>
+        <h3>📋 أحدث التشكيلات</h3>
         <div id="dashRecentProducts"></div>
       </div>
     </div>
@@ -123,66 +130,69 @@
     <!-- ════════ PRODUCTS TAB ════════ -->
     <div class="tab-panel" id="tab-products">
       <div class="section-hdr">
-        <h2>🍫 إدارة المنتجات</h2>
-        <button class="btn btn-gold" onclick="openAddModal()">＋ إضافة منتج جديد</button>
+        <h2>🍫 إدارة التشكيلات والمنتجات</h2>
+        <button class="btn btn-gold" onclick="openAddModal()">＋ إضافة تشكيلة جديدة</button>
       </div>
 
       <div class="products-table-wrap">
         <table class="products-table">
           <thead>
             <tr>
-              <th>المنتج</th>
+              <th>التشكيلة</th>
               <th>القسم</th>
-              <th>السعر</th>
-              <th>التقييم</th>
+              <th>السعر / الوصف</th>
+              <th>الشارة</th>
               <th>الإجراءات</th>
             </tr>
           </thead>
-          <tbody id="productsTableBody">
-            <!-- Injected by JS -->
-          </tbody>
+          <tbody id="productsTableBody"></tbody>
         </table>
+      </div>
+    </div>
+
+    <!-- ════════ REELS TAB ════════ -->
+    <div class="tab-panel" id="tab-reels">
+      <div class="section-hdr">
+        <h2>🎬 إدارة الفيديوهات والريلز</h2>
+        <button class="btn btn-gold" onclick="openReelModal()">＋ إضافة فيديو / ريل</button>
+      </div>
+
+      <div class="admin-card">
+        <p style="color:var(--text-muted);margin-bottom:18px;font-size:0.9rem;">
+          يمكنك ربط كل بطاقة بملف فيديو محلي مثل <code>videos/reel-1.mp4</code> أو برابط ريل من إنستجرام ليُفتح تلقائياً للمشاهدين.
+        </p>
+        <div id="reelsAdminGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;"></div>
       </div>
     </div>
 
     <!-- ════════ CONTENT TAB ════════ -->
     <div class="tab-panel" id="tab-content">
       <div class="section-hdr">
-        <h2>✏️ تعديل محتوى الصفحة الرئيسية</h2>
+        <h2>✏️ تعديل نصوص الصفحة الرئيسية</h2>
       </div>
 
-      <!-- Hero Section -->
       <div class="admin-card">
-        <h3>🖼️ قسم Hero (الصفحة الرئيسية)</h3>
+        <h3>🖼️ قسم البداية (Hero)</h3>
         <div class="form-group">
-          <label for="heroTitle">العنوان الرئيسي (HTML مسموح)</label>
-          <input type="text" id="heroTitle" placeholder="مثال: عالم من&lt;br&gt;&lt;span&gt;الشوكولاتة الفاخرة&lt;/span&gt;" />
+          <label for="heroSubtitle">النص التوضيحي تحت العنوان</label>
+          <textarea id="heroSubtitle" placeholder="وصف العلامة والخدمات..."></textarea>
         </div>
-        <div class="form-group">
-          <label for="heroSubtitle">النص التوضيحي</label>
-          <textarea id="heroSubtitle" placeholder="النص التوضيحي تحت العنوان الرئيسي..."></textarea>
-        </div>
-        <div class="preview-box" id="heroPreview">
-          <span class="preview-label">معاينة</span>
-          <div id="heroPreviewContent" style="font-size:1.1rem;color:var(--cream);"></div>
-        </div>
-        <div style="display:flex;gap:12px;margin-top:20px;">
+        <div style="display:flex;gap:12px;margin-top:16px;">
           <button class="btn btn-gold" onclick="saveHeroContent()">💾 حفظ التغييرات</button>
           <button class="btn btn-outline" onclick="resetHeroContent()">↩️ إعادة الضبط</button>
         </div>
       </div>
 
-      <!-- Section Title -->
       <div class="admin-card">
-        <h3>📝 عنوان قسم المنتجات</h3>
+        <h3>📝 عنوان قسم التشكيلات</h3>
         <div class="form-row">
           <div class="form-group">
             <label for="sectionTitle">عنوان القسم</label>
-            <input type="text" id="sectionTitle" placeholder="تشكيلاتنا الفاخرة" />
+            <input type="text" id="sectionTitle" placeholder="أقسام وتشكيلات NaNa Corner" />
           </div>
           <div class="form-group">
             <label for="sectionSubtitle">النص التوضيحي</label>
-            <input type="text" id="sectionSubtitle" placeholder="اختر من بين أجود أنواع الشوكولاتة..." />
+            <input type="text" id="sectionSubtitle" placeholder="اختر ما يعجبك وأضفه إلى سلة الطلب..." />
           </div>
         </div>
         <button class="btn btn-gold" onclick="saveSectionContent()">💾 حفظ التغييرات</button>
@@ -192,13 +202,12 @@
     <!-- ════════ CATEGORIES TAB ════════ -->
     <div class="tab-panel" id="tab-categories">
       <div class="section-hdr">
-        <h2>📂 إدارة الأقسام</h2>
+        <h2>📂 أقسام NaNa Corner</h2>
       </div>
 
       <div class="admin-card">
-        <h3>📋 الأقسام الحالية</h3>
         <p style="color:var(--text-muted);margin-bottom:20px;font-size:.9rem;">
-          الأقسام ثابتة حالياً ومرتبطة بالمنتجات. يمكنك إضافة منتجات لكل قسم من صفحة المنتجات.
+          إحصائيات التشكيلات الحالية داخل كل قسم من أقسام الموقع.
         </p>
         <div id="categoriesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;"></div>
       </div>
@@ -207,103 +216,86 @@
     <!-- ════════ SETTINGS TAB ════════ -->
     <div class="tab-panel" id="tab-settings">
       <div class="section-hdr">
-        <h2>⚙️ إعدادات المتجر</h2>
+        <h2>⚙️ إعدادات البيانات</h2>
       </div>
 
       <div class="admin-card">
-        <h3>🔐 تغيير بيانات الدخول</h3>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="newUsername">اسم المستخدم الجديد</label>
-            <input type="text" id="newUsername" placeholder="admin" />
-          </div>
-          <div class="form-group">
-            <label for="newPassword">كلمة المرور الجديدة</label>
-            <input type="password" id="newPassword" placeholder="••••••••" />
-          </div>
-        </div>
-        <button class="btn btn-gold" onclick="saveCredentials()">💾 حفظ البيانات</button>
-      </div>
-
-      <div class="admin-card">
-        <h3>🗄️ إدارة البيانات</h3>
+        <h3>🗄️ إدارة البيانات المحلية</h3>
         <p style="color:var(--text-muted);margin-bottom:20px;font-size:.9rem;">
-          يمكنك إعادة تعيين جميع البيانات إلى الإعدادات الافتراضية.
+          ملاحظة: التعديلات من لوحة الإدارة تُحفظ في متصفحك الحالي عبر <code>localStorage</code>. يمكنك استعادة البيانات الافتراضية في أي وقت.
         </p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <button class="btn btn-danger" onclick="resetAllProducts()">🔄 إعادة تعيين المنتجات</button>
-          <button class="btn btn-danger" onclick="clearAllData()">⚠️ مسح كل البيانات</button>
+          <button class="btn btn-danger" onclick="resetAllProducts()">🔄 استعادة التشكيلات الافتراضية</button>
+          <button class="btn btn-danger" onclick="resetAllReels()">🎬 استعادة الريلز الافتراضية</button>
+          <button class="btn btn-danger" onclick="clearAllData()">⚠️ مسح كل البيانات وإعادة الضبط</button>
         </div>
       </div>
     </div>
 
-  </div><!-- /admin-content -->
+  </div>
 </main>
 
 <!-- ═══════════════════ PRODUCT MODAL ═══════════════════ -->
 <div class="modal-overlay" id="productModal">
   <div class="modal-box">
     <div class="modal-header">
-      <h3 id="modalTitle">➕ إضافة منتج جديد</h3>
+      <h3 id="modalTitle">＋ إضافة تشكيلة جديدة</h3>
       <button class="btn-close-modal" onclick="closeModal()">✕</button>
     </div>
     <div class="modal-body">
       <input type="hidden" id="editProductId" />
       <div class="form-row">
         <div class="form-group">
-          <label for="pName">اسم المنتج *</label>
-          <input type="text" id="pName" placeholder="مثال: داكنة بلجيكية 85%" required />
+          <label for="pName">اسم التشكيلة *</label>
+          <input type="text" id="pName" placeholder="مثال: برج شوكولاتة 4 طبقات" required />
         </div>
         <div class="form-group">
           <label for="pCategory">القسم *</label>
           <select id="pCategory">
-            <option value="dark">🍫 شوكولاتة داكنة</option>
-            <option value="milk">🥛 بالحليب</option>
-            <option value="white">⬜ بيضاء</option>
-            <option value="nuts">🌰 بالمكسرات</option>
-            <option value="gift">🎁 هدايا</option>
-            <option value="special">❤️ خاصة</option>
+            <option value="trays">👑 صواني أعراس</option>
+            <option value="buffet">🎂 بوفيه سويت</option>
+            <option value="drinks">🍹 بار مشروبات</option>
+            <option value="dates">🌴 تمور محشية</option>
+            <option value="gifts">🎁 هدايا ومناسبات</option>
+            <option value="classic">🍫 شوكولاتة كلاسيكية</option>
           </select>
         </div>
       </div>
-      <div class="form-row triple">
+      <div class="form-row">
         <div class="form-group">
-          <label for="pPrice">السعر (ريال) *</label>
-          <input type="number" id="pPrice" min="1" placeholder="55" required />
+          <label for="pPrice">السعر الرقمي (0 = حسب الطلب)</label>
+          <input type="number" id="pPrice" min="0" placeholder="0" />
         </div>
         <div class="form-group">
-          <label for="pRating">التقييم (1-5)</label>
-          <input type="number" id="pRating" min="1" max="5" step="0.1" placeholder="4.8" />
-        </div>
-        <div class="form-group">
-          <label for="pReviews">عدد التقييمات</label>
-          <input type="number" id="pReviews" min="0" placeholder="120" />
+          <label for="pPriceLabel">نص السعر عند 0</label>
+          <input type="text" id="pPriceLabel" placeholder="السعر حسب الحجم / الطلب" />
         </div>
       </div>
       <div class="form-group">
         <label for="pDesc">الوصف</label>
-        <textarea id="pDesc" placeholder="وصف مختصر للمنتج..."></textarea>
+        <textarea id="pDesc" placeholder="وصف مختصر للتشكيلة..."></textarea>
       </div>
       <div class="form-row">
         <div class="form-group">
           <label for="pBadge">الشارة (اختياري)</label>
-          <input type="text" id="pBadge" placeholder="مثال: جديد / الأكثر مبيعاً" />
+          <input type="text" id="pBadge" placeholder="مثال: جديد / الأكثر طلباً" />
         </div>
         <div class="form-group">
           <label for="pBadgeType">نوع الشارة</label>
           <select id="pBadgeType">
             <option value="badge-gold">ذهبية</option>
+            <option value="badge-mauve">موف NaNa</option>
             <option value="badge-new">خضراء (جديد)</option>
             <option value="badge-red">حمراء (حصري)</option>
           </select>
         </div>
       </div>
       <div class="form-group">
-        <label for="pEmoji">إيموجي المنتج</label>
-        <input type="text" id="pEmoji" placeholder="🍫" maxlength="4" style="width:80px;text-align:center;font-size:1.5rem;" />
+        <label for="pImageUrl">مسار/رابط الصورة (اختياري)</label>
+        <input type="text" id="pImageUrl" placeholder="images/ig/tray_fatima_hussein.jpg" dir="ltr" />
       </div>
       <div class="form-group">
-        <label>صورة المنتج</label>
+        <label>أو ارفع صورة من جهازك</label>
         <div class="image-upload-area" onclick="document.getElementById('pImageFile').click()">
           <div class="upload-icon">📸</div>
           <p>اضغط لرفع صورة</p>
@@ -316,7 +308,50 @@
     </div>
     <div class="modal-footer">
       <button class="btn btn-outline" onclick="closeModal()">إلغاء</button>
-      <button class="btn btn-gold" onclick="saveProduct()">💾 حفظ المنتج</button>
+      <button class="btn btn-gold" onclick="saveProduct()">💾 حفظ التشكيلة</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ REEL MODAL ═══════════════════ -->
+<div class="modal-overlay" id="reelModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="reelModalTitle">🎬 إضافة فيديو / ريل</h3>
+      <button class="btn-close-modal" onclick="closeReelModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="editReelIdx" />
+      <div class="form-row">
+        <div class="form-group">
+          <label for="rTitle">عنوان الفيديو *</label>
+          <input type="text" id="rTitle" placeholder="بوفيه السويت الليلاك" />
+        </div>
+        <div class="form-group">
+          <label for="rTag">الوسم</label>
+          <input type="text" id="rTag" placeholder="Sweet Buffet Reel" dir="ltr" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="rDesc">وصف مختصر</label>
+        <textarea id="rDesc" placeholder="وصف الفيديو..."></textarea>
+      </div>
+      <div class="form-group">
+        <label for="rPoster">صورة الغلاف</label>
+        <input type="text" id="rPoster" placeholder="images/ig/buffet_lilac.jpg" dir="ltr" />
+      </div>
+      <div class="form-group">
+        <label for="rLocalVideo">مسار الفيديو المحلي MP4 (اختياري)</label>
+        <input type="text" id="rLocalVideo" placeholder="videos/reel-1.mp4" dir="ltr" />
+      </div>
+      <div class="form-group">
+        <label for="rIgUrl">رابط الريل على إنستجرام</label>
+        <input type="url" id="rIgUrl" placeholder="https://www.instagram.com/nana_cornerr/reel/..." dir="ltr" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeReelModal()">إلغاء</button>
+      <button class="btn btn-gold" onclick="saveReel()">💾 حفظ الفيديو</button>
     </div>
   </div>
 </div>
@@ -329,7 +364,7 @@
       <button class="btn-close-modal" onclick="closeDeleteModal()">✕</button>
     </div>
     <div class="modal-body">
-      <p style="color:var(--text-muted);">هل أنت متأكد من حذف هذا المنتج؟ لا يمكن التراجع عن هذا الإجراء.</p>
+      <p style="color:var(--text-muted);">هل أنت متأكد من حذف هذا العنصر؟ لا يمكن التراجع عن هذا الإجراء.</p>
     </div>
     <div class="modal-footer">
       <button class="btn btn-outline" onclick="closeDeleteModal()">إلغاء</button>
@@ -338,7 +373,6 @@
   </div>
 </div>
 
-<!-- Toast Container -->
 <div class="toast-container" id="adminToastContainer"></div>
 
 <script src="js/auth.js"></script>

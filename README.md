@@ -9,7 +9,7 @@ Interactive bilingual (Arabic RTL / English LTR) developer portfolio showcasing 
 - **Al-Malek Trading & Importing Co.:** https://abdulrahman-sm.github.io/almalek-website/
 - **Yemen Club for Touring & Automobile (YCTA):** https://abdulrahman-sm.github.io/ycta-website/
 - **Global Insurance Co.:** https://abdulrahman-sm.github.io/global-insurance/
-- **nana_cornerr | Luxury Chocolate Store:** https://abdulrahman-sm.github.io/chocolate-store/
+- **NaNa Corner (@nana_cornerr) | Luxury Chocolate & Royal Events:** https://abdulrahman-sm.github.io/chocolate-store/
 
 ## Tech Stack
 - **Web:** HTML5, CSS3, Vanilla JavaScript (ES6+), Responsive Design, RTL/LTR i18n

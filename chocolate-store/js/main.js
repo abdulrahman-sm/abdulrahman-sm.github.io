@@ -1,597 +1,616 @@
-// ════════════════════════════════════════════
-// 🍫 CHOCOLANDO — Main JavaScript
-// ════════════════════════════════════════════
+// ════════════════════════════════════════════════════════════
+// NaNa Corner (@nana_cornerr) — Luxury Chocolate & Gold Motion
+// 100% REAL Instagram Photos (24 photos + 4 embedded reels)
+// GSAP 3 + ScrollTrigger Parallax + Swiper 3D Coverflow
+// ════════════════════════════════════════════════════════════
 
-// ── Default Products Data ──
-const DEFAULT_PRODUCTS = [
+const IG_URL = 'https://www.instagram.com/nana_cornerr';
+const WA_URL = 'https://wa.me/message/VHD3VBN7WY6BK1';
+const PRODUCTS_KEY = 'nana_corner_products_v4';
+const CART_KEY = 'nana_corner_cart_v4';
+const REELS_KEY = 'nana_corner_reels_v4';
+
+// ── 24 REAL Instagram Photos (ZERO fake/generated images!) ──
+const GALLERY = [
+  // Trays, Towers & Domes (9)
+  { src: 'images/ig/ig_brownie_2.jpg',        cat: 'trays',  title: 'ستاند شوكولاتة الزهور — آل الشرهان', sub: 'ضيافة أم العرسان' },
+  { src: 'images/ig/tray_fatima_hussein.jpg', cat: 'trays',  title: 'برج شوكولاتة — فاطمة & حسين',        sub: '4 طبقات بلجيكية' },
+  { src: 'images/ig/ig_brownie_1.jpg',        cat: 'trays',  title: 'قبة شوكولاتة — إبراهيم & ريما',      sub: 'وردة سماوية فاخرة' },
+  { src: 'images/ig/ig_brownie_3.jpg',        cat: 'trays',  title: 'قبة شوكولاتة — عبدالله & منيه',      sub: 'تصميم خاص بالاسم' },
+  { src: 'images/ig/tray_alobaidi.jpg',       cat: 'trays',  title: 'صينية أفراح آل العبيدي',             sub: 'أكريليك ذهبي' },
+  { src: 'images/ig/tray_red_drape.jpg',      cat: 'trays',  title: 'طقم صينيتين بالثيم الأحمر',          sub: 'شوكولاتة بلجيكية' },
+  { src: 'images/ig/tray_nana_monogram.jpg',  cat: 'trays',  title: 'برج NaNa بشعار الدار',               sub: 'تقديم رسمي فاخر' },
+  { src: 'images/ig/tray_brownie_tiered.jpg', cat: 'trays',  title: 'صينية براوني وشوكولاتة 3 طبقات',     sub: 'تشكيلة مختارة' },
+  { src: 'images/ig/tray_duo_alhashim.jpg',   cat: 'trays',  title: 'تشكيلة أفراح آل حاتم',               sub: 'ديكور مخملي' },
+  // Buffets & Themes (9)
+  { src: 'images/ig/buffet_red.jpg',          cat: 'buffet', title: 'البوفيه القرمزي الملكي',             sub: 'قواعد ذهبية وورد' },
+  { src: 'images/ig/buffet_lilac.jpg',        cat: 'buffet', title: 'بوفيه السويت الليلاك الحالم',        sub: 'ريلز إنستجرام' },
+  { src: 'images/ig/ig_pearl_2.jpg',          cat: 'buffet', title: 'بوفيه ثيم اللؤلؤ الكامل',            sub: 'كحلي ولؤلؤ بحري' },
+  { src: 'images/ig/reel_wedding_4.jpg',      cat: 'buffet', title: 'برج اللؤلؤ — نشوان & روان',          sub: 'ريلز إنستجرام' },
+  { src: 'images/ig/ig_pearl_1.jpg',          cat: 'buffet', title: 'تفاصيل برج الأصداف وحوض السمك',      sub: 'تصميم حصري' },
+  { src: 'images/ig/ig_pearl_3.jpg',          cat: 'buffet', title: 'عمود اللؤلؤ الكامل',                 sub: 'أفراح صنعاء' },
+  { src: 'images/ig/ig_pearl_4.jpg',          cat: 'buffet', title: 'صينية اللؤلؤ — نشوان & روان',        sub: 'أكريليك خاص' },
+  { src: 'images/ig/ig_pearl_5.jpg',          cat: 'buffet', title: 'صينية الأصداف واللؤلؤ الملكية',      sub: 'شوكولاتة بلجيكية' },
+  { src: 'images/ig/hall_purple.jpg',         cat: 'buffet', title: 'إطلالة القاعة والمناسبات',           sub: 'تغطية خاصة' },
+  // Drinks Bar (4)
+  { src: 'images/ig/drinks_bar_setup.jpg',    cat: 'drinks', title: 'بار المشروبات العصري',               sub: 'موزعات ونكهات طبيعية' },
+  { src: 'images/ig/drinks_red_mocktail.jpg', cat: 'drinks', title: 'موكتيل التوت الأحمر الكريستالي',     sub: 'طاقم تقديم رسمي' },
+  { src: 'images/ig/drinks_blue_mocktail.jpg',cat: 'drinks', title: 'موكتيل البلو لاجون المنعش',          sub: 'ضيافة فاخرة' },
+  { src: 'images/ig/ig_pack_3.jpg',           cat: 'drinks', title: 'مشروبات الليمون الفوارة بالشموع',    sub: 'ركن ضيافة راقٍ' },
+  // Pistachio Cups & White Satin Buffet (2)
+  { src: 'images/ig/ig_pack_1.jpg',           cat: 'cups',   title: 'أكواب حلى البستاشيو والكريمة',       sub: 'توزيعات فاخرة' },
+  { src: 'images/ig/ig_pack_2.jpg',           cat: 'cups',   title: 'طاولة البوفيه الأبيض والساتان',      sub: 'شموع وحلى فستق' }
+];
+
+const HERO_SLIDES = [
+  { title: 'ستاند شوكولاتة الزهور — آل الشرهان', img: 'images/ig/ig_brownie_2.jpg' },
+  { title: 'برج شوكولاتة — فاطمة & حسين',        img: 'images/ig/tray_fatima_hussein.jpg' },
+  { title: 'بوفيه السويت الليلاك الحالم',        img: 'images/ig/buffet_lilac.jpg' },
+  { title: 'ثيم اللؤلؤ — نشوان & روان',          img: 'images/ig/reel_wedding_4.jpg' },
+  { title: 'البوفيه القرمزي الملكي',             img: 'images/ig/buffet_red.jpg' },
+  { title: 'طاولة البوفيه الأبيض بالشموع',       img: 'images/ig/ig_pack_2.jpg' }
+];
+
+const STORIES = [
+  { src: 'images/ig/logo.jpg',                label: 'اللوقو الرسمي',  caption: 'هوية NaNa Corner الفاخرة — صنعاء، اليمن ✨' },
+  { src: 'images/ig/ig_brownie_2.jpg',        label: 'شوكولاتة الزهور', caption: 'ستاند الشوكولاتة البلجيكية — ضيافة أم العرسان 🍫' },
+  { src: 'images/ig/ig_brownie_1.jpg',        label: 'قبب الأسماء',    caption: 'قبة إبراهيم & ريما بشريطة مخصصة ووردة سماوية 💙' },
+  { src: 'images/ig/reel_wedding_4.jpg',      label: 'ثيم اللؤلؤ',     caption: 'برج الأصداف واللؤلؤ الكحلي — نشوان & روان 🦪' },
+  { src: 'images/ig/buffet_lilac.jpg',        label: 'بوفيه الليلك',   caption: 'تنسيق ليلاك حالم على ستاندات بيضاء متدرجة 💜' },
+  { src: 'images/ig/buffet_red.jpg',          label: 'الثيم الأحمر',   caption: 'بوفيه أحمر قاني مع قواعد ذهبية ملكية ❤️' },
+  { src: 'images/ig/drinks_red_mocktail.jpg', label: 'بار المشروبات',  caption: 'موكتيلات منعشة وتقديم بالزي الرسمي الأسود 🍹' },
+  { src: 'images/ig/ig_pack_1.jpg',           label: 'أكواب البستاشيو',caption: 'أكواب حلى الفستق والكريمة للاستقبال والتوزيعات 🌿' }
+];
+
+// ── Interactive Event Theme Switcher Data ──
+const THEMES = [
   {
-    id: 1,
-    name: "داكنة بلجيكية 85%",
-    category: "dark",
-    price: 55,
-    rating: 4.9,
-    reviews: 342,
-    description: "أجود شوكولاتة داكنة بنسبة 85% كاكاو مستوردة من مزارع بلجيكا المختارة",
-    badge: "الأكثر مبيعاً",
-    badgeType: "badge-gold",
-    image: "images/dark_choco.jpg",
-    emoji: "🍫"
+    id: 'choco', label: '🍫 الشوكولاتة الكلاسيكية', badge: 'ضيافة أم العرسان & آل الشرهان',
+    title: 'ثيم الشوكولاتة البلجيكية الفاخرة',
+    desc: 'أفخر تشكيلات الشوكولاتة البنية والبيضاء بتصاميم الزهور والأبراج والقبب المحفورة بأسماء العرسان — لمسة فخامة كلاسيكية تليق بأكبر الأفراح.',
+    points: ['ستاندات متعددة الارتفاعات بلمسة ورد أبيض طبيعي', 'قبب شوكولاتة بشرائط الأسماء والتاريخ', 'تقديم راقٍ من طاقم NaNa بشارات ذهبية'],
+    images: ['images/ig/ig_brownie_2.jpg', 'images/ig/ig_brownie_1.jpg', 'images/ig/ig_brownie_3.jpg', 'images/ig/tray_fatima_hussein.jpg'],
+    productId: 1
   },
   {
-    id: 2,
-    name: "تراف حليب كراميل",
-    category: "milk",
-    price: 65,
-    rating: 4.8,
-    reviews: 218,
-    description: "كريمة تروفل بالحليب مع قلب كراميل ذهبي — ذوب في الفم",
-    badge: "جديد",
-    badgeType: "badge-new",
-    image: "images/milk_choco.jpg",
-    emoji: "🍬"
+    id: 'pearl', label: '🦪 ثيم اللؤلؤ الكحلي', badge: 'أفراح نشوان & روان',
+    title: 'ثيم اللؤلؤ والأصداف البحري الملكي',
+    desc: 'إبداع استثنائي يجمع الشوكولاتة البيضاء بقوالب الأصداف واللؤلؤ مع حوض زجاجي مضيء وقواعد كحلية مخملية تخطف الأنظار.',
+    points: ['برج أصداف كامل من الشوكولاتة البيضاء الفاخرة', 'صواني دائرية بتفاصيل بحرية ولآلئ ناعمة', 'طقم بوفيه كامل باللون الكحلي والأبيض'],
+    images: ['images/ig/ig_pearl_2.jpg', 'images/ig/reel_wedding_4.jpg', 'images/ig/ig_pearl_4.jpg', 'images/ig/ig_pearl_5.jpg'],
+    productId: 3
   },
   {
-    id: 3,
-    name: "شوكولاتة بيضاء فانيليا",
-    category: "white",
-    price: 48,
-    rating: 4.7,
-    reviews: 156,
-    description: "شوكولاتة بيضاء ناعمة مع لمسة فانيليا وتوت عفريت جفف",
-    badge: null,
-    badgeType: null,
-    image: null,
-    emoji: "⬜"
+    id: 'crimson', label: '❤️ الثيم القرمزي الملكي', badge: 'فاطمة & حسين • آل حاتم',
+    title: 'ثيم القرمزي والذهب لسهرات ملوكية',
+    desc: 'حضور قوي وجريء بالأحمر القاني المتناسق مع القواعد الذهبية والستائر المخملية لصناعة مشهد لا يُنسى في مدخل القاعة.',
+    points: ['أهرامات ترافل حمراء على قواعد ذهبية لامعة', 'صواني أعراس 4 طبقات بشرائط NaNa الفاخرة', 'تنسيق متطابق مع الورود الحمراء الطبيعية'],
+    images: ['images/ig/buffet_red.jpg', 'images/ig/tray_red_drape.jpg', 'images/ig/tray_fatima_hussein.jpg', 'images/ig/tray_duo_alhashim.jpg'],
+    productId: 2
   },
   {
-    id: 4,
-    name: "داكنة بالبندق الكامل",
-    category: "nuts",
-    price: 72,
-    rating: 4.9,
-    reviews: 289,
-    description: "قطعة شوكولاتة داكنة غنية محشوة ببندق كامل مشوي باللون الذهبي",
-    badge: "الأكثر مبيعاً",
-    badgeType: "badge-gold",
-    image: "images/nut_choco.jpg",
-    emoji: "🌰"
+    id: 'lilac', label: '💜 ثيم الليلك الحالم', badge: 'بوفيه سويت • ريلز إنستجرام',
+    title: 'ثيم الليلك واللافندر الهادئ',
+    desc: 'تصميم رومانسي ناعم بدرجات الليلاك على ستاندات بيضاء متموجة، مثالي للخطوبة وحفلات الاستقبال الأنيقة.',
+    points: ['تدرجات لونية متناغمة من الليلاك واللافندر', 'أكثر من 8 أشكال لأبراج الشوكولاتة والترافل', 'تنسيق ورد طبيعي متدفق حول الطاولة'],
+    images: ['images/ig/buffet_lilac.jpg', 'images/ig/hall_purple.jpg', 'images/ig/tray_nana_monogram.jpg'],
+    productId: 2
   },
   {
-    id: 5,
-    name: "صندوق هدايا ملكي",
-    category: "gift",
-    price: 145,
-    rating: 5.0,
-    reviews: 94,
-    description: "صندوق هدايا فاخر يحتوي على 24 قطعة مختارة من أجود أنواع الشوكولاتة",
-    badge: "حصري",
-    badgeType: "badge-red",
-    image: "images/gift_box.jpg",
-    emoji: "🎁"
-  },
-  {
-    id: 6,
-    name: "مجموعة الذواقين الخاصة",
-    category: "special",
-    price: 199,
-    rating: 5.0,
-    reviews: 47,
-    description: "تشكيلة حصرية من 36 قطعة شوكولاتة يدوية بنكهات عالمية نادرة",
-    badge: "VIP",
-    badgeType: "badge-red",
-    image: null,
-    emoji: "❤️"
-  },
-  {
-    id: 7,
-    name: "داكنة بالفلفل الحار",
-    category: "dark",
-    price: 58,
-    rating: 4.6,
-    reviews: 88,
-    description: "مزيج جريء من الشوكولاتة الداكنة مع لمسة فلفل حار مكسيكي — للمغامرين فقط!",
-    badge: "جديد",
-    badgeType: "badge-new",
-    image: "images/dark_choco.jpg",
-    emoji: "🌶️"
-  },
-  {
-    id: 8,
-    name: "لوح حليب بالراحة التركية",
-    category: "milk",
-    price: 42,
-    rating: 4.7,
-    reviews: 134,
-    description: "شوكولاتة بالحليب الناعمة مع قطع من الراحة التركية بماء الورد",
-    badge: null,
-    badgeType: null,
-    image: "images/milk_choco.jpg",
-    emoji: "🍬"
-  },
-  {
-    id: 9,
-    name: "بيضاء بالتوت البري",
-    category: "white",
-    price: 52,
-    rating: 4.8,
-    reviews: 101,
-    description: "شوكولاتة بيضاء فاخرة مع قطع توت بري مجفف وزبدة الكاكاو",
-    badge: null,
-    badgeType: null,
-    image: null,
-    emoji: "🫐"
-  },
-  {
-    id: 10,
-    name: "ترافل اللوز والقشطة",
-    category: "nuts",
-    price: 68,
-    rating: 4.9,
-    reviews: 176,
-    description: "كرات ترافل ناعمة محشوة بكريمة اللوز مع قشرة شوكولاتة داكنة مقرمشة",
-    badge: "مميز",
-    badgeType: "badge-gold",
-    image: "images/nut_choco.jpg",
-    emoji: "🌰"
-  },
-  {
-    id: 11,
-    name: "طقم العروس الفاخر",
-    category: "gift",
-    price: 250,
-    rating: 5.0,
-    reviews: 32,
-    description: "طقم هدايا عروس فاخر بعلبة مخملية ذهبية مع 48 قطعة شوكولاتة مختارة",
-    badge: "حصري",
-    badgeType: "badge-red",
-    image: "images/gift_box.jpg",
-    emoji: "💍"
-  },
-  {
-    id: 12,
-    name: "مجموعة النكهات العالمية",
-    category: "special",
-    price: 120,
-    rating: 4.8,
-    reviews: 63,
-    description: "رحلة عالمية في عالم الشوكولاتة — نكهات من بلجيكا، سويسرا، فرنسا وإيطاليا",
-    badge: "نادر",
-    badgeType: "badge-gold",
-    image: null,
-    emoji: "🌍"
+    id: 'white', label: '🕯️ الساتان الأبيض والشموع', badge: 'حلى البستاشيو والمشروبات',
+    title: 'بوفيه الساتان الأبيض وأكواب البستاشيو',
+    desc: 'أناقة ناصعة بالساتان الأبيض والشموع الطويلة مع أكواب حلى البستاشيو الفاخرة وركن مشروبات الليمون الفوارة.',
+    points: ['طاولة ساتان أبيض مزمومة بلمسة كلاسيكية ناعمة', 'أكواب حلى فستق وكريمة مزيّنة بالورد الأبيض', 'ركن مشروبات فوارة بالليمون الطازج والشموع'],
+    images: ['images/ig/ig_pack_2.jpg', 'images/ig/ig_pack_1.jpg', 'images/ig/ig_pack_3.jpg'],
+    productId: 8
   }
 ];
 
-// ── State ──
-let products    = [];
-let cart        = [];
-let wishlist    = new Set();
-let activeFilter = 'all';
+const DEFAULT_PRODUCTS = [
+  { id: 1, name: 'أبراج وقبب الشوكولاتة البلجيكية', category: 'trays',  priceLabel: 'حسب الحجم',     image: 'images/ig/ig_brownie_2.jpg' },
+  { id: 2, name: 'بوفيه سويت ملكي (ليلك / قرمزي)',  category: 'buffet', priceLabel: 'حسب عدد الضيوف',image: 'images/ig/buffet_red.jpg' },
+  { id: 3, name: 'ثيم اللؤلؤ والأصداف الكحلي',      category: 'buffet', priceLabel: 'حسب الطلب',     image: 'images/ig/ig_pearl_2.jpg' },
+  { id: 6, name: 'بار مشروبات وموكتيلات حيّة',      category: 'drinks', priceLabel: 'حسب عدد الضيوف',image: 'images/ig/drinks_bar_setup.jpg' },
+  { id: 8, name: 'أكواب حلى البستاشيو والساتان',    category: 'cups',   priceLabel: 'حسب العدد',     image: 'images/ig/ig_pack_1.jpg' }
+];
 
-// ── Init ──
+const DEFAULT_REELS = [
+  { id: 'r1', title: 'ثيم اللؤلؤ والأصداف',     desc: 'نشوان & روان — كحلي ولؤلؤ',   tag: 'Pearl Reel',    poster: 'images/ig/reel_wedding_4.jpg', embedUrl: 'https://www.instagram.com/reel/DgVpGTIPgZN/embed/', igUrl: 'https://www.instagram.com/nana_cornerr/reel/DgVpGTIPgZN/' },
+  { id: 'r2', title: 'بوفيه السويت الليلاك',    desc: 'أجواء ليلكية حالمة مع الورد', tag: 'Lilac Reel',    poster: 'images/ig/buffet_lilac.jpg',       embedUrl: 'https://www.instagram.com/reel/DNTvYf_oz6e/embed/', igUrl: 'https://www.instagram.com/nana_cornerr/reel/DNTvYf_oz6e/' },
+  { id: 'r3', title: 'البوفيه القرمزي الملكي',  desc: 'أحمر قاني وقواعد ذهبية',      tag: 'Crimson Reel',  poster: 'images/ig/buffet_red.jpg',         embedUrl: 'https://www.instagram.com/reel/DadubmjMiNz/embed/', igUrl: 'https://www.instagram.com/nana_cornerr/reel/DadubmjMiNz/' },
+  { id: 'r4', title: 'إطلالة القاعة والمناسبات',desc: 'تغطية خاصة لأرقى الأفراح',    tag: 'Hall Showcase', poster: 'images/ig/hall_purple.jpg',        embedUrl: 'https://www.instagram.com/reel/DTI7CNtCLjG/embed/', igUrl: 'https://www.instagram.com/shatha_mohammed_photographer/reel/DTI7CNtCLjG/' }
+];
+
+let gallery = [...GALLERY];
+let visibleGallery = [...GALLERY];
+let products = [];
+let reels = [];
+let cart = [];
+let heroIdx = 0;
+let heroTimer = null;
+let lbIdx = 0;
+let storyIdx = 0;
+let storyTimer = null;
+
 document.addEventListener('DOMContentLoaded', () => {
-  loadData();
-  loadCart();
-  renderProducts();
-  setupNavbar();
-  setupCart();
-  setupFilters();
-  setupScrollEffects();
-  createParticles();
-  animateCounters();
-  applyAdminContent();
+  initLoader();
+  loadState();
+  initDustAndCursor();
+  initHeader();
+  initHero();
+  renderStories();
+  renderFilmstrips();
+  initThemeSwitcher();
+  renderCoverflow();
+  renderReels();
+  initUploaders();
+  renderGallery('all');
+  initGalleryFilters();
+  initCart();
+  initStoriesModal();
+  initLightbox();
+  initVideoModal();
+  initTilt();
+  initGSAP();
+
+  const yr = document.getElementById('yearNow');
+  if (yr) yr.textContent = new Date().getFullYear();
 });
 
-// ── Load Data from localStorage or defaults ──
-function loadData() {
-  const stored = localStorage.getItem('chocolando_products');
-  products = stored ? JSON.parse(stored) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+function initLoader() {
+  const el = document.getElementById('preloader');
+  if (!el) return;
+  const hide = () => el.classList.add('hide');
+  window.addEventListener('load', () => setTimeout(hide, 480));
+  setTimeout(hide, 1400);
 }
 
-// ── Apply Admin Customizations ──
-function applyAdminContent() {
-  const content = JSON.parse(localStorage.getItem('chocolando_content') || '{}');
-  if (content.heroTitle)    document.getElementById('heroTitle').innerHTML    = content.heroTitle;
-  if (content.heroSubtitle) document.getElementById('heroSubtitle').textContent = content.heroSubtitle;
-  if (content.sectionTitle) document.getElementById('sectionTitle').textContent = content.sectionTitle;
-  if (content.sectionSubtitle) document.getElementById('sectionSubtitle').textContent = content.sectionSubtitle;
+function loadState() {
+  try {
+    const p = localStorage.getItem(PRODUCTS_KEY);
+    products = p ? JSON.parse(p) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+  } catch { products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)); }
+  try {
+    const r = localStorage.getItem(REELS_KEY);
+    reels = r ? JSON.parse(r) : JSON.parse(JSON.stringify(DEFAULT_REELS));
+  } catch { reels = JSON.parse(JSON.stringify(DEFAULT_REELS)); }
+  try {
+    cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+  } catch { cart = []; }
+  updateCartUI();
 }
 
-// ── Render Products ──
-function renderProducts(filter = 'all') {
-  const grid = document.getElementById('productsGrid');
-  const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
-  if (!filtered.length) {
-    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-muted);">
-      <div style="font-size:4rem;margin-bottom:16px;">🔍</div>
-      <p>لا توجد منتجات في هذا القسم</p>
-    </div>`;
-    return;
+function initDustAndCursor() {
+  const halo = document.getElementById('cursorHalo');
+  const meter = document.getElementById('scrollMeter');
+  if (halo) {
+    window.addEventListener('pointermove', (e) => {
+      halo.style.left = `${e.clientX}px`;
+      halo.style.top = `${e.clientY}px`;
+    }, { passive: true });
   }
-  grid.innerHTML = filtered.map(p => createProductCard(p)).join('');
-  // Animate reveal
-  grid.querySelectorAll('.product-card').forEach((el, i) => {
-    el.style.animationDelay = `${i * 0.07}s`;
-    el.classList.add('fade-card');
+  window.addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (meter && max > 0) meter.style.width = `${(window.scrollY / max) * 100}%`;
+    document.getElementById('siteHeader')?.classList.toggle('scrolled', window.scrollY > 36);
+  }, { passive: true });
+
+  const layer = document.getElementById('dustLayer');
+  if (layer) {
+    for (let i = 0; i < 24; i++) {
+      const s = document.createElement('span');
+      s.className = 'gold-dust';
+      const sz = Math.random() * 4 + 2;
+      s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;animation-duration:${Math.random()*10+9}s;animation-delay:${Math.random()*8}s;`;
+      layer.appendChild(s);
+    }
+  }
+}
+
+function initHeader() {
+  const burger = document.getElementById('hamburger');
+  const menu = document.getElementById('navMenu');
+  burger?.addEventListener('click', () => menu?.classList.toggle('open'));
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.classList.remove('open')));
+}
+
+function initHero() {
+  const bgs = document.querySelectorAll('.hbg');
+  const dots = document.querySelectorAll('.hd');
+  const img = document.getElementById('heroFocusImg');
+  const title = document.getElementById('heroFocusTitle');
+
+  const show = (i) => {
+    heroIdx = (i + bgs.length) % bgs.length;
+    bgs.forEach((b, n) => b.classList.toggle('active', n === heroIdx));
+    dots.forEach((d, n) => d.classList.toggle('active', n === heroIdx));
+    const s = HERO_SLIDES[heroIdx];
+    if (s && img) {
+      img.style.opacity = '0.2';
+      setTimeout(() => { img.src = s.img; img.style.opacity = '1'; }, 220);
+    }
+    if (s && title) title.textContent = s.title;
+  };
+
+  dots.forEach((d) => d.addEventListener('click', () => {
+    show(Number(d.dataset.i));
+    clearInterval(heroTimer);
+    heroTimer = setInterval(() => show(heroIdx + 1), 4800);
+  }));
+  heroTimer = setInterval(() => show(heroIdx + 1), 4800);
+
+  document.querySelectorAll('.kpi strong[data-num]').forEach((el) => {
+    const target = Number(el.dataset.num);
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min((now - start) / 1500, 1);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.floor(e * target).toLocaleString('en-US');
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   });
 }
 
-// ── Create Product Card HTML ──
-function createProductCard(p) {
-  const stars = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5 - Math.round(p.rating));
-  const inWishlist = wishlist.has(p.id);
-  const imgContent = p.image
-    ? `<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" /><div class="product-img-placeholder" style="display:none;background:linear-gradient(135deg,var(--brown-rich),var(--brown-dark))">${p.emoji||'🍫'}</div>`
-    : `<div class="product-img-placeholder" style="background:linear-gradient(135deg,var(--brown-rich),var(--brown-dark))">${p.emoji||'🍫'}</div>`;
-
-  return `
-  <div class="product-card reveal" data-id="${p.id}">
-    <div class="product-img-wrap">
-      ${imgContent}
-      ${p.badge ? `<div class="product-badge"><span class="badge ${p.badgeType}">${p.badge}</span></div>` : ''}
-      <div class="product-overlay">
-        <button class="btn-overlay" onclick="toggleWishlist(${p.id})" title="المفضلة" aria-label="أضف للمفضلة" id="wish-${p.id}">
-          ${inWishlist ? '❤️' : '🤍'}
-        </button>
-        <button class="btn-overlay" onclick="quickView(${p.id})" title="عرض سريع" aria-label="عرض سريع">👁️</button>
-        <button class="btn-overlay" onclick="addToCart(${p.id})" title="أضف للسلة" aria-label="أضف للسلة">🛒</button>
-      </div>
-    </div>
-    <div class="product-info">
-      <div class="product-category">${getCategoryName(p.category)}</div>
-      <h3 class="product-name">${p.name}</h3>
-      <p class="product-desc">${p.description}</p>
-      <div class="product-rating">
-        <span class="stars">${stars}</span>
-        <span>${p.rating} (${p.reviews})</span>
-      </div>
-      <div class="product-footer" style="margin-top:14px;">
-        <div class="product-price">${p.price}<span> ريال</span></div>
-        <button class="btn-add-cart" id="cart-btn-${p.id}" onclick="addToCart(${p.id})">
-          + أضف للسلة
-        </button>
-      </div>
-    </div>
-  </div>`;
+// ── Stories ──
+function renderStories() {
+  const row = document.getElementById('storiesRow');
+  if (!row) return;
+  row.innerHTML = STORIES.map((s, i) => `
+    <button type="button" class="story-btn" onclick="openStory(${i})">
+      <span class="s-ring"><img src="${s.src}" alt="${s.label}" loading="lazy" /></span>
+      <em>${s.label}</em>
+    </button>
+  `).join('');
 }
 
-// ── Category Name ──
-function getCategoryName(cat) {
-  const map = { dark:'شوكولاتة داكنة', milk:'بالحليب', white:'بيضاء', nuts:'بالمكسرات', gift:'هدايا', special:'خاصة' };
-  return map[cat] || cat;
+function initStoriesModal() {
+  document.getElementById('storyClose')?.addEventListener('click', closeStory);
+  document.getElementById('storyPrev')?.addEventListener('click', () => openStory(storyIdx - 1));
+  document.getElementById('storyNext')?.addEventListener('click', () => openStory(storyIdx + 1));
+  document.getElementById('storyModal')?.addEventListener('click', (e) => { if (e.target.id === 'storyModal') closeStory(); });
 }
 
-// ── Filter Products ──
-function setupFilters() {
-  document.getElementById('filterContainer').addEventListener('click', (e) => {
-    const btn = e.target.closest('.filter-btn');
-    if (!btn) return;
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    activeFilter = btn.dataset.filter;
-    renderProducts(activeFilter);
-    observeReveal();
+function openStory(i) {
+  storyIdx = (i + STORIES.length) % STORIES.length;
+  const s = STORIES[storyIdx];
+  const modal = document.getElementById('storyModal');
+  const bars = document.getElementById('storyBars');
+  if (!modal || !bars) return;
+  bars.innerHTML = STORIES.map((_, n) => `<span class="sm-bar ${n < storyIdx ? 'done' : ''}"><i id="sb-${n}"></i></span>`).join('');
+  document.getElementById('storyImg').src = s.src;
+  document.getElementById('storyLabel').textContent = s.label;
+  document.getElementById('storyCaption').textContent = s.caption;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  clearTimeout(storyTimer);
+  const bar = document.getElementById(`sb-${storyIdx}`);
+  if (bar) {
+    bar.style.transition = 'none'; bar.style.width = '0%';
+    requestAnimationFrame(() => { bar.style.transition = 'width 4.5s linear'; bar.style.width = '100%'; });
+  }
+  storyTimer = setTimeout(() => { if (storyIdx < STORIES.length - 1) openStory(storyIdx + 1); else closeStory(); }, 4500);
+}
+window.openStory = openStory;
+function closeStory() { clearTimeout(storyTimer); document.getElementById('storyModal')?.classList.remove('open'); document.body.style.overflow = ''; }
+
+// ── Dual Cinema Filmstrips ──
+function renderFilmstrips() {
+  const top = document.getElementById('filmTop');
+  const bot = document.getElementById('filmBot');
+  if (!top || !bot) return;
+  const h1 = gallery.slice(0, 12);
+  const h2 = gallery.slice(12);
+  const build = (arr, off) => {
+    const html = arr.map((g, i) => `<div class="ftile" onclick="openLightbox(${off + i})"><img src="${g.src}" alt="${g.title}" loading="lazy" /></div>`).join('');
+    return html + html;
+  };
+  top.innerHTML = build(h1, 0);
+  bot.innerHTML = build(h2, 12);
+}
+
+// ── Interactive Event Theme Switcher ──
+function initThemeSwitcher() {
+  const tabs = document.getElementById('themeTabs');
+  if (!tabs) return;
+  tabs.innerHTML = THEMES.map((t, i) => `<button type="button" class="ts-tab ${i === 0 ? 'active' : ''}" onclick="selectTheme(${i})">${t.label}</button>`).join('');
+  selectTheme(0);
+}
+
+function selectTheme(i) {
+  const t = THEMES[i];
+  if (!t) return;
+  document.querySelectorAll('.ts-tab').forEach((b, n) => b.classList.toggle('active', n === i));
+  const img = document.getElementById('tsMainImg');
+  if (img) {
+    img.style.opacity = '0.2';
+    setTimeout(() => { img.src = t.images[0]; img.style.opacity = '1'; }, 180);
+  }
+  document.getElementById('tsBadge').textContent = t.badge;
+  document.getElementById('tsTitle').textContent = t.title;
+  document.getElementById('tsDesc').textContent = t.desc;
+  document.getElementById('tsPoints').innerHTML = t.points.map((p) => `<li>${p}</li>`).join('');
+  document.getElementById('tsAddBtn').onclick = () => addItemById(t.productId);
+
+  const thumbs = document.getElementById('tsThumbs');
+  if (thumbs) {
+    thumbs.innerHTML = t.images.map((src, n) => `<img src="${src}" class="${n === 0 ? 'active' : ''}" alt="${t.title}" onclick="swapThemeImg(this,'${src}')" />`).join('');
+  }
+}
+window.selectTheme = selectTheme;
+
+function swapThemeImg(el, src) {
+  const img = document.getElementById('tsMainImg');
+  if (img) img.src = src;
+  document.querySelectorAll('#tsThumbs img').forEach((x) => x.classList.remove('active'));
+  el.classList.add('active');
+}
+window.swapThemeImg = swapThemeImg;
+
+// ── Swiper 3D Coverflow ──
+function renderCoverflow() {
+  const wrap = document.getElementById('coverflowWrapper');
+  if (!wrap) return;
+  wrap.innerHTML = gallery.map((g, i) => `
+    <div class="swiper-slide cf-slide" onclick="openLightbox(${i})">
+      <img src="${g.src}" alt="${g.title}" loading="lazy" />
+      <div class="cf-cap"><strong>${g.title}</strong><span>${g.sub}</span></div>
+    </div>
+  `).join('');
+  if (typeof Swiper !== 'undefined') {
+    new Swiper('.lux-coverflow', {
+      effect: 'coverflow', grabCursor: true, centeredSlides: true, slidesPerView: 'auto', loop: true,
+      autoplay: { delay: 2900, disableOnInteraction: false },
+      coverflowEffect: { rotate: 24, stretch: 0, depth: 185, modifier: 1, slideShadows: true },
+      pagination: { el: '.cf-dots', clickable: true }
+    });
+  }
+}
+
+// ── Reels & Local Uploader ──
+function renderReels() {
+  const grid = document.getElementById('reelsGrid');
+  if (!grid) return;
+  grid.innerHTML = reels.map((r, i) => `
+    <article class="reel-card tilt-card" onclick="openVideoModal(${i})">
+      ${r.blobUrl ? `<video src="${r.blobUrl}" muted loop playsinline autoplay></video>` : `<img src="${r.poster}" alt="${r.title}" loading="lazy" />`}
+      <div class="rc-scrim">
+        <span class="rc-tag">${r.tag || 'REEL'}</span>
+        <span class="rc-play"><span class="material-symbols-outlined fill-icon">play_arrow</span></span>
+        <div class="rc-bot"><h3>${r.title}</h3><p>${r.desc || ''}</p></div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function initUploaders() {
+  document.getElementById('addVideoInput')?.addEventListener('change', (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    files.forEach((f) => reels.unshift({
+      id: `v-${Date.now()}-${Math.random()}`, title: f.name.replace(/\.[^.]+$/, ''),
+      desc: 'فيديو مضاف مباشرةً داخل المسرح', tag: 'VIDEO', poster: 'images/ig/buffet_lilac.jpg',
+      blobUrl: URL.createObjectURL(f), igUrl: IG_URL
+    }));
+    renderReels(); toast(`تمت إضافة ${files.length} فيديو ✨`); e.target.value = '';
+  });
+  document.getElementById('addPhotosInput')?.addEventListener('change', (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    files.forEach((f) => gallery.unshift({ src: URL.createObjectURL(f), cat: 'trays', title: f.name.replace(/\.[^.]+$/, ''), sub: 'صورة مضافة' }));
+    renderFilmstrips(); renderGallery('all'); toast(`تمت إضافة ${files.length} صورة للمعرض ✨`); e.target.value = '';
   });
 }
 
-function filterProducts(filter) {
-  document.querySelector(`[data-filter="${filter}"]`)?.click();
-  document.getElementById('categories').scrollIntoView({ behavior: 'smooth' });
-}
-window.filterProducts = filterProducts;
-
-// ── Cart ──
-function loadCart() {
-  const stored = localStorage.getItem('chocolando_cart');
-  cart = stored ? JSON.parse(stored) : [];
-  updateCartUI();
-}
-
-function saveCart() {
-  localStorage.setItem('chocolando_cart', JSON.stringify(cart));
-}
-
-function addToCart(id) {
-  const product = products.find(p => p.id === id);
-  if (!product) return;
-  const existing = cart.find(i => i.id === id);
-  if (existing) {
-    existing.qty++;
-  } else {
-    cart.push({ ...product, qty: 1 });
-  }
-  saveCart();
-  updateCartUI();
-  renderCartItems();
-  showToast(`✅ تمت إضافة "${product.name}" للسلة!`, 'success');
-
-  // Button feedback
-  const btn = document.getElementById(`cart-btn-${id}`);
-  if (btn) {
-    btn.classList.add('added');
-    btn.textContent = '✓ أُضيف!';
-    setTimeout(() => {
-      btn.classList.remove('added');
-      btn.textContent = '+ أضف للسلة';
-    }, 2000);
-  }
-}
-window.addToCart = addToCart;
-
-function removeFromCart(id) {
-  cart = cart.filter(i => i.id !== id);
-  saveCart();
-  updateCartUI();
-  renderCartItems();
-}
-window.removeFromCart = removeFromCart;
-
-function changeQty(id, delta) {
-  const item = cart.find(i => i.id === id);
-  if (!item) return;
-  item.qty = Math.max(1, item.qty + delta);
-  saveCart();
-  updateCartUI();
-  renderCartItems();
-}
-window.changeQty = changeQty;
-
-function updateCartUI() {
-  const total = cart.reduce((s, i) => s + i.qty, 0);
-  const countEl = document.getElementById('cartCount');
-  countEl.textContent = total;
-  countEl.classList.toggle('visible', total > 0);
-  const price = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  const totalEl = document.getElementById('cartTotal');
-  if (totalEl) totalEl.textContent = `${price} ريال`;
-  const footer = document.getElementById('cartFooter');
-  if (footer) footer.style.display = cart.length ? '' : 'none';
-}
-
-function renderCartItems() {
-  const container = document.getElementById('cartItems');
-  if (!cart.length) {
-    container.innerHTML = `<div class="cart-empty">
-      <div class="empty-icon">🛒</div>
-      <p>سلتك فارغة حتى الآن!</p>
-      <p style="font-size:0.85rem;margin-top:8px;">أضف بعض الشوكولاتة اللذيذة 🍫</p>
-    </div>`;
-    return;
-  }
-  container.innerHTML = cart.map(item => `
-    <div class="cart-item">
-      <div class="cart-item-img">
-        ${item.image
-          ? `<img src="${item.image}" alt="${item.name}" onerror="this.style.display='none';this.parentElement.style.display='flex';this.parentElement.style.alignItems='center';this.parentElement.style.justifyContent='center';this.parentElement.innerHTML='<span style=font-size:2rem>${item.emoji||'🍫'}</span>'" />`
-          : `<span style="font-size:2rem;display:flex;align-items:center;justify-content:center;height:100%">${item.emoji||'🍫'}</span>`
-        }
-      </div>
-      <div class="cart-item-info">
-        <div class="cart-item-name">${item.name}</div>
-        <div class="cart-item-price">${item.price * item.qty} ريال</div>
-        <div class="cart-item-qty">
-          <button class="qty-btn" onclick="changeQty(${item.id},-1)" aria-label="تقليل">−</button>
-          <span class="qty-num">${item.qty}</span>
-          <button class="qty-btn" onclick="changeQty(${item.id},1)" aria-label="زيادة">+</button>
-        </div>
-      </div>
-      <button class="btn-remove" onclick="removeFromCart(${item.id})" aria-label="حذف">🗑️</button>
+// ── Full 24-Photo Gallery ──
+function renderGallery(filter = 'all') {
+  const grid = document.getElementById('galleryGrid');
+  if (!grid) return;
+  visibleGallery = filter === 'all' ? gallery : gallery.filter((g) => g.cat === filter);
+  grid.innerHTML = visibleGallery.map((g, i) => `
+    <div class="mw-tile" onclick="openVisibleLightbox(${i})">
+      <img src="${g.src}" alt="${g.title}" loading="lazy" />
+      <div class="mw-ov"><strong>${g.title}</strong><span>${g.sub}</span></div>
     </div>
   `).join('');
 }
 
-// ── Cart Sidebar Toggle ──
-function setupCart() {
-  const toggle  = document.getElementById('cartToggle');
-  const overlay = document.getElementById('cartOverlay');
-  const sidebar = document.getElementById('cartSidebar');
-  const close   = document.getElementById('closeCart');
-
-  const openCart = () => {
-    overlay.classList.add('open');
-    sidebar.classList.add('open');
-    renderCartItems();
-    document.body.style.overflow = 'hidden';
-  };
-
-  const closeCartFn = () => {
-    overlay.classList.remove('open');
-    sidebar.classList.remove('open');
-    document.body.style.overflow = '';
-  };
-
-  toggle.addEventListener('click', openCart);
-  overlay.addEventListener('click', closeCartFn);
-  close.addEventListener('click', closeCartFn);
+function initGalleryFilters() {
+  const wrap = document.getElementById('galleryFilters');
+  wrap?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.fp');
+    if (!btn) return;
+    wrap.querySelectorAll('.fp').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGallery(btn.dataset.gf);
+  });
 }
 
-// ── Wishlist ──
-function toggleWishlist(id) {
-  if (wishlist.has(id)) {
-    wishlist.delete(id);
-    showToast('💔 تم الحذف من المفضلة', '');
-  } else {
-    wishlist.add(id);
-    showToast('❤️ تمت الإضافة للمفضلة!', 'success');
-  }
-  const btn = document.getElementById(`wish-${id}`);
-  if (btn) btn.textContent = wishlist.has(id) ? '❤️' : '🤍';
+function jumpToGallery(cat) {
+  const btn = document.querySelector(`#galleryFilters [data-gf="${cat}"]`);
+  if (btn) btn.click();
+  document.getElementById('galleryFilters')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
-window.toggleWishlist = toggleWishlist;
+window.jumpToGallery = jumpToGallery;
 
-// ── Quick View ──
-function quickView(id) {
-  const p = products.find(pr => pr.id === id);
+// ── Basket ──
+function addItemById(id) {
+  const p = products.find((x) => Number(x.id) === Number(id)) || products[0];
   if (!p) return;
-  const stars = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5 - Math.round(p.rating));
-  const modal = document.createElement('div');
-  modal.id = 'quickViewModal';
-  modal.style.cssText = `
-    position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:3000;
-    display:flex;align-items:center;justify-content:center;
-    padding:20px;backdrop-filter:blur(10px);animation:fadeIn .3s ease;
-  `;
-  modal.innerHTML = `
-    <div style="
-      background:var(--brown-dark);border:1px solid var(--glass-border);
-      border-radius:var(--radius-lg);max-width:600px;width:100%;
-      overflow:hidden;box-shadow:var(--shadow-deep);
-    ">
-      <div style="position:relative;height:280px;overflow:hidden;">
-        ${p.image
-          ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';document.getElementById('qv-emoji').style.display='flex'" /><div id="qv-emoji" style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:8rem;background:linear-gradient(135deg,var(--brown-rich),var(--brown-dark))">${p.emoji||'🍫'}</div>`
-          : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:8rem;background:linear-gradient(135deg,var(--brown-rich),var(--brown-dark))">${p.emoji||'🍫'}</div>`
-        }
-        <button onclick="document.getElementById('quickViewModal').remove()" style="
-          position:absolute;top:16px;right:16px;background:rgba(0,0,0,0.5);
-          color:#fff;width:36px;height:36px;border-radius:50%;font-size:1rem;
-          border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
-        ">✕</button>
-        ${p.badge ? `<div style="position:absolute;bottom:16px;right:16px;"><span class="badge ${p.badgeType}">${p.badge}</span></div>` : ''}
+  const ex = cart.find((i) => Number(i.id) === Number(p.id));
+  if (ex) ex.qty += 1; else cart.push({ ...p, qty: 1 });
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  updateCartUI(); renderCart();
+  toast(`تمت إضافة "${p.name}" إلى اختياراتك ✨`);
+}
+window.addItemById = addItemById;
+function removeCart(id) { cart = cart.filter((i) => Number(i.id) !== Number(id)); localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCartUI(); renderCart(); }
+window.removeCart = removeCart;
+function qtyCart(id, d) { const i = cart.find((x) => Number(x.id) === Number(id)); if (!i) return; i.qty = Math.max(1, i.qty + d); localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCartUI(); renderCart(); }
+window.qtyCart = qtyCart;
+
+function updateCartUI() {
+  const n = cart.reduce((s, i) => s + i.qty, 0);
+  const el = document.getElementById('cartCount');
+  if (el) { el.textContent = n; el.classList.toggle('show', n > 0); }
+  const ft = document.getElementById('cartFooter');
+  if (ft) ft.style.display = cart.length ? 'block' : 'none';
+}
+
+function renderCart() {
+  const box = document.getElementById('cartItems');
+  if (!box) return;
+  if (!cart.length) { box.innerHTML = `<div class="c-empty">لم تختر تشكيلات بعد — أضف من الأقسام أو الثيمات 🍫</div>`; return; }
+  box.innerHTML = cart.map((i) => `
+    <div class="c-item">
+      <img src="${i.image}" alt="${i.name}" />
+      <div class="c-info"><strong>${i.name}</strong><span>${i.priceLabel || 'حسب الطلب'}</span>
+        <div class="c-qty"><button type="button" onclick="qtyCart(${i.id},-1)">−</button><span>${i.qty}</span><button type="button" onclick="qtyCart(${i.id},1)">+</button></div>
       </div>
-      <div style="padding:28px;">
-        <div style="color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:1px;margin-bottom:8px;">${getCategoryName(p.category)}</div>
-        <h3 style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--cream);margin-bottom:10px;">${p.name}</h3>
-        <div style="color:var(--text-muted);margin-bottom:16px;">${p.description}</div>
-        <div style="color:var(--gold);font-size:.9rem;margin-bottom:20px;">${stars} ${p.rating} (${p.reviews} تقييم)</div>
-        <div style="display:flex;align-items:center;justify-content:space-between;">
-          <span style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);font-weight:700;">${p.price} <small style="font-size:.9rem;color:var(--text-muted);">ريال</small></span>
-          <button onclick="addToCart(${p.id});document.getElementById('quickViewModal').remove();" class="btn-primary" style="padding:12px 28px;">+ أضف للسلة</button>
-        </div>
-      </div>
+      <button type="button" onclick="removeCart(${i.id})">✕</button>
     </div>
-  `;
-  modal.addEventListener('click', (e) => { if (e.target === modal) modal.remove(); });
-  document.body.appendChild(modal);
-}
-window.quickView = quickView;
-
-// ── Navbar ──
-function setupNavbar() {
-  const navbar = document.getElementById('navbar');
-  const hamburger = document.getElementById('hamburger');
-  const navLinks = document.getElementById('navLinks');
-
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 50);
-    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
-    updateActiveNav();
-  });
-
-  hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-  });
-
-  document.getElementById('scrollTop').addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  `).join('');
 }
 
-function updateActiveNav() {
-  const sections = ['hero','categories','about','testimonials','newsletter'];
-  const scrollY = window.scrollY + 100;
-  let active = 'hero';
-  sections.forEach(id => {
-    const el = document.getElementById(id);
-    if (el && el.offsetTop <= scrollY) active = id;
-  });
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    a.classList.toggle('active', a.getAttribute('href') === `#${active}`);
+function initCart() {
+  const ov = document.getElementById('cartOverlay');
+  const dr = document.getElementById('cartSidebar');
+  const open = () => { ov?.classList.add('open'); dr?.classList.add('open'); renderCart(); document.body.style.overflow = 'hidden'; };
+  const close = () => { ov?.classList.remove('open'); dr?.classList.remove('open'); document.body.style.overflow = ''; };
+  document.getElementById('cartToggle')?.addEventListener('click', open);
+  ov?.addEventListener('click', close);
+  document.getElementById('closeCart')?.addEventListener('click', close);
+}
+
+function cartText() { return ['مرحباً NaNa Corner 🍫✨', 'أرغب بالاستفسار عن:', '', ...cart.map((i, k) => `${k + 1}. ${i.name} × ${i.qty}`), '', 'شكراً لكم 🌹'].join('\n'); }
+function copyCart() { navigator.clipboard?.writeText(cartText()); toast('تم نسخ ملخص الطلب 📋'); }
+window.copyCart = copyCart;
+function sendCartWA() { navigator.clipboard?.writeText(cartText()).catch(() => {}); toast('تم نسخ الطلب وفتح واتساب 💬'); window.open(WA_URL, '_blank', 'noopener'); }
+window.sendCartWA = sendCartWA;
+
+// ── Lightbox & Video Modal ──
+function initLightbox() {
+  const m = document.getElementById('lightboxModal');
+  document.getElementById('lbClose')?.addEventListener('click', () => { m?.classList.remove('open'); document.body.style.overflow = ''; });
+  document.getElementById('lbPrev')?.addEventListener('click', () => openVisibleLightbox(lbIdx - 1));
+  document.getElementById('lbNext')?.addEventListener('click', () => openVisibleLightbox(lbIdx + 1));
+  m?.addEventListener('click', (e) => { if (e.target === m) { m.classList.remove('open'); document.body.style.overflow = ''; } });
+  document.addEventListener('keydown', (e) => {
+    if (!m?.classList.contains('open')) return;
+    if (e.key === 'Escape') { m.classList.remove('open'); document.body.style.overflow = ''; }
+    if (e.key === 'ArrowLeft') openVisibleLightbox(lbIdx + 1);
+    if (e.key === 'ArrowRight') openVisibleLightbox(lbIdx - 1);
   });
 }
-
-// ── Scroll Reveal ──
-function setupScrollEffects() {
-  observeReveal();
-  window.addEventListener('scroll', observeReveal);
+function openVisibleLightbox(i) {
+  if (!visibleGallery.length) return;
+  lbIdx = (i + visibleGallery.length) % visibleGallery.length;
+  const g = visibleGallery[lbIdx];
+  document.getElementById('lbImage').src = g.src;
+  document.getElementById('lbTitle').textContent = g.title;
+  document.getElementById('lbDesc').textContent = g.sub;
+  document.getElementById('lightboxModal')?.classList.add('open');
+  document.body.style.overflow = 'hidden';
 }
+window.openVisibleLightbox = openVisibleLightbox;
+function openLightbox(i) { visibleGallery = gallery; openVisibleLightbox(i); }
+window.openLightbox = openLightbox;
 
-function observeReveal() {
-  document.querySelectorAll('.reveal').forEach(el => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight - 80) {
-      el.classList.add('visible');
-    }
-  });
+function initVideoModal() {
+  const m = document.getElementById('videoModal');
+  const close = () => { m?.classList.remove('open'); document.getElementById('videoStage').innerHTML = ''; document.body.style.overflow = ''; };
+  document.getElementById('vidClose')?.addEventListener('click', close);
+  m?.addEventListener('click', (e) => { if (e.target === m) close(); });
 }
-
-// ── Animated Counters ──
-function animateCounters() {
-  const counters = document.querySelectorAll('.stat-num[data-target]');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el    = entry.target;
-      const target = parseInt(el.dataset.target, 10);
-      const duration = 2000;
-      const step   = target / (duration / 16);
-      let current = 0;
-      const timer = setInterval(() => {
-        current = Math.min(current + step, target);
-        el.textContent = Math.floor(current).toLocaleString('ar');
-        if (current >= target) clearInterval(timer);
-      }, 16);
-      observer.unobserve(el);
-    });
-  }, { threshold: 0.5 });
-  counters.forEach(c => observer.observe(c));
+function openVideoModal(i) {
+  const r = reels[i]; if (!r) return;
+  document.getElementById('vidTitle').textContent = r.title;
+  document.getElementById('vidDesc').textContent = r.desc || '';
+  document.getElementById('vidIgLink').href = r.igUrl || IG_URL;
+  const st = document.getElementById('videoStage');
+  st.innerHTML = r.blobUrl
+    ? `<video src="${r.blobUrl}" controls autoplay playsinline></video>`
+    : `<iframe src="${r.embedUrl}" title="${r.title}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen style="background:#fff;"></iframe>`;
+  document.getElementById('videoModal')?.classList.add('open');
+  document.body.style.overflow = 'hidden';
 }
+window.openVideoModal = openVideoModal;
 
-// ── Particles ──
-function createParticles() {
-  const container = document.getElementById('particles');
-  const emojis = ['🍫','✦','✧','◆','◇'];
-  for (let i = 0; i < 15; i++) {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    const size = Math.random() * 20 + 10;
-    p.style.cssText = `
-      width:${size}px;height:${size}px;
-      left:${Math.random()*100}%;
-      background:rgba(212,168,87,${Math.random()*0.15+0.05});
-      animation-duration:${Math.random()*15+10}s;
-      animation-delay:${Math.random()*10}s;
-      font-size:${size}px;
-      display:flex;align-items:center;justify-content:center;
-    `;
-    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-    p.style.background = 'none';
-    container.appendChild(p);
-  }
-}
-
-// ── Toast Notifications ──
-function showToast(msg, type = '') {
-  const container = document.getElementById('toastContainer');
-  const toast = document.createElement('div');
-  toast.className = `toast ${type}`;
-  toast.textContent = msg;
-  container.appendChild(toast);
-  setTimeout(() => {
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateY(10px) scale(0.9)';
-    toast.style.transition = 'all .3s ease';
-    setTimeout(() => toast.remove(), 300);
-  }, 3000);
-}
-window.showToast = showToast;
-
-// ── Newsletter ──
-function handleNewsletter(e) {
+// ── Booking ──
+function handleBooking(e) {
   e.preventDefault();
-  const email = document.getElementById('newsletterEmail').value;
-  if (email) {
-    showToast(`✅ تم تسجيل ${email} في قائمتنا البريدية!`, 'success');
-    e.target.reset();
-  }
+  const msg = [
+    'مرحباً NaNa Corner 🍫✨',
+    `• الاسم: ${document.getElementById('bkName').value.trim()}`,
+    `• الجوال: ${document.getElementById('bkPhone').value.trim() || '—'}`,
+    `• المناسبة: ${document.getElementById('bkEvent').value}`,
+    `• التاريخ: ${document.getElementById('bkDate').value || 'سيتم تحديده'}`,
+    `• الخدمة: ${document.getElementById('bkService').value}`,
+    `• الملاحظات: ${document.getElementById('bkNotes').value.trim() || '—'}`
+  ].join('\n');
+  navigator.clipboard?.writeText(msg).catch(() => {});
+  toast('تم نسخ تفاصيل الحجز وفتح واتساب NaNa Corner ✨');
+  window.open(WA_URL, '_blank', 'noopener');
 }
-window.handleNewsletter = handleNewsletter;
+window.handleBooking = handleBooking;
 
-// ── Product card fade-in CSS inject ──
-const style = document.createElement('style');
-style.textContent = `
-  .fade-card {
-    animation: fadeIn .5s ease both;
-  }
-`;
-document.head.appendChild(style);
+// ── 3D Mouse Tilt ──
+function initTilt() {
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  document.addEventListener('pointermove', (e) => {
+    const card = e.target.closest('.tilt-card');
+    document.querySelectorAll('.tilt-card.tilting').forEach((c) => {
+      if (c !== card) { c.classList.remove('tilting'); c.style.transform = ''; }
+    });
+    if (!card) return;
+    card.classList.add('tilting');
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(950px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+  }, { passive: true });
+}
+
+// ── GSAP Scroll-Driven Parallax & Reveals ──
+function initGSAP() {
+  if (typeof gsap === 'undefined') return;
+  if (typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
+
+  gsap.from('.hero-copy > *', { y: 34, opacity: 0, duration: 0.85, stagger: 0.1, ease: 'power3.out', delay: 0.5 });
+  gsap.from('.hero-stage .hcard', { scale: 0.88, opacity: 0, duration: 1, stagger: 0.14, ease: 'power3.out', delay: 0.65 });
+
+  // True scroll-linked parallax on hero showcase cards!
+  document.querySelectorAll('[data-parallax]').forEach((el) => {
+    const amt = Number(el.dataset.parallax) || 30;
+    gsap.to(el, {
+      y: amt,
+      ease: 'none',
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1 }
+    });
+  });
+
+  // Scroll-scrubbed gentle drift on ticker
+  gsap.to('#scrollMarquee', {
+    x: -140,
+    ease: 'none',
+    scrollTrigger: { trigger: '.gold-marquee', start: 'top bottom', end: 'bottom top', scrub: 1.2 }
+  });
+
+  // Staggered scroll reveals for every section
+  gsap.utils.toArray('.reveal-up').forEach((el) => {
+    gsap.from(el, {
+      y: 44, opacity: 0, duration: 0.85, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 86%', once: true }
+    });
+  });
+}
+
+function toast(msg) {
+  const stack = document.getElementById('toastStack');
+  if (!stack) return;
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  stack.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.3s'; setTimeout(() => t.remove(), 300); }, 3000);
+}
+window.toast = toast;

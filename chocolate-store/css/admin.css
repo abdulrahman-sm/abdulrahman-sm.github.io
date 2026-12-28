@@ -1,27 +1,29 @@
 /* ============================================================
-   🛠️ CHOCOLANDO — Admin Panel Stylesheet
+   🛠️ NaNa Corner (@nana_cornerr) — Admin Panel Stylesheet
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Dancing+Script:wght@600&family=Playfair+Display:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
 
 :root {
-  --gold:        #D4A857;
-  --gold-light:  #F0C97B;
-  --gold-dark:   #A67C35;
-  --brown-deep:  #0D0500;
-  --brown-dark:  #1A0A00;
-  --brown-mid:   #2C1503;
-  --brown-rich:  #3D1C02;
-  --brown-warm:  #5C2E0A;
-  --cream:       #F5E6C8;
-  --text-muted:  #B8A07A;
-  --text-dim:    #7A6040;
-  --glass-bg:    rgba(255,255,255,0.04);
-  --glass-border:rgba(212,168,87,0.18);
+  --gold:        #DFB86C;
+  --gold-light:  #F5DCA0;
+  --gold-dark:   #A8823C;
+  --mauve:       #B97FA1;
+  --mauve-light: #E2B8D0;
+  --brown-deep:  #0B060A;
+  --brown-dark:  #140B12;
+  --brown-mid:   #1F121B;
+  --brown-rich:  #2B1926;
+  --brown-warm:  #4E2940;
+  --cream:       #FAF2E8;
+  --text-muted:  #BFAEBB;
+  --text-dim:    #8A7886;
+  --glass-bg:    rgba(255,255,255,0.045);
+  --glass-border:rgba(185,127,161,0.22);
   --green:       #1A6B35;
   --red:         #C0392B;
   --sidebar-w:   280px;
-  --transition:  0.3s cubic-bezier(0.4,0,0.2,1);
+  --transition:  0.3s cubic-bezier(0.22,1,0.36,1);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }

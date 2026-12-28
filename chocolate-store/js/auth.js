@@ -1,10 +1,10 @@
 // ════════════════════════════════════════════
-// 🔐 CHOCOLANDO — Auth System
+// 🔐 NaNa Corner (@nana_cornerr) — Auth System
 // ════════════════════════════════════════════
 
 const ADMIN_USER = 'admin';
-const ADMIN_PASS = 'choco2024';
-const SESSION_KEY = 'chocolando_admin_session';
+const ADMIN_PASS = 'nana2026';
+const SESSION_KEY = 'nana_corner_admin_session';
 
 function isLoggedIn() {
   return localStorage.getItem(SESSION_KEY) === 'authenticated';

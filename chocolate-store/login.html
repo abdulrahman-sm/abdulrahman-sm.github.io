@@ -3,198 +3,181 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تسجيل الدخول | nana_cornerr</title>
-  <meta name="description" content="صفحة تسجيل دخول لوحة تحكم متجر شوكولاندو" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍫</text></svg>" />
+  <title>تسجيل الدخول | NaNa Corner</title>
+  <meta name="description" content="صفحة تسجيل دخول لوحة إدارة NaNa Corner (@nana_cornerr)" />
+  <link rel="icon" href="images/ig/logo.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Dancing+Script:wght@600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --gold: #D4A857;
-      --gold-dark: #A67C35;
-      --brown-deep: #0D0500;
-      --brown-dark: #1A0A00;
-      --brown-mid: #2C1503;
-      --cream: #F5E6C8;
-      --text-muted: #B8A07A;
+      --gold: #DFB86C;
+      --gold-light: #F5DCA0;
+      --mauve: #B97FA1;
+      --mauve-light: #E2B8D0;
+      --bg-deep: #0B060A;
+      --bg-card: rgba(20, 11, 18, 0.88);
+      --cream: #FAF2E8;
+      --text-muted: #BFAEBB;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Cairo', sans-serif;
-      background: var(--brown-deep);
+      background: var(--bg-deep);
       color: var(--cream);
       direction: rtl;
       min-height: 100vh;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: center;
-      overflow-y: auto;
-      padding: 40px 0;
+      padding: 28px 16px;
+      position: relative;
+      overflow-x: hidden;
     }
 
-    /* Animated Background */
-    .bg-anim {
+    .bg-layer {
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(ellipse at 0% 0%, rgba(92,46,10,0.4) 0%, transparent 50%),
-        radial-gradient(ellipse at 100% 100%, rgba(212,168,87,0.1) 0%, transparent 50%),
-        var(--brown-deep);
+        linear-gradient(135deg, rgba(11, 6, 10, 0.9), rgba(28, 15, 25, 0.82)),
+        url('images/ig/buffet_lilac.jpg') center/cover no-repeat;
       z-index: 0;
     }
 
-    .bg-anim::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: url('../images/hero_bg.jpg');
-      background-size: cover;
-      background-position: center;
-      opacity: 0.07;
-    }
-
-    .floating-choco {
+    .orb {
       position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.25;
       pointer-events: none;
       z-index: 0;
-      font-size: 3rem;
-      animation: floatChoco linear infinite;
-      opacity: 0.08;
     }
+    .orb-1 { width: 380px; height: 380px; background: var(--mauve); top: -80px; right: -80px; }
+    .orb-2 { width: 340px; height: 340px; background: var(--gold); bottom: -80px; left: -80px; }
 
-    @keyframes floatChoco {
-      0%   { transform: translateY(110vh) rotate(0deg); }
-      100% { transform: translateY(-20vh) rotate(360deg); }
-    }
-
-    /* Login Box */
     .login-container {
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 460px;
-      padding: 16px;
-      animation: slideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      max-width: 450px;
+      animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes slideUp {
-      from { opacity: 0; transform: translateY(60px) scale(0.95); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(32px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .login-card {
-      background: rgba(26, 10, 0, 0.88);
-      border: 1px solid rgba(212,168,87,0.25);
-      border-radius: 24px;
-      padding: 40px 36px 36px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 40px 80px rgba(0,0,0,0.8), 0 0 60px rgba(212,168,87,0.05);
-      overflow: visible;
+      background: var(--bg-card);
+      border: 1px solid rgba(185, 127, 161, 0.3);
+      border-radius: 28px;
+      padding: 40px 34px 32px;
+      backdrop-filter: blur(22px);
+      box-shadow: 0 36px 80px rgba(0, 0, 0, 0.72), 0 0 50px rgba(185, 127, 161, 0.14);
     }
 
     .login-logo {
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 28px;
     }
-
-    .login-logo .icon {
-      font-size: 4rem;
-      display: block;
-      animation: pulse 2s ease-in-out infinite;
-      margin-bottom: 12px;
+    .logo-ring {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      padding: 3px;
+      margin: 0 auto 12px;
+      background: linear-gradient(135deg, var(--mauve), var(--gold));
+      box-shadow: 0 8px 28px rgba(185, 127, 161, 0.35);
     }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50%       { transform: scale(1.08); }
+    .logo-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
     }
-
     .login-logo .name {
-      font-family: 'Dancing Script', cursive;
-      font-size: 2.2rem;
-      color: var(--gold);
       display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--cream), var(--mauve-light), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-
     .login-logo .sub {
       font-size: 0.8rem;
-      color: var(--text-muted);
-      letter-spacing: 3px;
-      text-transform: uppercase;
+      color: var(--mauve-light);
+      letter-spacing: 1px;
     }
 
-    .login-title {
-      text-align: center;
-      margin-bottom: 32px;
-    }
+    .login-title { text-align: center; margin-bottom: 20px; }
+    .login-title h2 { font-size: 1.25rem; color: var(--cream); margin-bottom: 4px; }
+    .login-title p { font-size: 0.88rem; color: var(--text-muted); }
 
-    .login-title h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      color: var(--cream);
-      margin-bottom: 8px;
-    }
-
-    .login-title p {
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-
-    .form-group {
+    .credentials-hint {
+      background: rgba(185, 127, 161, 0.1);
+      border: 1px dashed rgba(223, 184, 108, 0.38);
+      border-radius: 12px;
+      padding: 11px 14px;
       margin-bottom: 20px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
     }
+    .credentials-hint strong { color: var(--gold-light); }
 
+    .error-msg {
+      display: none;
+      background: rgba(192, 57, 43, 0.18);
+      border: 1px solid rgba(231, 76, 60, 0.45);
+      color: #ffb0a8;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .error-msg.show { display: block; }
+
+    .form-group { margin-bottom: 16px; }
     .form-group label {
       display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--gold);
-      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: var(--cream);
     }
-
-    .input-wrap {
-      position: relative;
-    }
-
-    .input-wrap .input-icon {
+    .input-wrap { position: relative; }
+    .input-icon {
       position: absolute;
-      right: 16px;
+      right: 14px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 1.1rem;
-      pointer-events: none;
-      color: var(--text-muted);
+      font-size: 1rem;
+      opacity: 0.8;
     }
-
     .input-wrap input {
       width: 100%;
-      background: rgba(255,255,255,0.06);
-      border: 1.5px solid rgba(212,168,87,0.2);
+      padding: 13px 42px 13px 42px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(185, 127, 161, 0.25);
       color: var(--cream);
-      padding: 14px 48px 14px 16px;
-      border-radius: 12px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.3s, background 0.3s;
-      direction: rtl;
+      font-size: 0.94rem;
+      transition: 0.3s ease;
     }
-
     .input-wrap input:focus {
+      outline: none;
       border-color: var(--gold);
-      background: rgba(212,168,87,0.07);
+      box-shadow: 0 0 0 3px rgba(223, 184, 108, 0.15);
     }
-
-    .input-wrap input::placeholder {
-      color: rgba(184,160,122,0.5);
-    }
-
     .toggle-pass {
       position: absolute;
-      left: 14px;
+      left: 12px;
       top: 50%;
       transform: translateY(-50%);
       background: none;
@@ -202,211 +185,91 @@
       color: var(--text-muted);
       cursor: pointer;
       font-size: 1rem;
-      padding: 4px;
-      transition: color 0.3s;
-    }
-
-    .toggle-pass:hover { color: var(--gold); }
-
-    .form-hint {
-      font-size: 0.78rem;
-      color: rgba(212,168,87,0.5);
-      margin-top: 6px;
-      text-align: left;
-    }
-
-    .error-msg {
-      display: none;
-      background: rgba(192,57,43,0.15);
-      border: 1px solid rgba(192,57,43,0.4);
-      color: #E74C3C;
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      margin-bottom: 20px;
-      text-align: center;
-      animation: shake 0.4s ease;
-    }
-
-    .error-msg.show { display: block; }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60%  { transform: translateX(-8px); }
-      40%, 80%  { transform: translateX(8px); }
     }
 
     .btn-login {
       width: 100%;
-      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color: var(--brown-deep);
-      padding: 15px;
-      border-radius: 12px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 1rem;
+      padding: 14px;
       border: none;
+      border-radius: 99px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #170d14;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--mauve-light));
       cursor: pointer;
-      transition: all 0.3s;
-      box-shadow: 0 6px 25px rgba(212,168,87,0.3);
-      position: relative;
-      overflow: hidden;
-      margin-top: 12px;
-      display: block;
-      visibility: visible;
-      opacity: 1;
+      margin-top: 8px;
+      transition: 0.3s ease;
+      box-shadow: 0 10px 30px rgba(223, 184, 108, 0.28);
     }
-
-    .btn-login::before {
-      content: '';
-      position: absolute;
-      top: 0; left: -100%;
-      width: 100%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-      transition: left 0.5s;
-    }
-
-    .btn-login:hover::before { left: 100%; }
-    .btn-login:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 35px rgba(212,168,87,0.5);
-    }
-
-    .btn-login:active { transform: translateY(0); }
-
-    .btn-login.loading {
-      pointer-events: none;
-      opacity: 0.8;
-    }
+    .btn-login:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(223, 184, 108, 0.42); }
+    .btn-login.loading { opacity: 0.75; pointer-events: none; }
 
     .login-footer {
-      margin-top: 28px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       text-align: center;
-      border-top: 1px solid rgba(212,168,87,0.1);
-      padding-top: 24px;
     }
-
     .login-footer a {
-      color: var(--gold);
+      color: var(--gold-light);
       text-decoration: none;
       font-size: 0.9rem;
-      font-weight: 600;
-      transition: color 0.3s;
+      font-weight: 700;
     }
 
-    .login-footer a:hover { color: #F0C97B; }
-
-    .credentials-hint {
-      background: rgba(212,168,87,0.07);
-      border: 1px dashed rgba(212,168,87,0.3);
-      border-radius: 10px;
-      padding: 12px 16px;
-      margin-bottom: 24px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      text-align: center;
-      line-height: 1.8;
-    }
-
-    .credentials-hint strong { color: var(--gold); }
-
-    /* Success Animation */
     .success-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(13,5,0,0.95);
+      background: rgba(11, 6, 10, 0.95);
       z-index: 100;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 20px;
+      gap: 14px;
     }
-
-    .success-overlay.show {
-      display: flex;
-      animation: fadeIn 0.4s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-
-    .success-icon {
-      font-size: 5rem;
-      animation: bounceIn 0.6s ease;
-    }
-
-    @keyframes bounceIn {
-      0%   { transform: scale(0); }
-      60%  { transform: scale(1.2); }
-      100% { transform: scale(1); }
-    }
-
-    .success-text {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.8rem;
-      color: var(--gold);
-    }
-
+    .success-overlay.show { display: flex; }
+    .success-icon { font-size: 4.5rem; }
+    .success-text { font-size: 1.55rem; font-weight: 800; color: var(--gold-light); }
     .success-sub { color: var(--text-muted); font-size: 0.95rem; }
   </style>
 </head>
 <body>
 
-<div class="bg-anim"></div>
-
-<!-- Floating chocolates -->
-<script>
-  ['🍫','🍬','✦','🌰','🎁'].forEach((em, i) => {
-    const el = document.createElement('div');
-    el.className = 'floating-choco';
-    el.textContent = em;
-    el.style.cssText = `left:${10+i*20}%;animation-duration:${12+i*3}s;animation-delay:${-i*2}s;`;
-    document.body.appendChild(el);
-  });
-</script>
+<div class="bg-layer"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
 
 <div class="login-container">
   <div class="login-card">
-    <!-- Logo -->
     <div class="login-logo">
-      <span class="icon">🍫</span>
-      <span class="name">nana_cornerr</span>
-      <span class="sub">Chocolando Admin</span>
+      <div class="logo-ring">
+        <img src="images/ig/logo.jpg" alt="NaNa Corner" />
+      </div>
+      <span class="name">NaNa Corner</span>
+      <span class="sub" dir="ltr">@nana_cornerr • Admin Panel</span>
     </div>
 
-    <!-- Title -->
     <div class="login-title">
       <h2>مرحباً بك 👋</h2>
-      <p>سجّل دخولك للوصول إلى لوحة التحكم</p>
+      <p>سجّل دخولك لإدارة المنتجات والريلز والمحتوى</p>
     </div>
 
-    <!-- Credentials Hint -->
     <div class="credentials-hint">
-      🔐 <strong>اسم المستخدم:</strong> admin &nbsp;|&nbsp; <strong>كلمة المرور:</strong> choco2024
+      🔐 <strong>اسم المستخدم:</strong> admin &nbsp;|&nbsp; <strong>كلمة المرور:</strong> nana2026
     </div>
 
-    <!-- Error -->
     <div class="error-msg" id="errorMsg">
       ⚠️ اسم المستخدم أو كلمة المرور غير صحيحة
     </div>
 
-    <!-- Form -->
     <form id="loginForm" onsubmit="handleLogin(event)" autocomplete="off">
       <div class="form-group">
         <label for="username">اسم المستخدم</label>
         <div class="input-wrap">
           <span class="input-icon">👤</span>
-          <input
-            type="text"
-            id="username"
-            name="username"
-            placeholder="أدخل اسم المستخدم..."
-            required
-            autocomplete="username"
-          />
+          <input type="text" id="username" placeholder="أدخل اسم المستخدم..." required autocomplete="username" />
         </div>
       </div>
 
@@ -414,41 +277,29 @@
         <label for="password">كلمة المرور</label>
         <div class="input-wrap">
           <span class="input-icon">🔒</span>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            placeholder="أدخل كلمة المرور..."
-            required
-            autocomplete="current-password"
-          />
-          <button type="button" class="toggle-pass" id="togglePass" onclick="togglePassword()" aria-label="إظهار/إخفاء كلمة المرور">
-            👁️
-          </button>
+          <input type="password" id="password" placeholder="أدخل كلمة المرور..." required autocomplete="current-password" />
+          <button type="button" class="toggle-pass" id="togglePass" onclick="togglePassword()" aria-label="إظهار أو إخفاء كلمة المرور">👁️</button>
         </div>
       </div>
 
-      <button type="submit" class="btn-login" id="loginBtn">
-        🔐 تسجيل الدخول
-      </button>
+      <button type="submit" class="btn-login" id="loginBtn">🔐 تسجيل الدخول</button>
     </form>
 
     <div class="login-footer">
-      <a href="index.html">← العودة للمتجر</a>
+      <a href="index.html">← العودة إلى موقع NaNa Corner</a>
     </div>
   </div>
 </div>
 
-<!-- Success Overlay -->
 <div class="success-overlay" id="successOverlay">
   <span class="success-icon">✅</span>
-  <div class="success-text">مرحباً بك أيها الادمن!</div>
-  <div class="success-sub">جاري تحويلك للوحة التحكم...</div>
+  <div class="success-text">تم تسجيل الدخول بنجاح!</div>
+  <div class="success-sub">جارٍ تحويلك إلى لوحة الإدارة...</div>
 </div>
 
+<script src="js/auth.js"></script>
 <script>
-  // Redirect if already logged in
-  if (localStorage.getItem('chocolando_admin_session') === 'authenticated') {
+  if (localStorage.getItem(SESSION_KEY) === 'authenticated') {
     window.location.href = 'admin.html';
   }
 
@@ -456,18 +307,18 @@
     e.preventDefault();
     const btn = document.getElementById('loginBtn');
     const err = document.getElementById('errorMsg');
-    const u   = document.getElementById('username').value.trim();
-    const p   = document.getElementById('password').value;
+    const u = document.getElementById('username').value.trim();
+    const p = document.getElementById('password').value;
 
     btn.classList.add('loading');
     btn.textContent = '⏳ جارٍ التحقق...';
     err.classList.remove('show');
 
     setTimeout(() => {
-      if (u === 'admin' && p === 'choco2024') {
-        localStorage.setItem('chocolando_admin_session', 'authenticated');
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        localStorage.setItem(SESSION_KEY, 'authenticated');
         document.getElementById('successOverlay').classList.add('show');
-        setTimeout(() => window.location.href = 'admin.html', 1800);
+        setTimeout(() => { window.location.href = 'admin.html'; }, 1000);
       } else {
         err.classList.add('show');
         btn.classList.remove('loading');
@@ -475,12 +326,12 @@
         document.getElementById('password').value = '';
         document.getElementById('password').focus();
       }
-    }, 900);
+    }, 550);
   }
 
   function togglePassword() {
     const input = document.getElementById('password');
-    const btn   = document.getElementById('togglePass');
+    const btn = document.getElementById('togglePass');
     if (input.type === 'password') {
       input.type = 'text';
       btn.textContent = '🙈';

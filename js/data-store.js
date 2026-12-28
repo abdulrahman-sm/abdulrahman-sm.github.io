@@ -4,7 +4,7 @@
    ========================================================= */
 
 (function () {
-  const STORAGE_KEY = 'asm_portfolio_data_v5';
+  const STORAGE_KEY = 'asm_portfolio_data_v9';
   const AUTH_KEY = 'asm_portfolio_admin_session_v1';
 
   const DEFAULT_DATA = {
@@ -202,33 +202,33 @@
       },
       {
         id: 'nana-cornerr',
-        nameAr: 'nana_cornerr | متجر الشوكولاتة الفاخرة',
-        nameEn: 'nana_cornerr | Luxury Chocolate Store',
+        nameAr: 'NaNa Corner — فخامة الشوكولاتة البلجيكية والضيافة',
+        nameEn: 'NaNa Corner — Luxury Chocolate & Royal Events',
         category: 'ecommerce',
         year: '2026',
-        logo: 'assets/images/projects/chocolate-logo.svg',
-        logoPlate: false,
-        cover: 'assets/images/projects/chocolate-cover.jpg',
+        logo: 'assets/images/projects/nana-logo.jpg',
+        logoPlate: true,
+        cover: 'assets/images/projects/nana-cover.jpg',
         url: 'chocolate-store/index.html',
-        urlLabelAr: 'افتح المتجر',
-        urlLabelEn: 'Open Store',
-        shortAr: 'متجر إلكتروني أنيق للشوكولاتة الفاخرة والهدايا مع صفحة تسجيل دخول، إدارة منتجات وعروض، ولوحة تحكم للمتجر.',
-        shortEn: 'Luxury e-commerce storefront for artisanal chocolates and gift boxes featuring customer authentication, catalog management & store admin dashboard.',
+        urlLabelAr: 'افتح موقع NaNa Corner',
+        urlLabelEn: 'Open NaNa Corner',
+        shortAr: 'تجربة فخامة شوكولاتة بلجيكية وضيافة ملكية لـ NaNa Corner (@nana_cornerr) في صنعاء — ألوان الكاكاو والذهب المذاب، 24 صورة حقيقية 100% من إنستجرام، تحريك GSAP Parallax مرتبط بالتمرير، مبدّل ثيمات تفاعلي، معرض 3D و4 ريلز مدمجة.',
+        shortEn: 'Molten-chocolate & gold luxury showcase for NaNa Corner (@nana_cornerr) in Sana\'a — 100% real Instagram work (24 photos + 4 embedded reels), scroll-linked GSAP parallax, interactive event theme switcher, Swiper 3D Coverflow & WhatsApp booking.',
         featuresAr: [
-          'تصميم فاخر بألوان الشوكولاتة والذهب يجذب الزبائن من اللحظة الأولى',
-          'تصنيفات جذابة (داكنة، بالحليب، بالمكسرات، صناديق هدايا)',
-          'نظام تسجيل دخول وصفحة إدارة متكاملة للطلبات والمنتجات',
-          'تجربة تسوق سلسة ومتجاوبة على الجوال'
+          'هوية شوكولاتة بلجيكية فاخرة (إسبريسو داكن + ذهب مذاب + كريمة ناعمة) مع ذرات ذهب متحركة',
+          'تحريك مرتبط بالتمرير (GSAP ScrollTrigger Parallax) وبطاقات 3D Tilt وإضاءة تتبع المؤشر',
+          '24 صورة حقيقية 100% من إنستجرام (بدون أي صور تجريبية) + مبدّل ثيمات الحفلات التفاعلي',
+          'معرض 3D Coverflow + شريطا سينما متحركان + 4 ريلز مدمجة رسمياً + سلة وحجز واتساب'
         ],
         featuresEn: [
-          'Rich chocolate-and-gold luxury aesthetic built to convert',
-          'Curated collections: dark, milk, nut chocolates & gift boxes',
-          'Authentication flow with full product & order admin panel',
-          'Smooth mobile-first shopping experience'
+          'Unmistakable luxury chocolate palette (espresso dark, molten gold & warm cream)',
+          'Scroll-driven GSAP ScrollTrigger parallax, 3D tilt cards & golden cursor halo',
+          '24 real Instagram photos (zero stock/AI images) + interactive event theme switcher',
+          'Swiper 3D Coverflow, dual infinite filmstrips, 4 official Instagram reels & WhatsApp booking'
         ],
-        tech: ['HTML5', 'CSS3', 'JavaScript', 'Auth', 'E-Commerce'],
-        accent: '#d97706',
-        featured: false
+        tech: ['HTML5', 'CSS3', 'GSAP ScrollTrigger', 'Swiper 3D', 'Instagram Embeds', 'WhatsApp'],
+        accent: '#DFB468',
+        featured: true
       }
     ],
     skills: [
