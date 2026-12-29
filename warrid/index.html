@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F9F5EF" />
+  <meta name="description" content="تطبيق ورّد — إدارة المبيعات والديون والمخزون لكل أنواع المتاجر. حمّل تطبيق الأندرويد وابدأ تجربتك المجانية لمدة 14 يوماً." />
+  <title>ورّد | إدارة المبيعات والديون والمخزون لكل المتاجر</title>
+  <link rel="icon" type="image/png" href="./assets/images/app_icon.png" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- Floating Pill Navbar -->
+  <div class="nav-wrap">
+    <nav class="navbar" id="navbar" aria-label="التنقل الرئيسي">
+      <a href="#hero" class="brand-link">
+        <img src="./assets/images/app_icon.png" alt="شعار تطبيق ورّد" />
+        <span class="brand-text">
+          <strong>ورّد</strong>
+          <small>إدارة المتاجر الذكية</small>
+        </span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#simulator">جرّبه</a></li>
+        <li><a href="#debts">الديون</a></li>
+        <li><a href="#security">الأمان</a></li>
+        <li><a href="#tools">الأدوات</a></li>
+        <li><a href="#faq">أسئلة</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#download" class="btn btn-gold btn-nav">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          تنزيل التطبيق
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="16" y2="16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div>
+      <div class="drawer-head">
+        <div class="brand-link">
+          <img src="./assets/images/app_icon.png" alt="ورّد" />
+          <span class="brand-text">
+            <strong style="color:#fff;">ورّد</strong>
+            <small style="color:#E4CDD4;">إدارة المتاجر الذكية</small>
+          </span>
+        </div>
+        <button class="drawer-close" id="drawerClose" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <ul class="drawer-links">
+        <li><a href="#simulator"><span>01</span> جرّب المحاكاة</a></li>
+        <li><a href="#debts"><span>02</span> متابعة الديون</a></li>
+        <li><a href="#security"><span>03</span> الأمان والخصوصية</a></li>
+        <li><a href="#tools"><span>04</span> الباركود والمخزون</a></li>
+        <li><a href="#faq"><span>05</span> الأسئلة الشائعة</a></li>
+      </ul>
+    </div>
+    <a href="#download" class="btn btn-gold btn-lg" style="width:100%;" id="drawerDownloadBtn">تنزيل التطبيق الآن</a>
+  </div>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <header class="hero" id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content reveal visible">
+          <div class="eyebrow">تطبيق Android عربي متكامل • v1.0.0</div>
+          <h1>أدِر متجرك <span class="gold-underline">بثقة</span></h1>
+          <div class="hero-lead-accent">حسابات مبيعاتك وديونك ومخزونك في جوالك.</div>
+          <p class="hero-desc">
+            وداعاً لدفتر الورق والأرقام المبعثرة. تطبيق «ورّد» يجمع لك البيع النقدي والآجل، كشوفات PDF، تذكير واتساب، قارئ الباركود، وتقارير الأرباح اليومية في تطبيق واحد أنيق وسهل.
+          </p>
+
+          <div class="hero-checks">
+            <span class="hero-check"><span class="check-dot">✓</span> تجربة مجانية 14 يوماً</span>
+            <span class="hero-check"><span class="check-dot">✓</span> يدعم 10 عملات</span>
+            <span class="hero-check"><span class="check-dot">✓</span> أكثر من 20 نوع نشاط</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#download" class="btn btn-gold btn-lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              تنزيل التطبيق
+            </a>
+            <a href="#simulator" class="btn btn-outline btn-lg">جرّبه على الشاشة</a>
+          </div>
+
+          <div class="hero-meta">
+            <span class="meta-badge">ARM64 • 30.6 MB</span>
+            <span>متاح مباشرة للأندرويد — تثبيت سريع وآمن</span>
+          </div>
+        </div>
+
+        <!-- Interactive Phone Mockup -->
+        <div class="hero-visual reveal visible">
+          <div class="hero-glow"></div>
+
+          <div class="float-toast" id="floatToast">
+            <strong>تذكير واتساب جاهز ✓✓</strong>
+            تم تجهيز كشف حساب PDF لـ أحمد الصنعاني بضغطة زر.
+          </div>
+
+          <div class="phone-shell" id="phoneShell">
+            <div class="phone-notch"></div>
+            <div class="phone-screen" id="phoneScreen">
+              <div class="p-header">
+                <div>
+                  <strong>لوحة التحكم — ورّد</strong>
+                  <small id="phoneShopLabel">متجر الأمانة • ريال يمني</small>
+                </div>
+                <button class="p-theme-btn" id="phoneThemeBtn" title="تبديل الوضع الليلي/النهاري" aria-label="تبديل المظهر">🌙</button>
+              </div>
+
+              <div class="p-balance-card">
+                <div class="p-bal-row">
+                  <div class="p-stat">
+                    <small>إجمالي الديون</small>
+                    <strong class="red" id="pDebt">42,800</strong>
+                  </div>
+                  <div class="p-stat">
+                    <small>المحصّل اليوم</small>
+                    <strong class="green" id="pCollected">18,500</strong>
+                  </div>
+                </div>
+                <div class="p-profit">
+                  <span>صافي الربح</span>
+                  <strong id="pProfit">11,250</strong>
+                </div>
+              </div>
+
+              <div class="p-actions">
+                <div class="p-act active" data-pact="credit">بيع آجل</div>
+                <div class="p-act" data-pact="cash">بيع نقدي</div>
+                <div class="p-act" data-pact="pay">دفعة سداد</div>
+              </div>
+
+              <div class="p-tx-list" id="pTxList">
+                <div class="p-tx">
+                  <div><strong>أحمد الصنعاني</strong><span>بيع آجل • منذ دقيقتين</span></div>
+                  <b class="out" dir="ltr">+15,000</b>
+                </div>
+                <div class="p-tx">
+                  <div><strong>سالم الحميري</strong><span>دفعة سداد • اليوم</span></div>
+                  <b class="in" dir="ltr">-8,500</b>
+                </div>
+                <div class="p-tx">
+                  <div><strong>مبيعات الباركود</strong><span>بيع نقدي • اليوم</span></div>
+                  <b class="in" dir="ltr">+6,400</b>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-controls" aria-label="أزرار تحكم المعاينة">
+            <button class="demo-btn active" data-demo="credit">بيع آجل</button>
+            <button class="demo-btn" data-demo="cash">بيع نقدي</button>
+            <button class="demo-btn" data-demo="pay">دفعة سداد</button>
+            <button class="demo-btn" data-demo="pdf">كشف PDF</button>
+            <button class="demo-pause" id="demoPauseBtn">إيقاف الحركة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════ 3 STEPS JOURNEY ═══════════════════ -->
+  <section class="section-tint" id="how">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">كيف تبدأ؟</div>
+        <h2>ثلاث خطوات، ومتجرك <span class="gold-underline">مرتّب بالكامل</span></h2>
+        <p>ما تحتاج خبرة محاسبية ولا أجهزة غالية — كل شيء جاهز في جوالك خلال دقيقة.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card reveal">
+          <div class="step-num">01</div>
+          <h3>حمّل تطبيق ورّد</h3>
+          <p>نزّل ملف التطبيق مباشرة من الزر بالأسفل وثبّته على جوالك الأندرويد في ثوانٍ.</p>
+          <div class="step-mini"><span>نسخة حديثة v1.0.0</span><span>30.6 MB</span></div>
+        </article>
+        <article class="step-card reveal">
+          <div class="step-num">02</div>
+          <h3>جهّز متجرك وعملتك</h3>
+          <p>اختر نوع نشاطك من أكثر من 20 نشاطاً تجارياً وحدّد عملتك من بين 10 عملات عربية وعالمية.</p>
+          <div class="step-mini"><span>يمني • سعودي • دولار</span><span>وغيرها</span></div>
+        </article>
+        <article class="step-card reveal">
+          <div class="step-num">03</div>
+          <h3>بيع، سجّل، وحصّل</h3>
+          <p>امسح الباركود، سجّل الديون والدفعات، وأرسل كشف حساب PDF وتذكير واتساب بضغطة زر.</p>
+          <div class="step-mini"><span>تجربة مجانية</span><span>14 يوماً</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ INTERACTIVE SHOP & CURRENCY SIMULATOR ═══════════════════ -->
+  <section id="simulator">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">جرّبه بنفسك</div>
+        <h2>اختر متجرك وعملتك وشاهد <span class="gold-underline">ورّد</span> مباشرة</h2>
+        <p>يتكيّف «ورّد» مع كل نشاط تجاري وعملة. بدّل الخيارات بالأسفل وشاهد كشف الحساب ورسالة الواتساب تتحدّث فوراً.</p>
+      </div>
+
+      <div class="sim-box reveal">
+        <div>
+          <span class="sim-label">1. اختر نوع متجرك:</span>
+          <div class="chip-group" id="shopChips">
+            <button class="chip active" data-shop="بقالة وسوبر ماركت" data-item="طلب مواد غذائية">بقالة</button>
+            <button class="chip" data-shop="محل ملابس وأحذية" data-item="طقم ملابس رجالي">ملابس</button>
+            <button class="chip" data-shop="محل إلكترونيات" data-item="سماعات + شاحن أصلي">إلكترونيات</button>
+            <button class="chip" data-shop="صيدلية" data-item="مستلزمات طبية">صيدلية</button>
+            <button class="chip" data-shop="محل عطور وتجميل" data-item="عطر فاخر 100مل">عطور</button>
+          </div>
+
+          <span class="sim-label">2. اختر عملتك:</span>
+          <div class="chip-group" id="currencyChips">
+            <button class="chip gold-active active" data-cur="ر.ي" data-sale="20,000" data-paid="5,000" data-left="15,000">ريال يمني</button>
+            <button class="chip gold-active" data-cur="ر.س" data-sale="450" data-paid="150" data-left="300">ريال سعودي</button>
+            <button class="chip gold-active" data-cur="$" data-sale="120" data-paid="40" data-left="80">دولار</button>
+            <button class="chip gold-active" data-cur="د.إ" data-sale="440" data-paid="140" data-left="300">درهم إماراتي</button>
+          </div>
+
+          <div style="background:var(--cream);border:1px solid var(--cream-line);border-radius:18px;padding:16px 18px;font-size:14.5px;color:var(--ink-2);">
+            <strong style="color:var(--ruby-dark);display:block;margin-bottom:4px;">✓ وحدات وفئات مخصّصة لكل متجر</strong>
+            يدعم التطبيق إضافة وحدات وفئات مخصّصة (قطعة، كرتون، كيلو، علبة، طقم، زوج، خدمة…) مع 10 عملات جاهزة.
+          </div>
+        </div>
+
+        <div class="sim-preview">
+          <div class="pdf-card">
+            <div class="pdf-head">
+              <div>
+                <strong style="font-size:17px;color:var(--ruby-dark);" id="simShopTitle">بقالة وسوبر ماركت</strong>
+                <div style="font-size:12.5px;color:var(--ink-3);">كشف حساب عميل — أحمد الصنعاني</div>
+              </div>
+              <span class="pdf-tag">PDF</span>
+            </div>
+            <div class="pdf-row"><span id="simItemName">طلب مواد غذائية (آجل)</span><span dir="ltr" style="color:var(--ruby);font-weight:700;" id="simSale">+20,000 ر.ي</span></div>
+            <div class="pdf-row"><span>دفعة سداد</span><span dir="ltr" style="color:var(--green);font-weight:700;" id="simPaid">-5,000 ر.ي</span></div>
+            <div class="pdf-row"><span>الرصيد المتبقي</span><span id="simLeft">15,000 ر.ي</span></div>
+          </div>
+
+          <div class="wa-card">
+            <div class="wa-card-head">
+              <span>معاينة تذكير واتساب جاهز</span>
+              <span>✓✓</span>
+            </div>
+            <div id="simWaText">
+              مرحباً أستاذ أحمد، نذكّركم بلطف أن الرصيد المتبقي لدى بقالة وسوبر ماركت هو 15,000 ر.ي. مرفق كشف حساب PDF بكامل التفاصيل.
+            </div>
+            <button class="wa-copy-btn" id="copyWaBtn">نسخ نص التذكير</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SMART DEBTS SECTION ═══════════════════ -->
+  <section class="section-tint" id="debts">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">دفتر الديون الذكي</div>
+        <h2>تابع ديونك <span class="gold-underline">بدون إحراج</span></h2>
+        <p>لا صفحة تضيع ولا رقم يُنسى — جرّب تسجيل دفعة سداد تجريبية وشاهد رصيد العميل يتحدّث فوراً.</p>
+      </div>
+
+      <div class="debts-grid">
+        <div class="debt-card reveal">
+          <div class="debt-person">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="debt-avatar">أ</div>
+              <div>
+                <strong style="font-size:20px;display:block;">أحمد الصنعاني</strong>
+                <small style="color:var(--ink-3);">عميل • بيع آجل</small>
+              </div>
+            </div>
+            <div style="text-align:left;">
+              <small style="color:var(--ink-3);display:block;">المتبقي عليه</small>
+              <div class="debt-amount" id="debtAmt">45,000 ر.ي</div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--ink-2);">
+            <span>نسبة السداد</span>
+            <span id="debtPct">25%</span>
+          </div>
+          <div class="debt-bar-bg">
+            <div class="debt-bar-fill" id="debtBarFill" style="width:25%;"></div>
+          </div>
+
+          <div class="debt-btn-row">
+            <button class="btn btn-ruby" id="payDemoBtn">تسجيل دفعة 15,000</button>
+            <button class="btn btn-outline" id="remindDemoBtn">إرسال تذكير واتساب</button>
+            <button class="btn btn-outline" id="resetDebtBtn" style="padding:12px 16px;">إعادة</button>
+          </div>
+          <div class="debt-status" id="debtStatus"></div>
+        </div>
+
+        <div class="debt-benefits reveal">
+          <div class="benefit-item">
+            <div class="b-ico">📒</div>
+            <div>
+              <h4>كشف حساب لكل عميل</h4>
+              <p>كل عملية بيع آجل أو دفعة سداد مسجّلة بالتاريخ والمبلغ والملاحظات بدقة تامة.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="b-ico">📄</div>
+            <div>
+              <h4>كشوفات PDF جاهزة للطباعة والمشاركة</h4>
+              <p>أنشئ كشفاً احترافياً خلال ثوانٍ وأرسله مباشرة إلى عميلك على واتساب.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="b-ico">🤝</div>
+            <div>
+              <h4>تذكير مهذّب بضغطة زر</h4>
+              <p>رسالة جاهزة باسم العميل والمبلغ المتبقي — تحفظ حقك وتحافظ على علاقتك بعملائك.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SECURITY BENTO GRID ═══════════════════ -->
+  <section id="security">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">الأمان والخصوصية</div>
+        <h2>حسابات متجرك <span class="gold-underline">محمية بالكامل</span></h2>
+        <p>مصمّم ليعطيك راحة بال حقيقية مع تحكم كامل في بياناتك ومظهر التطبيق.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card reveal">
+          <div class="bento-ico">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3>قفل بالبصمة</h3>
+          <p>اقفل التطبيق ببصمتك حتى لا يطّلع أحد على أرباحك وديونك عند استخدام جوالك.</p>
+          <button class="mini-toggle" id="lockToggleBtn">🔓 جرّب القفل</button>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-ico">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>نسخ احتياطي واستعادة</h3>
+          <p>احفظ نسخة من كل عملائك ومنتجاتك ومبيعاتك واستعدها بسهولة متى احتجت.</p>
+          <div style="margin-top:16px;font-size:13px;font-weight:700;color:var(--green);">✓ حفظ تعبك بأمان</div>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-ico">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </div>
+          <h3>وضع ليلي ونهاري</h3>
+          <p>واجهة عربية أنيقة بخط Cairo الواضح تدعم الوضع الليلي المريح للعمل الطويل.</p>
+          <div style="margin-top:16px;font-size:13px;font-weight:700;color:var(--ruby);">◐ بدّل من أعلى الجوال</div>
+        </article>
+
+        <article class="bento-card reveal">
+          <div class="bento-ico">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3>تصدير PDF و CSV</h3>
+          <p>اطبع كشوفاتك وتقاريرك المالية أو صدّرها كملفات جداول للمراجعة في أي وقت.</p>
+          <div style="margin-top:16px;font-size:13px;font-weight:700;color:var(--gold);">بياناتك دائماً معك</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ TOOLS TABS ═══════════════════ -->
+  <section class="section-tint" id="tools">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">أدوات متكاملة</div>
+        <h2>كل ما يحتاجه محلك <span class="gold-underline">في مكان واحد</span></h2>
+        <p>انتقل بين التبويبات لمشاهدة قارئ الباركود، تنبيهات المخزون، وتقارير الأرباح اليومية.</p>
+      </div>
+
+      <div class="tools-tabs" role="tablist">
+        <button class="tool-tab active" data-tab="barcode">قارئ الباركود</button>
+        <button class="tool-tab" data-tab="inventory">المخزون والتنبيهات</button>
+        <button class="tool-tab" data-tab="reports">الموردين والتقارير</button>
+      </div>
+
+      <!-- Tab 1: Barcode -->
+      <div class="tool-panel active" id="tab-barcode">
+        <div class="scanner-stage">
+          <div class="bc-bars">
+            <span style="width:7px;"></span><span style="width:3px;"></span><span style="width:10px;"></span>
+            <span style="width:4px;"></span><span style="width:7px;"></span><span style="width:3px;"></span>
+            <span style="width:12px;"></span><span style="width:4px;"></span><span style="width:8px;"></span>
+            <span style="width:3px;"></span><span style="width:9px;"></span><span style="width:5px;"></span>
+            <span style="width:11px;"></span><span style="width:3px;"></span><span style="width:8px;"></span>
+          </div>
+          <div class="laser-line"></div>
+          <div style="margin-top:20px;color:#F0C040;font-weight:700;font-size:15px;">مسح فوري بكاميرا الجوال</div>
+        </div>
+        <div>
+          <h3 style="font-size:28px;font-weight:700;margin-bottom:12px;">بيع أسرع للدرج اليومي</h3>
+          <p style="color:var(--ink-2);font-size:16.5px;margin-bottom:18px;">
+            افتح قارئ الباركود المدمج بالكاميرا، امسح المنتج، وأضفه للفاتورة مع خصم الكمية تلقائياً من المخزون.
+          </p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-weight:700;color:var(--ink);">
+            <li>✓ يعمل مباشرة من كاميرا الجوال بدون جهاز خارجي</li>
+            <li>✓ خصم فوري وتلقائي من رصيد المخزون</li>
+            <li>✓ مناسب للبقالات والسوبر ماركت والملابس والإلكترونيات</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tab 2: Inventory -->
+      <div class="tool-panel" id="tab-inventory">
+        <div>
+          <table class="inv-table">
+            <thead>
+              <tr><th>المنتج</th><th>الكمية</th><th>الحالة</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>سكر 10 كجم</strong></td><td>42 كيس</td><td><span class="pill-status pill-ok">متوفر</span></td></tr>
+              <tr><td><strong>حليب مجفف</strong></td><td>3 علب</td><td><span class="pill-status pill-low">قرب ينفد</span></td></tr>
+              <tr><td><strong>زيت طعام</strong></td><td>1 كرتون</td><td><span class="pill-status pill-crit">حرج!</span></td></tr>
+              <tr><td><strong>أرز بسمتي</strong></td><td>18 كيس</td><td><span class="pill-status pill-ok">متوفر</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3 style="font-size:28px;font-weight:700;margin-bottom:12px;">تعرف كم باقي قبل ما يخلص</h3>
+          <p style="color:var(--ink-2);font-size:16.5px;margin-bottom:18px;">
+            ينبّهك «ورّد» تلقائياً عند وصول أي صنف إلى الحد المنخفض أو الحرج حتى تطلب بضاعتك في الوقت المناسب.
+          </p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-weight:700;color:var(--ink);">
+            <li>✓ تتبع الموردين وفواتير المشتريات</li>
+            <li>✓ تنبيهات ذكية للكميات المنخفضة والحرجة</li>
+            <li>✓ فئات ووحدات قياس مرنة لكل متجر</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tab 3: Reports -->
+      <div class="tool-panel" id="tab-reports">
+        <div class="chart-stage">
+          <div class="c-bar-col"><div class="c-bar" style="height:40%;"></div><small>سبت</small></div>
+          <div class="c-bar-col"><div class="c-bar" style="height:56%;"></div><small>أحد</small></div>
+          <div class="c-bar-col"><div class="c-bar" style="height:48%;"></div><small>إثنين</small></div>
+          <div class="c-bar-col"><div class="c-bar" style="height:72%;"></div><small>ثلاثاء</small></div>
+          <div class="c-bar-col"><div class="c-bar gold" style="height:94%;"></div><small>الأربعاء</small></div>
+        </div>
+        <div>
+          <h3 style="font-size:28px;font-weight:700;margin-bottom:12px;">راقب صافي ربحك يوم بيوم</h3>
+          <p style="color:var(--ink-2);font-size:16.5px;margin-bottom:18px;">
+            شاشات تحليل وتقارير مالية واضحة تعطيك صورة دقيقة عن المبيعات، المصروفات، التحصيل، والربح الصافي.
+          </p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-weight:700;color:var(--ink);">
+            <li>✓ متابعة المصاريف (إيجار، كهرباء، رواتب، نقل…)</li>
+            <li>✓ رسوم بيانية واضحة للأداء اليومي والشهري</li>
+            <li>✓ تصدير تقارير PDF و CSV للمراجعة والمحاسبة</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave divider into dark Download Hub -->
+  <div class="wave-divider" aria-hidden="true">
+    <svg viewBox="0 0 1440 54" preserveAspectRatio="none">
+      <path d="M0,28 C240,64 480,-6 720,28 C960,62 1200,-4 1440,28 L1440,54 L0,54 Z" fill="#23060C"></path>
+    </svg>
+  </div>
+
+  <!-- ═══════════════════ DOWNLOAD HUB (DARK RUBY) ═══════════════════ -->
+  <section class="section-dark" id="download">
+    <div class="container">
+      <div class="dl-card reveal">
+        <img class="dl-icon" src="./assets/images/app_icon.png" alt="تطبيق ورّد" />
+        <div class="eyebrow eyebrow-gold">الإصدار الرسمي Android • v1.0.0</div>
+        <h2>نزّل تطبيق «ورّد» الآن</h2>
+        <p>ابدأ تجربتك المجانية لمدة <strong style="color:#F0C040;">14 يوماً</strong> ورتّب حسابات متجرك من جوالك.</p>
+
+        <div class="dl-options">
+          <div class="dl-option recommended">
+            <span class="rec-tag">موصى به لأغلب الجوالات</span>
+            <strong>النسخة الحديثة (ARM64)</strong>
+            <small>أسرع في التحميل والتثبيت • الحجم 30.6 MB</small>
+            <a href="./downloads/warrid-v1.0.0-arm64.apk" download id="dlArm64Btn" class="btn btn-gold btn-lg" style="width:100%;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              تنزيل التطبيق (APK)
+            </a>
+            <a href="https://abdulrahman-sm.github.io/warrid/downloads/warrid-v1.0.0-arm64.apk" download id="dlFallbackBtn" style="display:inline-block;margin-top:10px;font-size:12.5px;color:#F0C040;text-decoration:underline;font-weight:700;">
+              رابط تنزيل احتياطي مباشر (سيرفر بديل)
+            </a>
+          </div>
+
+          <div class="dl-option">
+            <span class="rec-tag" style="background:rgba(255,255,255,0.16);color:#fff;">دعم فني مباشر</span>
+            <strong>محتاج مساعدة بالتثبيت؟</strong>
+            <small>تواصل معنا على واتساب نساعدك خطوة بخطوة</small>
+            <a href="https://wa.me/967776747771?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%8A%20%D8%AA%D9%86%D8%B2%D9%8A%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%88%D8%B1%D9%91%D8%AF" target="_blank" rel="noopener" class="btn btn-outline-dark btn-lg" style="width:100%;">
+              واتساب الدعم الفني
+            </a>
+          </div>
+        </div>
+
+        <div class="install-steps">
+          <span>1. اضغط تنزيل التطبيق</span>
+          <span>2. افتح ملف APK ووافق على التثبيت</span>
+          <span>3. سجّل حسابك وابدأ 14 يوماً مجاناً</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FAQ ═══════════════════ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">الأسئلة الشائعة</div>
+        <h2>إجابات سريعة قبل ما تبدأ</h2>
+        <p>كل ما يسأله أصحاب المتاجر عن تطبيق ورّد.</p>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="faq-item open">
+          <button class="faq-q">هل تطبيق ورّد مجاني؟<span class="faq-icon">+</span></button>
+          <div class="faq-a" style="max-height:240px;">
+            <p>يمنحك «ورّد» تجربة مجانية كاملة لمدة <strong>14 يوماً</strong> لتجربة جميع المزايا (البيع، الديون، الباركود، التقارير، وكشوفات PDF) بدون أي التزام. بعد انتهاء التجربة يمكنك تفعيل الباقة المناسبة لك (<strong>6 أشهر</strong> أو <strong>سنة كاملة</strong>) بكل سهولة.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">كيف أثبّت ملف التطبيق (APK) على جوالي؟<span class="faq-icon">+</span></button>
+          <div class="faq-a">
+            <p>بعد الضغط على «تنزيل التطبيق»، افتح الملف من إشعارات التنزيل أو مجلد الملفات. إذا طلب الأندرويد السماح بالتثبيت من هذا المصدر، وافق وسيتم التثبيت خلال ثوانٍ.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">هل يدعم العملات المختلفة وأنواع المتاجر المتعددة؟<span class="faq-icon">+</span></button>
+          <div class="faq-a">
+            <p>نعم! يدعم «ورّد» 10 عملات (ريال يمني، ريال سعودي، دولار أمريكي، درهم إماراتي، دينار كويتي وغيرها) وأكثر من 20 نشاطاً تجارياً مع إمكانية إضافة فئات ووحدات مخصّصة.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">هل بياناتي محفوظة وآمنة؟<span class="faq-icon">+</span></button>
+          <div class="faq-a">
+            <p>بالتأكيد! التطبيق يوفّر قفل حماية بالبصمة، ونسخاً احتياطياً واستعادة لبياناتك، مع إمكانية تصدير كشوفات PDF وملفات CSV في أي وقت.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-support">
+        <a href="https://wa.me/967776747771" target="_blank" rel="noopener" class="btn btn-outline">راسلنا على واتساب</a>
+        <button class="btn btn-ruby" id="openHelperInline">اسأل مساعد ورّد</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="./assets/images/app_icon.png" alt="ورّد" />
+          <h3>ورّد</h3>
+          <p>إدارة المبيعات والديون والمخزون لكل أنواع المتاجر — من جوالك بسهولة وأمان.</p>
+          <a href="https://wa.me/967776747771" target="_blank" rel="noopener" style="color:var(--gold-light);font-weight:700;direction:ltr;display:inline-block;">+967 776 747 771</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>أقسام الموقع</h4>
+          <ul>
+            <li><a href="#simulator">جرّب المحاكاة</a></li>
+            <li><a href="#debts">دفتر الديون</a></li>
+            <li><a href="#security">الأمان والنسخ الاحتياطي</a></li>
+            <li><a href="#tools">الباركود والمخزون</a></li>
+            <li><a href="#faq">الأسئلة الشائعة</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>ابدأ الآن</h4>
+          <ul>
+            <li><a href="#download">تنزيل التطبيق (APK)</a></li>
+            <li><a href="https://instagram.com/warrid.app" target="_blank" rel="noopener">إنستجرام @warrid.app</a></li>
+            <li><a href="https://wa.me/967776747771" target="_blank" rel="noopener">الدعم الفني واتساب</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 تطبيق ورّد — جميع الحقوق محفوظة.</span>
+        <span>الإصدار 1.0.0 • Android</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Helper Button (Desktop) -->
+  <button class="helper-fab" id="helperFab" aria-label="فتح مساعد ورّد">
+    <span>💬</span>
+    <span>مساعد ورّد</span>
+  </button>
+
+  <!-- Helper Dialog -->
+  <div class="helper-dialog" id="helperDialog" role="dialog" aria-label="مساعد ورّد">
+    <div class="helper-head">
+      <div>
+        <strong style="display:block;font-size:16px;">مساعد ورّد</strong>
+        <small style="opacity:0.86;font-size:12px;">إجابات فورية عن التطبيق والتنزيل</small>
+      </div>
+      <button id="helperClose" style="background:rgba(255,255,255,0.18);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;">✕</button>
+    </div>
+    <div class="helper-body" id="helperBody">
+      <div class="h-msg bot">أهلاً بك في ورّد! اختر سؤالك أو اكتبه بالأسفل وسأجاوبك فوراً.</div>
+    </div>
+    <div class="helper-chips">
+      <button class="helper-chip" data-q="كيف أنزّل التطبيق؟">كيف أنزّل؟</button>
+      <button class="helper-chip" data-q="هل فيه تجربة مجانية؟">التجربة المجانية</button>
+      <button class="helper-chip" data-q="كم عملة يدعم؟">العملات</button>
+      <button class="helper-chip" data-q="هل بياناتي آمنة؟">الأمان والبصمة</button>
+    </div>
+    <div class="helper-foot">
+      <a href="#download" class="btn btn-gold" style="flex:1;padding:10px 14px;font-size:13.5px;" id="helperDlBtn">تنزيل التطبيق</a>
+      <a href="https://wa.me/967776747771" target="_blank" rel="noopener" class="btn btn-outline" style="padding:10px 14px;font-size:13.5px;">واتساب</a>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
