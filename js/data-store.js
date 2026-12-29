@@ -4,7 +4,7 @@
    ========================================================= */
 
 (function () {
-  const STORAGE_KEY = 'asm_portfolio_data_v10';
+  const STORAGE_KEY = 'asm_portfolio_data_v11';
   const AUTH_KEY = 'asm_portfolio_admin_session_v1';
 
   const DEFAULT_DATA = {
@@ -183,21 +183,23 @@
         shortAr: 'تطبيق جوال متكامل مبني بـ Flutter وFirebase لإدارة المبيعات النقدية والآجلة والديون والعملاء والمخزون والباركود والفواتير لجميع أنواع المتاجر والتجّار.',
         shortEn: 'Full-stack Flutter & Firebase mobile app for all types of shops and merchants — managing cash & credit sales, customer debts, inventory, expiry dates, barcode scanning, PDF invoices, and financial analytics.',
         featuresAr: [
-          'مصمم لجميع الأنشطة التجارية مع وحدات وتصنيفات مرنة ومخصصة وتتبع تواريخ الإنتاج والانتهاء',
+          'هوية وشعار جديد كلياً (ورّد) يدعم أكثر من 20 نشاطاً تجارياً و10 عملات عربية وعالمية',
           'ربط سحابي آمن مع Firebase Auth وCloud Firestore وقواعد حماية مخصصة لكل متجر',
-          'إدارة العملاء والديون وسندات القبض والمشتريات والمرتجعات والموردين بضغطات سريعة',
-          'ماسح باركود مدمج، فواتير PDF وتقارير CSV ورسوم بيانية تفاعلية',
-          'قفل بالبصمة، دعم عملات متعددة، نسخ احتياطي واستعادة، ولوحة أدمن للاشتراكات'
+          'إدارة العملاء والديون وسندات القبض والمشتريات والمرتجعات والموردين والبيع النقدي والمصروفات',
+          'تكامل مباشر مع واتساب للتواصل والتذكيرات الذكية مع تطبيع أرقام اليمن والسعودية تلقائياً',
+          'تصدير جداول العملاء والأرصدة بصيغة CSV/Excel متوافقة مع العربية (UTF-8 BOM) وفواتير PDF ورسوم بيانية',
+          'ماسح باركود مدمج، تتبع تواريخ الإنتاج والانتهاء، قفل بالبصمة، نسخ احتياطي واستعادة، ولوحة أدمن للاشتراكات'
         ],
         featuresEn: [
-          'Built for all shop types with custom units/categories and production & expiry date tracking',
+          'Refreshed brand & icon (Warrad) supporting 20+ business types and 10 regional & global currencies',
           'Secure cloud backend with Firebase Auth, Cloud Firestore & strict per-merchant security rules',
-          'Customers, debts, fast payments, cash sales, returns, purchases & suppliers management',
-          'Built-in barcode scanner, PDF invoices, CSV exports & interactive financial charts',
-          'Biometric lock, multi-currency, backup/restore & admin subscription panel'
+          'Customers, debts, fast payments, cash sales, returns, purchases, suppliers & expenses management',
+          'Built-in WhatsApp integration & smart reminders with automatic Yemen/Saudi phone normalization',
+          'Arabic-ready CSV/Excel exports (UTF-8 BOM), PDF invoices & interactive financial charts',
+          'Barcode scanner, production & expiry tracking, biometric lock, backup/restore & admin subscription panel'
         ],
-        tech: ['Flutter', 'Dart', 'Firebase', 'Firestore', 'fl_chart', 'PDF'],
-        accent: '#f43f5e',
+        tech: ['Flutter', 'Dart', 'Firebase', 'Firestore', 'WhatsApp', 'CSV/Excel', 'PDF'],
+        accent: '#b91c1c',
         featured: true
       },
       {

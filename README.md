@@ -13,7 +13,7 @@ Interactive bilingual (Arabic RTL / English LTR) developer portfolio showcasing 
 
 ## Tech Stack
 - **Web:** HTML5, CSS3, Vanilla JavaScript (ES6+), Responsive Design, RTL/LTR i18n
-- **Mobile (Warrad App / تطبيق ورّد):** Flutter, Dart, Firebase Auth, Cloud Firestore
+- **Mobile (Warrad App / تطبيق ورّد):** Flutter, Dart, Firebase Auth, Cloud Firestore, WhatsApp, CSV/Excel, PDF
 - **Tools:** Visual Studio Code, Git, GitHub
 
 ## Contact
