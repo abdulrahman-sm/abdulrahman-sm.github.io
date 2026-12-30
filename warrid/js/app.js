@@ -5,7 +5,10 @@
  */
 const WARRID_CONFIG = {
   arm64ApkUrl: './downloads/warrid-v1.0.0-arm64.apk',
-  fallbackApkUrl: 'https://abdulrahman-sm.github.io/warrid/downloads/warrid-v1.0.0-arm64.apk',
+  fallbackApkUrl:
+    window.location.hostname === 'warrid-app.web.app' || window.location.hostname === 'warrid-app.firebaseapp.com'
+      ? 'https://warrid-app.netlify.app/downloads/warrid-v1.0.0-arm64.apk'
+      : 'https://warrid-app.web.app/downloads/warrid-v1.0.0-arm64.apk',
   supportWhatsApp: '967776747771',
 };
 
